@@ -2987,7 +2987,7 @@ async function aaLoadRole(){
 }
 
 async function aaLogout(){
-  flushPending();
+  flushPending(true);
   var tok=aaToken();
   try{if(tok)await fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+tok}});}catch(e){}
   aaClearSession();try{localStorage.removeItem("aa_bio_sess");}catch(e){}
@@ -3212,9 +3212,20 @@ function schedFlushKey(k){
   flushTimers[k]=setTimeout(function(){flushKeyNow(k);},400);
 }
 // Fechar, recarregar ou ocultar a aba dentro do debounce perdia a última edição: descarrega na hora.
-function flushPending(){Object.keys(flushTimers).forEach(function(k){if(!flushBusy[k]){clearTimeout(flushTimers[k]);flushKeyNow(k,true);}});}
-document.addEventListener("visibilitychange",function(){if(document.hidden)flushPending();});
-window.addEventListener("pagehide",flushPending);
+// keepalive (sobrevive ao unload) só no fechamento e até a cota do navegador: requisição keepalive com
+// corpo acima de ~64 KiB (somadas) é recusada, então chave grande vai sem ele.
+function flushPending(unload){
+  var left=60000;
+  Object.keys(flushTimers).forEach(function(k){
+    if(flushBusy[k])return;
+    clearTimeout(flushTimers[k]);
+    var n=((dc&&dc[k])||"").length,ka=!!unload&&n<left;
+    if(ka)left-=n;
+    flushKeyNow(k,ka);
+  });
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)flushPending(false);});
+window.addEventListener("pagehide",function(){flushPending(true);});
 
 async function svs(k,v){
   var val=typeof v==="string"?v:JSON.stringify(v);
@@ -3251,7 +3262,7 @@ function sbBumpMeta(){
 function applyDcToState(keys){
   dataRev++;
   function p(k){try{return dc[k]?JSON.parse(dc[k]):null;}catch(e){return null;}}
-  if(keys.indexOf(AUDIT_KEY)>=0)auditLog=p(AUDIT_KEY)||[];
+  if(keys.indexOf(AUDIT_KEY)>=0)auditLog=auditAdopt(p(AUDIT_KEY)||[]);
   if(keys.indexOf(LASTEDIT_KEY)>=0)lastEdits=p(LASTEDIT_KEY)||{};
   if(keys.some(function(k){return k.indexOf("ag_")===0;})){
     var ns=p(K.st);if(ns)ovStatus=ns;
@@ -3907,6 +3918,13 @@ function auditPush(entries){
 }
 // Trilha e "última edição" só acumulam e são gravadas a cada save de qualquer aba: num conflito de
 // gravação, junta o que é local com o que veio do servidor e regrava, em vez de descartar e avisar.
+function auditId(e){return e.ts+"|"+e.scope+"|"+e.rowId+"|"+e.action+"|"+e.field;}
+// Entradas vindas do servidor reaproveitam o objeto já em memória: listas de lançamentos abertas guardam
+// referência a ele, e o estorno marca `estornado` nesse objeto.
+function auditAdopt(remote){
+  var mine={};auditLog.forEach(function(e){mine[auditId(e)]=e;});
+  return remote.map(function(e){var o=mine[auditId(e)];if(!o)return e;if(e.estornado)o.estornado=true;return o;});
+}
 function mergeLogs(k){
   var remote;try{remote=JSON.parse(dc[k]);}catch(e){}
   if(!remote)return false;
@@ -3914,9 +3932,8 @@ function mergeLogs(k){
     Object.keys(lastEdits).forEach(function(id){if(!remote[id]||lastEdits[id]>remote[id])remote[id]=lastEdits[id];});
     lastEdits=remote;
   }else if(k===AUDIT_KEY){
-    var id=function(e){return e.ts+"|"+e.scope+"|"+e.rowId+"|"+e.action+"|"+e.field;},seen={};
-    remote.forEach(function(e){seen[id(e)]=e;});
-    auditLog=remote.concat(auditLog.filter(function(e){var r=seen[id(e)];if(r&&e.estornado)r.estornado=true;return!r;}));
+    var seen={};remote.forEach(function(e){seen[auditId(e)]=1;});
+    auditLog=auditAdopt(remote).concat(auditLog.filter(function(e){return!seen[auditId(e)];}));
   }else return false;
   svs(k,remote===lastEdits?lastEdits:auditLog);
   return true;
@@ -4781,7 +4798,7 @@ function dateRangeTd(row,col,editing){
 function dateTd(row,col,editing){
   var v=row[col.key]||"";
   if(!editing)return '<td data-id="'+row.id+'" data-key="'+col.key+'">'+esc(v?v.split("-").reverse().join("/"):"—")+'</td>';
-  return '<td data-id="'+row.id+'" data-key="'+col.key+'"><input type="date" class="dt-date" data-id="'+row.id+'" data-key="'+col.key+'" value="'+esc(v)+'"></td>';
+  return '<td data-id="'+row.id+'" data-key="'+col.key+'"><input type="date" class="dt-date" data-id="'+row.id+'" data-key="'+col.key+'" value="'+esc(/^\d{2}\/\d{2}\/\d{4}$/.test(v)?v.split("/").reverse().join("-"):v)+'"></td>';
 }
 // Colunas numéricas da CLG que ganham separador de milhar SÓ na exibição (a edição
 // mostra o valor cru, então o round-trip de edição não quebra). Chaves específicas
@@ -6228,7 +6245,7 @@ setTimeout(hideSplash,12000);
     try{c=await gtj(NAVIOS_CARDS_KEY);}catch(e){}
     if(c==null){try{c=JSON.parse(localStorage.getItem(NAVIOS_CARDS_KEY));}catch(e){}}
     navCards=(c&&c.length)?c:[];
-    navCards.forEach(function(cd){cd.items=cd.items.map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
+    navCards.forEach(function(cd){cd.items=(cd.items||[]).map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
     try{nc=await gtj(NAVIOS_COLS_KEY);}catch(e){}
     if(nc==null){try{nc=JSON.parse(localStorage.getItem(NAVIOS_COLS_KEY));}catch(e){}}
     navCols=migrateCols(nc,NAVIOS_FIXED,navShips);
@@ -7471,7 +7488,7 @@ setTimeout(hideSplash,12000);
       save:navSaveCards,pushTag:"navPush",key:function(){return NAVIOS_CARDS_KEY;},
       label:"cart\u00E3o CONDEF",render:function(){renderNavios();renderNaviosCards();}});
     navLoaded=true;
-  })());}
+  })().catch(function(e){navInitP=null;throw e;}));}
   var VIEW_ID={agenda:"viewAgenda",navios:"viewNavios",clg:"viewCLG",horas:"viewHoras",pessoal:"viewPessoal",ppss:"viewPpss",garagem:"viewGaragem",importar:"viewImportar",licitacoes:"viewLicitacoes",obras:"viewObras"};
   function switchAppView(view){
     Object.keys(VIEW_ID).forEach(function(v){document.getElementById(VIEW_ID[v]).style.display=v===view?"":"none";});
@@ -7552,7 +7569,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     try{c=await gtj(CLG_CARDS_KEY);}catch(e){}
     if(c==null){try{c=JSON.parse(localStorage.getItem(CLG_CARDS_KEY));}catch(e){}}
     clgCards=(c&&c.length)?c:[];
-    clgCards.forEach(function(cd){cd.items=cd.items.map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
+    clgCards.forEach(function(cd){cd.items=(cd.items||[]).map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
     var t3n=null,t3e=null;
     try{t3n=await gtj(CLG_T3NAV_KEY);}catch(e){}
     clgT3Nav=(t3n&&t3n.length)?t3n:clgT3SeedFor(CLG_T3_NAV_ROSTER);
@@ -7560,7 +7577,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     clgT3Emb=(t3e&&t3e.length)?t3e:clgT3SeedFor(CLG_T3_EMB_ROSTER);
     clgSaveT1();clgSaveT2();clgSaveCards();clgSaveT1Cols();clgSaveT2Cols();
   }
-  function clgDropTblUndo(){undoStack=undoStack.filter(function(u){return u.d!=="Editar tabela CLG"&&u.d.indexOf("Editar estoque de ODM")!==0;});updHist();}
+  function clgDropTblUndo(){undoStack=undoStack.filter(function(u){return u.d!=="Editar tabela CLG"&&u.d.indexOf("Editar estoque de ODM")!==0;});redoStack=[];updHist();}
   function clgSaveT1(){try{localStorage.setItem(CLG_T1_KEY,JSON.stringify(clgT1));}catch(e){}}
   function clgSaveT2(){try{localStorage.setItem(CLG_T2_KEY,JSON.stringify(clgT2));}catch(e){}}
   function clgSaveT1Cols(){try{localStorage.setItem(CLG_T1_COLS_KEY,JSON.stringify(clgT1Cols));}catch(e){}}
@@ -8242,7 +8259,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         var p=l.data.split("/");
         var row=(CLG_LANC_ARRMAP()[l.e.scope]||[]).find(function(r){return r.id===l.e.rowId;});
         var meio=row?(row.meio||"—"):"(meio excluído)";
-        var desc=(l.kind==="consumo"?("Consumo "+l.tipoConsumo+" · −"+l.qtd+(l.dias>1?" em "+l.dias+" dias":"")):("Abastecimento · +"+l.qtd))+" · "+(CLG_IMP_PROD_LBL[l.produto]||l.produto)+(l.retro?" · 📜 retroativo":"")+(l.extra?" · "+l.extra:"");
+        var desc=(l.kind==="consumo"?("Consumo "+l.tipoConsumo+" · −"+String(l.qtd).replace(".",",")+(l.dias>1?" em "+l.dias+" dias":"")):("Abastecimento · +"+String(l.qtd).replace(".",",")))+" · "+(CLG_IMP_PROD_LBL[l.produto]||l.produto)+(l.retro?" · 📜 retroativo":"")+(l.extra?" · "+l.extra:"");
         return {
           ord:dOrd(l)+String(l.e.ts),grp:p[1]+"/"+p[2],monthIdx:+p[1]-1,year:p[2],
           title:meio+" · "+l.data,titleColor:l.kind==="consumo"?"var(--c-red)":"var(--c-teal)",
@@ -8641,6 +8658,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     });
   }
   async function clgReceberAbastecimento(r){
+    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de lançar.","info");return;}
     var row=clgFindByNome(clgT1,r.meio);
     if(!row){toast("Meio \""+(r.meio||"—")+"\" não encontrado no Estoque de ODM.","info");renderClgT2();return;}
     var qtd=clgNum(r.quantidade);
@@ -8762,7 +8780,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       save:clgSaveCards,pushTag:"clgPush",key:function(){return CLG_CARDS_KEY;},
       label:"cart\u00E3o CLG",render:function(){renderClgTables();renderClgCards();}});
     clgLoaded=true;
-  })());};
+  })().catch(function(e){clgInitP=null;throw e;}));};
 })();
 
 /* ═══════════════════════════════════════════════════════════
@@ -8880,7 +8898,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     ppssCols.forEach(function(col){var f=PPSS_FIXED.find(function(x){return x.key===col.key;});if(f&&f.options){col.type=f.type;col.options=f.options;}});
     try{cd=await gtj(PPSS_CARDS_KEY);}catch(e){}
     ppssCards=(cd&&cd.length)?cd:[];
-    ppssCards.forEach(function(card){card.items=card.items.map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
+    ppssCards.forEach(function(card){card.items=(card.items||[]).map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
   }
   function ppssSaveRows(){try{localStorage.setItem(PPSS_KEY,JSON.stringify(ppssRows));}catch(e){}}
   function ppssSaveCols(){try{localStorage.setItem(PPSS_COLS_KEY,JSON.stringify(ppssCols));}catch(e){}}
@@ -9275,7 +9293,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
       save:ppssSaveCards,pushTag:"ppssPush",key:function(){return PPSS_CARDS_KEY;},
       label:"cartão PPSS",render:renderPpss});
     ppssLoaded=true;
-  })());};
+  })().catch(function(e){ppssInitP=null;throw e;}));};
   syncMods.push({view:"viewPpss",
     own:function(k){return k.indexOf("aa_ppss_")===0;},
     loaded:function(){return ppssLoaded;},
@@ -9675,7 +9693,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     vtrCols.forEach(function(col){var f=VTR_FIXED.find(function(x){return x.key===col.key;});if(f&&f.options){col.type=f.type;col.options=f.options;}});
     try{cd=await gtj(VTR_CARDS_KEY);}catch(e){}
     vtrCards=(cd&&cd.length)?cd:[];
-    vtrCards.forEach(function(card){card.items=card.items.map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
+    vtrCards.forEach(function(card){card.items=(card.items||[]).map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
   }
   function vtrSaveRows(){try{localStorage.setItem(VTR_KEY,JSON.stringify(vtrRows));}catch(e){}}
   function vtrSaveCols(){try{localStorage.setItem(VTR_COLS_KEY,JSON.stringify(vtrCols));}catch(e){}}
@@ -10439,8 +10457,8 @@ function openPpssKpiDrawer(navio,metric,tipo){
     bindItemDragGeneric(grid,garFindCard,function(v){garCardSt.dirty=v;},renderGarCards);
   }
   // Snapshot para undo/redo global (snapState/restoreState).
-  garGetState=function(){if(!garLoaded)return null;return{rows:JSON.parse(JSON.stringify(vtrRows)),cols:cloneCols(vtrCols),cards:JSON.parse(JSON.stringify(vtrCards))};};
-  garSetState=async function(s){vtrRows=s.rows||[];vtrCols=s.cols||vtrCols;vtrCards=s.cards||[];vtrSaveRows();vtrSaveCols();vtrSaveCards();await pushKV("garPush",VTR_KEY,vtrRows);await pushKV("garPush",VTR_COLS_KEY,vtrCols);await pushKV("garPush",VTR_CARDS_KEY,vtrCards);};
+  garGetState=function(){if(!garLoaded)return null;return{rows:JSON.parse(JSON.stringify(vtrRows)),cols:cloneCols(vtrCols),cards:JSON.parse(JSON.stringify(vtrCards)),uso:JSON.parse(JSON.stringify(vtrUsoLog))};};
+  garSetState=async function(s){vtrRows=s.rows||[];vtrCols=s.cols||vtrCols;vtrCards=s.cards||[];if(s.uso){vtrUsoLog=s.uso;garSaveUso();}vtrSaveRows();vtrSaveCols();vtrSaveCards();await pushKV("garPush",VTR_KEY,vtrRows);await pushKV("garPush",VTR_COLS_KEY,vtrCols);await pushKV("garPush",VTR_CARDS_KEY,vtrCards);};
   renderGaragem=function(){renderGarKpis();renderGarFleet();renderGarCal();renderGarStats();renderGarTable();renderGarCards();};
   async function garReload(){await garLoad();await Promise.all([garLoadKm(),garLoadUso()]);}
   garInit=function(){return garInitP||(garInitP=(async function(){
@@ -10486,7 +10504,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var usoConfirm=document.getElementById("uso_confirm");
     if(usoConfirm)usoConfirm.onclick=confirmUso;
     garLoaded=true;
-  })());};
+  })().catch(function(e){garInitP=null;throw e;}));};
   syncMods.push({view:"viewGaragem",
     own:function(k){return k.indexOf("aa_vtr_")===0;},
     loaded:function(){return garLoaded;},
@@ -11010,7 +11028,7 @@ function pdfTextRuns(buf){
       cardsKey:"aa_horas_"+s.key+"_cards_v1"
     };
   });
-  var horasLoaded=false,horasInitP=null;
+  var horasLoaded=false,horasInitP=null,horasComissoes=[];
   function horasShipHtml(s){
     var prefix="horas_"+s.key;
     return ''+
@@ -11222,20 +11240,20 @@ function pdfTextRuns(buf){
       var t=new Date(l.data.split("/").reverse().join("-")+"T00:00:00").getTime();
       if(t>=mr.ini&&t<=mr.fim){qtdMes+=l.qtd;diasClg+=l.dias;temClg=true;}
     });
-    var diasPmpe=0,cross=null;
-    (typeof navComissoes!=="undefined"?navComissoes:[]).forEach(function(c){
+    var diasSet={},cross=null;
+    horasComissoes.forEach(function(c){
       if(lchartStrongNorm(c.meio)!==norm||!c.inicio||!c.fim)return;
       var ini=new Date(c.inicio.split("/").reverse().join("-")+"T00:00:00").getTime();
       var fim=new Date(c.fim.split("/").reverse().join("-")+"T00:00:00").getTime();
       if(isNaN(ini)||isNaN(fim))return;
-      var d=lchartOverlapDias(ini,fim,mr.ini,mr.fim);
-      if(!d)return;
-      diasPmpe+=d;
+      if(!lchartOverlapDias(ini,fim,mr.ini,mr.fim))return;
+      // dias distintos: comissões sobrepostas no PMPE não contam em dobro
+      for(var dt=new Date(Math.max(ini,mr.ini));dt.getTime()<=Math.min(fim,mr.fim);dt.setDate(dt.getDate()+1))diasSet[dt.getDate()]=1;
       if(!cross&&(ini<mr.ini||fim>mr.fim))cross=c;
     });
+    var diasPmpe=Object.keys(diasSet).length;
     if(diasPmpe){
-      // comissões sobrepostas no PMPE não podem passar dos dias do mês
-      return{dias:Math.min(diasPmpe,lchartOverlapDias(mr.ini,mr.fim,mr.ini,mr.fim)),fonte:"pmpe",qtd:qtdMes,clgNome:clgRow?clgRow.meio:null,
+      return{dias:diasPmpe,fonte:"pmpe",qtd:qtdMes,clgNome:clgRow?clgRow.meio:null,
         nota:cross?("Comissão do PMPE de "+esc(cross.inicio)+" a "+esc(cross.fim)+" — atravessa a virada do mês, por isso o consumo de ODM pode ter sido lançado em outro mês do CLG."):null};
     }
     return{dias:diasClg,fonte:temClg?"clg":null,qtd:qtdMes,clgNome:clgRow?clgRow.meio:null,nota:null};
@@ -11243,6 +11261,8 @@ function pdfTextRuns(buf){
   function horasRenderChart(){
     var sel=document.getElementById("horas_chart_ship"),box=document.getElementById("horas_chart");
     if(!sel||!box)return;
+    // as comissões vivem no módulo de Navios e o array é reatribuído (sync, cancelar, undo): relê a cada render
+    navGetComissoes().then(function(c){if(c!==horasComissoes&&(c.length||horasComissoes.length)){horasComissoes=c;horasRenderChart();}});
     if(!sel.options.length){
       sel.innerHTML=HORAS_SHIP_LIST.map(function(sk){return '<option value="'+sk.key+'">'+esc(horasShips[sk.key].title)+'</option>';}).join("");
       sel.onchange=function(){box._lcZoom=null;horasRenderChart();};
@@ -11374,8 +11394,8 @@ function pdfTextRuns(buf){
     var arr=horasHist[row.id]||(horasHist[row.id]=[]);
     var t=fim.getTime(),prev=null;
     arr.forEach(function(p){if(p.t<t&&(!prev||p.t>prev.t))prev=p;else if(p.t>t)p.v+=qtd;});
-    var vT=(prev?prev.v:atual)+qtd;
     var existing=arr.find(function(p){return p.t===t;});
+    var vT=(existing?existing.v:(prev?prev.v:atual))+qtd;
     if(existing)existing.v=vT;else arr.push({t:t,v:vT});
     arr.sort(function(a,b){return a.t-b.t;});
     if(arr.length>200)arr.splice(0,arr.length-200);
@@ -11587,6 +11607,7 @@ function pdfTextRuns(buf){
       await horasLoadShip(horasShips[HORAS_SHIP_LIST[i].key]);
     }
     await horasLoadHist();
+    await clgInit(); // a média de h/dia cruza o consumo de ODM do CLG (clgT1), que só carrega com o CLG
     HORAS_SHIP_LIST.forEach(function(sk){horasLogReadings(sk.key);});
     var lancBtn=document.getElementById("horas_lanc_btn");
     if(lancBtn)lancBtn.onclick=horasOpenLancShipPicker;
@@ -11602,7 +11623,7 @@ function pdfTextRuns(buf){
     });
     horasBindMaintModal();
     horasLoaded=true;
-  })());};
+  })().catch(function(e){horasInitP=null;throw e;}));};
   async function horasReload(){
     for(var i=0;i<HORAS_SHIP_LIST.length;i++)await horasLoadShip(horasShips[HORAS_SHIP_LIST[i].key]);
     await horasLoadHist();
@@ -12865,7 +12886,7 @@ function pdfTextRuns(buf){
     if(calPrev)calPrev.onclick=function(){pessoalCalNav(-1);};
     if(calNext)calNext.onclick=function(){pessoalCalNav(1);};
     refreshPessoal();
-  })());};
+  })().catch(function(e){pessoalInitP=null;throw e;}));};
   renderPessoal=refreshPessoal;
   // P4: recarrega mantendo o ciclo exibido na aba.
   syncMods.push({view:"viewPessoal",
