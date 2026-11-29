@@ -1,368 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light" style="--header-bg: #1a3a2a;"><head>
-    <script src="data:application/javascript;base64,IWZ1bmN0aW9uKHQsZSl7Im9iamVjdCI9PXR5cGVvZiBleHBvcnRzJiYidW5kZWZpbmVkIiE9dHlwZW9mIG1vZHVsZT9lKGV4cG9ydHMpOiJmdW5jdGlvbiI9PXR5cGVvZiBkZWZpbmUmJmRlZmluZS5hbWQ/ZGVmaW5lKFsiZXhwb3J0cyJdLGUpOmUoKHQ9InVuZGVmaW5lZCIhPXR5cGVvZiBnbG9iYWxUaGlzP2dsb2JhbFRoaXM6dHx8c2VsZikuaHRtbFRvSW1hZ2U9e30pfSh0aGlzLGZ1bmN0aW9uKHQpeyJ1c2Ugc3RyaWN0IjtmdW5jdGlvbiBkKHQsYyx1LGEpe3JldHVybiBuZXcodT11fHxQcm9taXNlKShmdW5jdGlvbihuLGUpe2Z1bmN0aW9uIHIodCl7dHJ5e28oYS5uZXh0KHQpKX1jYXRjaCh0KXtlKHQpfX1mdW5jdGlvbiBpKHQpe3RyeXtvKGEudGhyb3codCkpfWNhdGNoKHQpe2UodCl9fWZ1bmN0aW9uIG8odCl7dmFyIGU7dC5kb25lP24odC52YWx1ZSk6KChlPXQudmFsdWUpaW5zdGFuY2VvZiB1P2U6bmV3IHUoZnVuY3Rpb24odCl7dChlKX0pKS50aGVuKHIsaSl9bygoYT1hLmFwcGx5KHQsY3x8W10pKS5uZXh0KCkpfSl9ZnVuY3Rpb24gdihyLGkpe3ZhciBvLGMsdSxhPXtsYWJlbDowLHNlbnQ6ZnVuY3Rpb24oKXtpZigxJnVbMF0pdGhyb3cgdVsxXTtyZXR1cm4gdVsxXX0sdHJ5czpbXSxvcHM6W119LHM9e25leHQ6dCgwKSx0aHJvdzp0KDEpLHJldHVybjp0KDIpfTtyZXR1cm4iZnVuY3Rpb24iPT10eXBlb2YgU3ltYm9sJiYoc1tTeW1ib2wuaXRlcmF0b3JdPWZ1bmN0aW9uKCl7cmV0dXJuIHRoaXN9KSxzO2Z1bmN0aW9uIHQobil7cmV0dXJuIGZ1bmN0aW9uKHQpe3ZhciBlPVtuLHRdO2lmKG8pdGhyb3cgbmV3IFR5cGVFcnJvcigiR2VuZXJhdG9yIGlzIGFscmVhZHkgZXhlY3V0aW5nLiIpO2Zvcig7cyYmKGVbcz0wXSYmKGE9MCkpLGE7KXRyeXtpZihvPTEsYyYmKHU9MiZlWzBdP2MucmV0dXJuOmVbMF0/Yy50aHJvd3x8KCh1PWMucmV0dXJuKSYmdS5jYWxsKGMpLDApOmMubmV4dCkmJiEodT11LmNhbGwoYyxlWzFdKSkuZG9uZSlyZXR1cm4gdTtzd2l0Y2goYz0wLChlPXU/WzImZVswXSx1LnZhbHVlXTplKVswXSl7Y2FzZSAwOmNhc2UgMTp1PWU7YnJlYWs7Y2FzZSA0OnJldHVybiBhLmxhYmVsKysse3ZhbHVlOmVbMV0sZG9uZTohMX07Y2FzZSA1OmEubGFiZWwrKyxjPWVbMV0sZT1bMF07Y29udGludWU7Y2FzZSA3OmU9YS5vcHMucG9wKCksYS50cnlzLnBvcCgpO2NvbnRpbnVlO2RlZmF1bHQ6aWYoISgodT0wPCh1PWEudHJ5cykubGVuZ3RoJiZ1W3UubGVuZ3RoLTFdKXx8NiE9PWVbMF0mJjIhPT1lWzBdKSl7YT0wO2NvbnRpbnVlfWlmKDM9PT1lWzBdJiYoIXV8fGVbMV0+dVswXSYmZVsxXTx1WzNdKSl7YS5sYWJlbD1lWzFdO2JyZWFrfWlmKDY9PT1lWzBdJiZhLmxhYmVsPHVbMV0pe2EubGFiZWw9dVsxXSx1PWU7YnJlYWt9aWYodSYmYS5sYWJlbDx1WzJdKXthLmxhYmVsPXVbMl0sYS5vcHMucHVzaChlKTticmVha311WzJdJiZhLm9wcy5wb3AoKSxhLnRyeXMucG9wKCk7Y29udGludWV9ZT1pLmNhbGwocixhKX1jYXRjaCh0KXtlPVs2LHRdLGM9MH1maW5hbGx5e289dT0wfWlmKDUmZVswXSl0aHJvdyBlWzFdO3JldHVybnt2YWx1ZTplWzBdP2VbMV06dm9pZCAwLGRvbmU6ITB9fX19dmFyIHM7cz0wO2Z1bmN0aW9uIHUodCl7Zm9yKHZhciBlPVtdLG49MCxyPXQubGVuZ3RoO248cjtuKyspZS5wdXNoKHRbbl0pO3JldHVybiBlfXZhciBlPW51bGw7ZnVuY3Rpb24gZih0KXtyZXR1cm4gdm9pZCAwPT09dCYmKHQ9e30pLGU9ZXx8KHQuaW5jbHVkZVN0eWxlUHJvcGVydGllc3x8dSh3aW5kb3cuZ2V0Q29tcHV0ZWRTdHlsZShkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQpKSl9ZnVuY3Rpb24gbyh0LGUpe3Q9KHQub3duZXJEb2N1bWVudC5kZWZhdWx0Vmlld3x8d2luZG93KS5nZXRDb21wdXRlZFN0eWxlKHQpLmdldFByb3BlcnR5VmFsdWUoZSk7cmV0dXJuIHQ/cGFyc2VGbG9hdCh0LnJlcGxhY2UoInB4IiwiIikpOjB9ZnVuY3Rpb24gZyh0LGUpe3ZhciBuLHIsaTtyZXR1cm57d2lkdGg6KGU9dm9pZCAwPT09ZT97fTplKS53aWR0aHx8KHI9byhuPXQsImJvcmRlci1sZWZ0LXdpZHRoIiksaT1vKG4sImJvcmRlci1yaWdodC13aWR0aCIpLG4uY2xpZW50V2lkdGgrcitpKSxoZWlnaHQ6ZS5oZWlnaHR8fChyPW8obj10LCJib3JkZXItdG9wLXdpZHRoIiksaT1vKG4sImJvcmRlci1ib3R0b20td2lkdGgiKSxuLmNsaWVudEhlaWdodCtyK2kpfX12YXIgcD0xNjM4NDtmdW5jdGlvbiBtKHIpe3JldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbih0LGUpe3ZhciBuPW5ldyBJbWFnZTtuLm9ubG9hZD1mdW5jdGlvbigpe24uZGVjb2RlKCkudGhlbihmdW5jdGlvbigpe3JlcXVlc3RBbmltYXRpb25GcmFtZShmdW5jdGlvbigpe3JldHVybiB0KG4pfSl9KX0sbi5vbmVycm9yPWUsbi5jcm9zc09yaWdpbj0iYW5vbnltb3VzIixuLmRlY29kaW5nPSJhc3luYyIsbi5zcmM9cn0pfWZ1bmN0aW9uIEYocixpLG8pe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBlLG47cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtyZXR1cm4gbj0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLGU9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKG4sInN2ZyIpLG49ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKG4sImZvcmVpZ25PYmplY3QiKSxlLnNldEF0dHJpYnV0ZSgid2lkdGgiLCIiLmNvbmNhdChpKSksZS5zZXRBdHRyaWJ1dGUoImhlaWdodCIsIiIuY29uY2F0KG8pKSxlLnNldEF0dHJpYnV0ZSgidmlld0JveCIsIjAgMCAiLmNvbmNhdChpLCIgIikuY29uY2F0KG8pKSxuLnNldEF0dHJpYnV0ZSgid2lkdGgiLCIxMDAlIiksbi5zZXRBdHRyaWJ1dGUoImhlaWdodCIsIjEwMCUiKSxuLnNldEF0dHJpYnV0ZSgieCIsIjAiKSxuLnNldEF0dHJpYnV0ZSgieSIsIjAiKSxuLnNldEF0dHJpYnV0ZSgiZXh0ZXJuYWxSZXNvdXJjZXNSZXF1aXJlZCIsInRydWUiKSxlLmFwcGVuZENoaWxkKG4pLG4uYXBwZW5kQ2hpbGQociksWzIsZnVuY3Rpb24oZSl7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtyZXR1cm5bMixQcm9taXNlLnJlc29sdmUoKS50aGVuKGZ1bmN0aW9uKCl7cmV0dXJuKG5ldyBYTUxTZXJpYWxpemVyKS5zZXJpYWxpemVUb1N0cmluZyhlKX0pLnRoZW4oZW5jb2RlVVJJQ29tcG9uZW50KS50aGVuKGZ1bmN0aW9uKHQpe3JldHVybiJkYXRhOmltYWdlL3N2Zyt4bWw7Y2hhcnNldD11dGYtOCwiLmNvbmNhdCh0KX0pXX0pfSl9KGUpXX0pfSl9dmFyIHc9ZnVuY3Rpb24odCxlKXtpZih0IGluc3RhbmNlb2YgZSlyZXR1cm4hMDt0PU9iamVjdC5nZXRQcm90b3R5cGVPZih0KTtyZXR1cm4gbnVsbCE9PXQmJih0LmNvbnN0cnVjdG9yLm5hbWU9PT1lLm5hbWV8fHcodCxlKSl9O2Z1bmN0aW9uIGIodCxlLG4scil7dmFyIGksbyxjPXdpbmRvdy5nZXRDb21wdXRlZFN0eWxlKHQsbiksdT1jLmdldFByb3BlcnR5VmFsdWUoImNvbnRlbnQiKTtpZigiIiE9PXUmJiJub25lIiE9PXUpe3MrPTE7dmFyIHU9InUiLmNvbmNhdCgiMDAwMCIuY29uY2F0KChNYXRoLnJhbmRvbSgpKk1hdGgucG93KDM2LDQpPDwwKS50b1N0cmluZygzNikpLnNsaWNlKC00KSkuY29uY2F0KHMpO3RyeXtlLmNsYXNzTmFtZT0iIi5jb25jYXQoZS5jbGFzc05hbWUsIiAiKS5jb25jYXQodSl9Y2F0Y2godCl7cmV0dXJufXZhciBhPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInN0eWxlIik7YS5hcHBlbmRDaGlsZCgobj1uLGM9YyxyPXIsdT0iLiIuY29uY2F0KHU9dSwiOiIpLmNvbmNhdChuKSxuPWMuY3NzVGV4dD8obz0obj1jKS5nZXRQcm9wZXJ0eVZhbHVlKCJjb250ZW50IiksIiIuY29uY2F0KG4uY3NzVGV4dCwiIGNvbnRlbnQ6ICciKS5jb25jYXQoby5yZXBsYWNlKC8nfCIvZywiIiksIic7IikpOihpPWMsZihyKS5tYXAoZnVuY3Rpb24odCl7dmFyIGU9aS5nZXRQcm9wZXJ0eVZhbHVlKHQpLG49aS5nZXRQcm9wZXJ0eVByaW9yaXR5KHQpO3JldHVybiIiLmNvbmNhdCh0LCI6ICIpLmNvbmNhdChlKS5jb25jYXQobj8iICFpbXBvcnRhbnQiOiIiLCI7Iil9KS5qb2luKCIgIikpLGRvY3VtZW50LmNyZWF0ZVRleHROb2RlKCIiLmNvbmNhdCh1LCJ7IikuY29uY2F0KG4sIn0iKSkpKSxlLmFwcGVuZENoaWxkKGEpfX12YXIgbj0iYXBwbGljYXRpb24vZm9udC13b2ZmIixyPSJpbWFnZS9qcGVnIixWPXt3b2ZmOm4sd29mZjI6bix0dGY6ImFwcGxpY2F0aW9uL2ZvbnQtdHJ1ZXR5cGUiLGVvdDoiYXBwbGljYXRpb24vdm5kLm1zLWZvbnRvYmplY3QiLHBuZzoiaW1hZ2UvcG5nIixqcGc6cixqcGVnOnIsZ2lmOiJpbWFnZS9naWYiLHRpZmY6ImltYWdlL3RpZmYiLHN2ZzoiaW1hZ2Uvc3ZnK3htbCIsd2VicDoiaW1hZ2Uvd2VicCJ9O2Z1bmN0aW9uIHkodCl7dD0oKHQ9L1wuKFteLi9dKj8pJC9nLmV4ZWModCkpP3RbMV06IiIpLnRvTG93ZXJDYXNlKCk7cmV0dXJuIFZbdF18fCIifWZ1bmN0aW9uIGEodCl7cmV0dXJuLTEhPT10LnNlYXJjaCgvXihkYXRhOikvKX1mdW5jdGlvbiBTKHQsZSl7cmV0dXJuImRhdGE6Ii5jb25jYXQoZSwiO2Jhc2U2NCwiKS5jb25jYXQodCl9ZnVuY3Rpb24gRShlLG4sbyl7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIHIsaTtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuWzQsZmV0Y2goZSxuKV07Y2FzZSAxOmlmKDQwND09PShyPXQuc2VudCgpKS5zdGF0dXMpdGhyb3cgbmV3IEVycm9yKCdSZXNvdXJjZSAiJy5jb25jYXQoci51cmwsJyIgbm90IGZvdW5kJykpO3JldHVybls0LHIuYmxvYigpXTtjYXNlIDI6cmV0dXJuIGk9dC5zZW50KCksWzIsbmV3IFByb21pc2UoZnVuY3Rpb24odCxlKXt2YXIgbj1uZXcgRmlsZVJlYWRlcjtuLm9uZXJyb3I9ZSxuLm9ubG9hZGVuZD1mdW5jdGlvbigpe3RyeXt0KG8oe3JlczpyLHJlc3VsdDpuLnJlc3VsdH0pKX1jYXRjaCh0KXtlKHQpfX0sbi5yZWFkQXNEYXRhVVJMKGkpfSldfX0pfSl9dmFyIHg9e307ZnVuY3Rpb24gQyhzLGwsaCl7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIG8sYyx1LGE7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOmlmKGU9cyxuPWwscj1oLmluY2x1ZGVRdWVyeVBhcmFtcyxpPWUucmVwbGFjZSgvXD8uKi8sIiIpLC90dGZ8b3RmfGVvdHx3b2ZmMj8vaS50ZXN0KGk9cj9lOmkpJiYoaT1pLnJlcGxhY2UoLy4qXC8vLCIiKSksbz1uPyJbIi5jb25jYXQobiwiXSIpLmNvbmNhdChpKTppLG51bGwhPXhbb10pcmV0dXJuWzIseFtvXV07aC5jYWNoZUJ1c3QmJihzKz0oL1w/Ly50ZXN0KHMpPyImIjoiPyIpKyhuZXcgRGF0ZSkuZ2V0VGltZSgpKSx0LmxhYmVsPTE7Y2FzZSAxOnJldHVybiB0LnRyeXMucHVzaChbMSwzLCw0XSksWzQsRShzLGguZmV0Y2hSZXF1ZXN0SW5pdCxmdW5jdGlvbih0KXt2YXIgZT10LnJlcyx0PXQucmVzdWx0O3JldHVybiBsPWx8fChlLmhlYWRlcnMuZ2V0KCJDb250ZW50LVR5cGUiKXx8IiIpLHQuc3BsaXQoLywvKVsxXX0pXTtjYXNlIDI6cmV0dXJuIGM9dC5zZW50KCksYz1TKGMsbCksWzMsNF07Y2FzZSAzOnJldHVybiB1PXQuc2VudCgpLGM9aC5pbWFnZVBsYWNlaG9sZGVyfHwiIixhPSJGYWlsZWQgdG8gZmV0Y2ggcmVzb3VyY2U6ICIuY29uY2F0KHMpLChhPXU/InN0cmluZyI9PXR5cGVvZiB1P3U6dS5tZXNzYWdlOmEpJiZjb25zb2xlLndhcm4oYSksWzMsNF07Y2FzZSA0OnJldHVyblsyLHhbb109Y119dmFyIGUsbixyLGl9KX0pfXZhciBjPWZ1bmN0aW9uKHQpe3JldHVybiBudWxsIT10LnRhZ05hbWUmJiJTVkciPT09dC50YWdOYW1lLnRvVXBwZXJDYXNlKCl9O2Z1bmN0aW9uIFAobCxoLGUpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7cmV0dXJuIGV8fCFoLmZpbHRlcnx8aC5maWx0ZXIobCk/WzIsUHJvbWlzZS5yZXNvbHZlKGwpLnRoZW4oZnVuY3Rpb24odCl7cmV0dXJuIGZ1bmN0aW9uKGUsbil7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtyZXR1cm4gdyhlLEhUTUxDYW52YXNFbGVtZW50KT9bMixmdW5jdGlvbihuKXtyZXR1cm4gZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgZTtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3JldHVybiJkYXRhOiwiPT09KGU9bi50b0RhdGFVUkwoKSk/WzIsbi5jbG9uZU5vZGUoITEpXTpbMixtKGUpXX0pfSl9KGUpXTp3KGUsSFRNTFZpZGVvRWxlbWVudCk/WzIsZnVuY3Rpb24ocixpKXtyZXR1cm4gZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgZSxuO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gci5jdXJyZW50U3JjPyhuPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImNhbnZhcyIpLGU9bi5nZXRDb250ZXh0KCIyZCIpLG4ud2lkdGg9ci5jbGllbnRXaWR0aCxuLmhlaWdodD1yLmNsaWVudEhlaWdodCxudWxsIT1lJiZlLmRyYXdJbWFnZShyLDAsMCxuLndpZHRoLG4uaGVpZ2h0KSxbMixtKG4udG9EYXRhVVJMKCkpXSk6KGU9ci5wb3N0ZXIsbj15KGUpLFs0LEMoZSxuLGkpXSk7Y2FzZSAxOnJldHVyblsyLG0odC5zZW50KCkpXX19KX0pfShlLG4pXTp3KGUsSFRNTElGcmFtZUVsZW1lbnQpP1syLGZ1bmN0aW9uKGUsbil7dmFyIHI7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybiB0LnRyeXMucHVzaChbMCwzLCw0XSksbnVsbCE9KHI9bnVsbD09ZT92b2lkIDA6ZS5jb250ZW50RG9jdW1lbnQpJiZyLmJvZHk/WzQsUChlLmNvbnRlbnREb2N1bWVudC5ib2R5LG4sITApXTpbMywyXTtjYXNlIDE6cmV0dXJuWzIsdC5zZW50KCldO2Nhc2UgMjpyZXR1cm5bMyw0XTtjYXNlIDM6cmV0dXJuIHQuc2VudCgpLFszLDRdO2Nhc2UgNDpyZXR1cm5bMixlLmNsb25lTm9kZSghMSldfX0pfSl9KGUsbildOlsyLGUuY2xvbmVOb2RlKGMoZSkpXX0pfSl9KHQsaCl9KS50aGVuKGZ1bmN0aW9uKHQpe3JldHVybiBmdW5jdGlvbihuLHIsaSl7dmFyIG87cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIGU7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybiBjKHIpP1syLHJdOihlPVtdLDA9PT0oZT1udWxsIT1uLnRhZ05hbWUmJiJTTE9UIj09PW4udGFnTmFtZS50b1VwcGVyQ2FzZSgpJiZuLmFzc2lnbmVkTm9kZXM/dShuLmFzc2lnbmVkTm9kZXMoKSk6dyhuLEhUTUxJRnJhbWVFbGVtZW50KSYmbnVsbCE9KG89bi5jb250ZW50RG9jdW1lbnQpJiZvLmJvZHk/dShuLmNvbnRlbnREb2N1bWVudC5ib2R5LmNoaWxkTm9kZXMpOnUoKG51bGwhPShvPW4uc2hhZG93Um9vdCk/bzpuKS5jaGlsZE5vZGVzKSkubGVuZ3RofHx3KG4sSFRNTFZpZGVvRWxlbWVudCk/WzIscl06WzQsZS5yZWR1Y2UoZnVuY3Rpb24odCxlKXtyZXR1cm4gdC50aGVuKGZ1bmN0aW9uKCl7cmV0dXJuIFAoZSxpKX0pLnRoZW4oZnVuY3Rpb24odCl7dCYmci5hcHBlbmRDaGlsZCh0KX0pfSxQcm9taXNlLnJlc29sdmUoKSldKTtjYXNlIDE6cmV0dXJuIHQuc2VudCgpLFsyLHJdfX0pfSl9KGwsdCxoKX0pLnRoZW4oZnVuY3Rpb24odCl7cmV0dXJuIGU9bCxuPWgsdyh0PXQsRWxlbWVudCkmJihvPWUsdT1uLChzPShjPXQpLnN0eWxlKSYmKChhPXdpbmRvdy5nZXRDb21wdXRlZFN0eWxlKG8pKS5jc3NUZXh0PyhzLmNzc1RleHQ9YS5jc3NUZXh0LHMudHJhbnNmb3JtT3JpZ2luPWEudHJhbnNmb3JtT3JpZ2luKTpmKHUpLmZvckVhY2goZnVuY3Rpb24odCl7dmFyIGUsbj1hLmdldFByb3BlcnR5VmFsdWUodCk7ImZvbnQtc2l6ZSI9PT10JiZuLmVuZHNXaXRoKCJweCIpJiYoZT1NYXRoLmZsb29yKHBhcnNlRmxvYXQobi5zdWJzdHJpbmcoMCxuLmxlbmd0aC0yKSkpLS4xLG49IiIuY29uY2F0KGUsInB4IikpLHcobyxIVE1MSUZyYW1lRWxlbWVudCkmJiJkaXNwbGF5Ij09PXQmJiJpbmxpbmUiPT09biYmKG49ImJsb2NrIiksImQiPT09dCYmYy5nZXRBdHRyaWJ1dGUoImQiKSYmKG49InBhdGgoIi5jb25jYXQoYy5nZXRBdHRyaWJ1dGUoImQiKSwiKSIpKSxzLnNldFByb3BlcnR5KHQsbixhLmdldFByb3BlcnR5UHJpb3JpdHkodCkpfSkpLGIodT1lLGk9dCwiOmJlZm9yZSIsbj1uKSxiKHUsaSwiOmFmdGVyIixuKSx1PXQsdyhpPWUsSFRNTFRleHRBcmVhRWxlbWVudCkmJih1LmlubmVySFRNTD1pLnZhbHVlKSx3KGksSFRNTElucHV0RWxlbWVudCkmJnUuc2V0QXR0cmlidXRlKCJ2YWx1ZSIsaS52YWx1ZSksbj10LHcocj1lLEhUTUxTZWxlY3RFbGVtZW50KSYmKG49QXJyYXkuZnJvbShuLmNoaWxkcmVuKS5maW5kKGZ1bmN0aW9uKHQpe3JldHVybiByLnZhbHVlPT09dC5nZXRBdHRyaWJ1dGUoInZhbHVlIil9KSkmJm4uc2V0QXR0cmlidXRlKCJzZWxlY3RlZCIsIiIpKSx0O3ZhciBlLG4scixpLG8sYyx1LGEsc30pLnRoZW4oZnVuY3Rpb24odCl7cmV0dXJuIGZ1bmN0aW9uKGgsZil7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIGUsbixyLGksbyxjLHUsYSxzLGw7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOmlmKDA9PT0oZT1oLnF1ZXJ5U2VsZWN0b3JBbGw/aC5xdWVyeVNlbGVjdG9yQWxsKCJ1c2UiKTpbXSkubGVuZ3RoKXJldHVyblsyLGhdO249e30sbD0wLHQubGFiZWw9MTtjYXNlIDE6cmV0dXJuIGw8ZS5sZW5ndGg/KGE9ZVtsXSwoYT1hLmdldEF0dHJpYnV0ZSgieGxpbms6aHJlZiIpKT8odT1oLnF1ZXJ5U2VsZWN0b3IoYSkscj1kb2N1bWVudC5xdWVyeVNlbGVjdG9yKGEpLHV8fCFyfHxuW2FdP1szLDNdOihpPW4sbz1hLFs0LFAocixmLCEwKV0pKTpbMywzXSk6WzMsNF07Y2FzZSAyOmlbb109dC5zZW50KCksdC5sYWJlbD0zO2Nhc2UgMzpyZXR1cm4gbCsrLFszLDFdO2Nhc2UgNDppZigoYz1PYmplY3QudmFsdWVzKG4pKS5sZW5ndGgpe2Zvcih1PSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiwoYT1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlModSwic3ZnIikpLnNldEF0dHJpYnV0ZSgieG1sbnMiLHUpLGEuc3R5bGUucG9zaXRpb249ImFic29sdXRlIixhLnN0eWxlLndpZHRoPSIwIixhLnN0eWxlLmhlaWdodD0iMCIsYS5zdHlsZS5vdmVyZmxvdz0iaGlkZGVuIixhLnN0eWxlLmRpc3BsYXk9Im5vbmUiLHM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudE5TKHUsImRlZnMiKSxhLmFwcGVuZENoaWxkKHMpLGw9MDtsPGMubGVuZ3RoO2wrKylzLmFwcGVuZENoaWxkKGNbbF0pO2guYXBwZW5kQ2hpbGQoYSl9cmV0dXJuWzIsaF19fSl9KX0odCxoKX0pXTpbMixudWxsXX0pfSl9dmFyIGw9L3VybFwoKFsnIl0/KShbXiciXSs/KVwxXCkvZyxVPS91cmxcKFteKV0rXClccypmb3JtYXRcKChbIiddPykoW14iJ10rKVwxXCkvZyxqPS9zcmM6XHMqKD86dXJsXChbXildK1wpXHMqZm9ybWF0XChbXildK1wpWyw7XVxzKikrL2c7ZnVuY3Rpb24gaCh0KXtyZXR1cm4tMSE9PXQuc2VhcmNoKGwpfWZ1bmN0aW9uIFIobyxjLHUpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBuO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7cmV0dXJuIGgobyk/KGU9byxpPXUucHJlZmVycmVkRm9udEZvcm1hdCxuPWk/ZS5yZXBsYWNlKGosZnVuY3Rpb24odCl7Zm9yKDs7KXt2YXIgZT1VLmV4ZWModCl8fFtdLG49ZVswXSxlPWVbMl07aWYoIWUpcmV0dXJuIiI7aWYoZT09PWkpcmV0dXJuInNyYzogIi5jb25jYXQobiwiOyIpfX0pOmUscj1bXSxuLnJlcGxhY2UobCxmdW5jdGlvbih0LGUsbil7cmV0dXJuIHIucHVzaChuKSx0fSksWzIsci5maWx0ZXIoZnVuY3Rpb24odCl7cmV0dXJuIWEodCl9KS5yZWR1Y2UoZnVuY3Rpb24odCxlKXtyZXR1cm4gdC50aGVuKGZ1bmN0aW9uKHQpe3JldHVybiBmdW5jdGlvbihjLHUsYSxzLGwpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBuLHIsaSxvO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gdC50cnlzLnB1c2goWzAsNSwsNl0pLG49YT9mdW5jdGlvbih0LGUpe2lmKHQubWF0Y2goL15bYS16XSs6XC9cLy9pKSlyZXR1cm4gdDtpZih0Lm1hdGNoKC9eXC9cLy8pKXJldHVybiB3aW5kb3cubG9jYXRpb24ucHJvdG9jb2wrdDtpZih0Lm1hdGNoKC9eW2Etel0rOi9pKSlyZXR1cm4gdDt2YXIgbj1kb2N1bWVudC5pbXBsZW1lbnRhdGlvbi5jcmVhdGVIVE1MRG9jdW1lbnQoKSxyPW4uY3JlYXRlRWxlbWVudCgiYmFzZSIpLGk9bi5jcmVhdGVFbGVtZW50KCJhIik7cmV0dXJuIG4uaGVhZC5hcHBlbmRDaGlsZChyKSxuLmJvZHkuYXBwZW5kQ2hpbGQoaSksZSYmKHIuaHJlZj1lKSxpLmhyZWY9dCxpLmhyZWZ9KHUsYSk6dSxyPXkodSksaT12b2lkIDAsbD9bNCxsKG4pXTpbMywyXTtjYXNlIDE6cmV0dXJuIG89dC5zZW50KCksaT1TKG8sciksWzMsNF07Y2FzZSAyOnJldHVybls0LEMobixyLHMpXTtjYXNlIDM6aT10LnNlbnQoKSx0LmxhYmVsPTQ7Y2FzZSA0OnJldHVyblsyLGMucmVwbGFjZSgoZT11LnJlcGxhY2UoLyhbLiorP14ke30oKXxcW1xdXC9cXF0pL2csIlxcJDEiKSxuZXcgUmVnRXhwKCIodXJsXFwoWydcIl0/KSgiLmNvbmNhdChlLCIpKFsnXCJdP1xcKSkiKSwiZyIpKSwiJDEiLmNvbmNhdChpLCIkMyIpKV07Y2FzZSA1OnJldHVybiB0LnNlbnQoKSxbMyw2XTtjYXNlIDY6cmV0dXJuWzIsY119dmFyIGV9KX0pfSh0LGUsYyx1KX0pfSxQcm9taXNlLnJlc29sdmUobikpXSk6WzIsb107dmFyIHIsZSxpfSl9KX1mdW5jdGlvbiBUKG4scixpKXt2YXIgbztyZXR1cm4gZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgZTtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuKGU9bnVsbD09KG89ci5zdHlsZSk/dm9pZCAwOm8uZ2V0UHJvcGVydHlWYWx1ZShuKSk/WzQsUihlLG51bGwsaSldOlszLDJdO2Nhc2UgMTpyZXR1cm4gZT10LnNlbnQoKSxyLnN0eWxlLnNldFByb3BlcnR5KG4sZSxyLnN0eWxlLmdldFByb3BlcnR5UHJpb3JpdHkobikpLFsyLCEwXTtjYXNlIDI6cmV0dXJuWzIsITFdfX0pfSl9ZnVuY3Rpb24gQShlLG4pe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gdyhlLEVsZW1lbnQpP1s0LGZ1bmN0aW9uKHIsaSl7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIGUsbjtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuWzQsVCgiYmFja2dyb3VuZCIscixpKV07Y2FzZSAxOnJldHVybiB0LnNlbnQoKT9bMywzXTpbNCxUKCJiYWNrZ3JvdW5kLWltYWdlIixyLGkpXTtjYXNlIDI6dC5zZW50KCksdC5sYWJlbD0zO2Nhc2UgMzpyZXR1cm5bNCxUKCJtYXNrIixyLGkpXTtjYXNlIDQ6cmV0dXJuKG49dC5zZW50KCkpP1szLDZdOls0LFQoIi13ZWJraXQtbWFzayIscixpKV07Y2FzZSA1Om49dC5zZW50KCksdC5sYWJlbD02O2Nhc2UgNjpyZXR1cm4oZT1uKT9bMyw4XTpbNCxUKCJtYXNrLWltYWdlIixyLGkpXTtjYXNlIDc6ZT10LnNlbnQoKSx0LmxhYmVsPTg7Y2FzZSA4OnJldHVybiBlP1szLDEwXTpbNCxUKCItd2Via2l0LW1hc2staW1hZ2UiLHIsaSldO2Nhc2UgOTp0LnNlbnQoKSx0LmxhYmVsPTEwO2Nhc2UgMTA6cmV0dXJuWzJdfX0pfSl9KGUsbildOlszLDRdO2Nhc2UgMTpyZXR1cm4gdC5zZW50KCksWzQsZnVuY3Rpb24obyxjKXtyZXR1cm4gZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgZSxuLGk7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybihlPXcobyxIVE1MSW1hZ2VFbGVtZW50KSkmJiFhKG8uc3JjKXx8dyhvLFNWR0ltYWdlRWxlbWVudCkmJiFhKG8uaHJlZi5iYXNlVmFsKT9bNCxDKG49ZT9vLnNyYzpvLmhyZWYuYmFzZVZhbCx5KG4pLGMpXTpbMl07Y2FzZSAxOnJldHVybiBpPXQuc2VudCgpLFs0LG5ldyBQcm9taXNlKGZ1bmN0aW9uKG4scil7by5vbmxvYWQ9bixvLm9uZXJyb3I9Yy5vbkltYWdlRXJyb3JIYW5kbGVyP2Z1bmN0aW9uKCl7Zm9yKHZhciB0PVtdLGU9MDtlPGFyZ3VtZW50cy5sZW5ndGg7ZSsrKXRbZV09YXJndW1lbnRzW2VdO3RyeXtuKGMub25JbWFnZUVycm9ySGFuZGxlci5hcHBseShjLHQpKX1jYXRjaCh0KXtyKHQpfX06cjt2YXIgdD1vO3QuZGVjb2RlJiYodC5kZWNvZGU9biksImxhenkiPT09dC5sb2FkaW5nJiYodC5sb2FkaW5nPSJlYWdlciIpLGU/KG8uc3Jjc2V0PSIiLG8uc3JjPWkpOm8uaHJlZi5iYXNlVmFsPWl9KV07Y2FzZSAyOnJldHVybiB0LnNlbnQoKSxbMl19fSl9KX0oZSxuKV07Y2FzZSAyOnJldHVybiB0LnNlbnQoKSxbNCxmdW5jdGlvbihuLHIpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBlO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gZT11KG4uY2hpbGROb2RlcyksZT1lLm1hcChmdW5jdGlvbih0KXtyZXR1cm4gQSh0LHIpfSksWzQsUHJvbWlzZS5hbGwoZSkudGhlbihmdW5jdGlvbigpe3JldHVybiBufSldO2Nhc2UgMTpyZXR1cm4gdC5zZW50KCksWzJdfX0pfSl9KGUsbildO2Nhc2UgMzp0LnNlbnQoKSx0LmxhYmVsPTQ7Y2FzZSA0OnJldHVyblsyXX19KX0pfXZhciBpPXt9O2Z1bmN0aW9uIEwocil7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIGUsbjtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuIG51bGwhPShlPWlbcl0pP1syLGVdOls0LGZldGNoKHIpXTtjYXNlIDE6cmV0dXJuWzQsdC5zZW50KCkudGV4dCgpXTtjYXNlIDI6cmV0dXJuIG49dC5zZW50KCksZT17dXJsOnIsY3NzVGV4dDpufSxbMixpW3JdPWVdfX0pfSl9ZnVuY3Rpb24gayhjLHUpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciByLGksZSxvPXRoaXM7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtyZXR1cm4gcj1jLmNzc1RleHQsaT0vdXJsXChbIiddPyhbXiInKV0rKVsiJ10/XCkvZyxlPXIubWF0Y2goL3VybFwoW14pXStcKS9nKXx8W10sZT1lLm1hcChmdW5jdGlvbihuKXtyZXR1cm4gZChvLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgZTtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3JldHVyblsyLEUoZT0oZT1uLnJlcGxhY2UoaSwiJDEiKSkuc3RhcnRzV2l0aCgiaHR0cHM6Ly8iKT9lOm5ldyBVUkwoZSxjLnVybCkuaHJlZix1LmZldGNoUmVxdWVzdEluaXQsZnVuY3Rpb24odCl7dD10LnJlc3VsdDtyZXR1cm4gcj1yLnJlcGxhY2UobiwidXJsKCIuY29uY2F0KHQsIikiKSksW24sdF19KV19KX0pfSksWzIsUHJvbWlzZS5hbGwoZSkudGhlbihmdW5jdGlvbigpe3JldHVybiByfSldfSl9KX1mdW5jdGlvbiBOKHQpe2lmKG51bGw9PXQpcmV0dXJuW107Zm9yKHZhciBlPVtdLG49dC5yZXBsYWNlKC8oXC9cKltcc1xTXSo/XCpcLykvZ2ksIiIpLHI9bmV3IFJlZ0V4cCgiKChALio/a2V5ZnJhbWVzIFtcXHNcXFNdKj8peyhbXFxzXFxTXSo/fVxccyo/KX0pIiwiZ2kiKTtudWxsIT09KGk9ci5leGVjKG4pKTspZS5wdXNoKGlbMF0pO2Zvcih2YXIgaSxuPW4ucmVwbGFjZShyLCIiKSxvPS9AaW1wb3J0W1xzXFNdKj91cmxcKFteKV0qXClbXHNcU10qPzsvZ2ksYz1uZXcgUmVnRXhwKCIoKFxccyo/KD86XFwvXFwqW1xcc1xcU10qP1xcKlxcLyk/XFxzKj9AbWVkaWFbXFxzXFxTXSo/KXsoW1xcc1xcU10qPyl9XFxzKj99KXwoKFtcXHNcXFNdKj8peyhbXFxzXFxTXSo/KX0pIiwiZ2kiKTs7KXtpZihudWxsPT09KGk9by5leGVjKG4pKSl7aWYobnVsbD09PShpPWMuZXhlYyhuKSkpYnJlYWs7by5sYXN0SW5kZXg9Yy5sYXN0SW5kZXh9ZWxzZSBjLmxhc3RJbmRleD1vLmxhc3RJbmRleDtlLnB1c2goaVswXSl9cmV0dXJuIGV9ZnVuY3Rpb24gcShlLG4pe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDppZihudWxsPT1lLm93bmVyRG9jdW1lbnQpdGhyb3cgbmV3IEVycm9yKCJQcm92aWRlZCBlbGVtZW50IGlzIG5vdCB3aXRoaW4gYSBEb2N1bWVudCIpO3JldHVybls0LGZ1bmN0aW9uKG8sYyl7cmV0dXJuIGQodGhpcyx2b2lkIDAsdm9pZCAwLGZ1bmN0aW9uKCl7dmFyIG4saTtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3JldHVybiBuPVtdLGk9W10sby5mb3JFYWNoKGZ1bmN0aW9uKHIpe2lmKCJjc3NSdWxlcyJpbiByKXRyeXt1KHIuY3NzUnVsZXN8fFtdKS5mb3JFYWNoKGZ1bmN0aW9uKHQsZSl7dmFyIG47dC50eXBlPT09Q1NTUnVsZS5JTVBPUlRfUlVMRSYmKG49ZSsxLGU9TCh0LmhyZWYpLnRoZW4oZnVuY3Rpb24odCl7cmV0dXJuIGsodCxjKX0pLnRoZW4oZnVuY3Rpb24odCl7cmV0dXJuIE4odCkuZm9yRWFjaChmdW5jdGlvbihlKXt0cnl7ci5pbnNlcnRSdWxlKGUsZS5zdGFydHNXaXRoKCJAaW1wb3J0Iik/bis9MTpyLmNzc1J1bGVzLmxlbmd0aCl9Y2F0Y2godCl7Y29uc29sZS5lcnJvcigiRXJyb3IgaW5zZXJ0aW5nIHJ1bGUgZnJvbSByZW1vdGUgY3NzIix7cnVsZTplLGVycm9yOnR9KX19KX0pLmNhdGNoKGZ1bmN0aW9uKHQpe2NvbnNvbGUuZXJyb3IoIkVycm9yIGxvYWRpbmcgcmVtb3RlIGNzcyIsdC50b1N0cmluZygpKX0pLGkucHVzaChlKSl9KX1jYXRjaCh0KXt2YXIgZT1vLmZpbmQoZnVuY3Rpb24odCl7cmV0dXJuIG51bGw9PXQuaHJlZn0pfHxkb2N1bWVudC5zdHlsZVNoZWV0c1swXTtudWxsIT1yLmhyZWYmJmkucHVzaChMKHIuaHJlZikudGhlbihmdW5jdGlvbih0KXtyZXR1cm4gayh0LGMpfSkudGhlbihmdW5jdGlvbih0KXtyZXR1cm4gTih0KS5mb3JFYWNoKGZ1bmN0aW9uKHQpe2UuaW5zZXJ0UnVsZSh0LGUuY3NzUnVsZXMubGVuZ3RoKX0pfSkuY2F0Y2goZnVuY3Rpb24odCl7Y29uc29sZS5lcnJvcigiRXJyb3IgbG9hZGluZyByZW1vdGUgc3R5bGVzaGVldCIsdCl9KSksY29uc29sZS5lcnJvcigiRXJyb3IgaW5saW5pbmcgcmVtb3RlIGNzcyBmaWxlIix0KX19KSxbMixQcm9taXNlLmFsbChpKS50aGVuKGZ1bmN0aW9uKCl7cmV0dXJuIG8uZm9yRWFjaChmdW5jdGlvbihlKXtpZigiY3NzUnVsZXMiaW4gZSl0cnl7dShlLmNzc1J1bGVzfHxbXSkuZm9yRWFjaChmdW5jdGlvbih0KXtuLnB1c2godCl9KX1jYXRjaCh0KXtjb25zb2xlLmVycm9yKCJFcnJvciB3aGlsZSByZWFkaW5nIENTUyBydWxlcyBmcm9tICIuY29uY2F0KGUuaHJlZiksdCl9fSksbn0pXX0pfSl9KHUoZS5vd25lckRvY3VtZW50LnN0eWxlU2hlZXRzKSxuKV07Y2FzZSAxOnJldHVyblsyLHQuc2VudCgpLmZpbHRlcihmdW5jdGlvbih0KXtyZXR1cm4gdC50eXBlPT09Q1NTUnVsZS5GT05UX0ZBQ0VfUlVMRX0pLmZpbHRlcihmdW5jdGlvbih0KXtyZXR1cm4gaCh0LnN0eWxlLmdldFByb3BlcnR5VmFsdWUoInNyYyIpKX0pXX19KX0pfWZ1bmN0aW9uIEkodCl7cmV0dXJuIHQudHJpbSgpLnJlcGxhY2UoL1siJ10vZywiIil9ZnVuY3Rpb24gRChvLGMpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciByLGk7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybls0LHEobyxjKV07Y2FzZSAxOnJldHVybiByPXQuc2VudCgpLGU9byxuPW5ldyBTZXQsZnVuY3Rpb24gZSh0KXsodC5zdHlsZS5mb250RmFtaWx5fHxnZXRDb21wdXRlZFN0eWxlKHQpLmZvbnRGYW1pbHkpLnNwbGl0KCIsIikuZm9yRWFjaChmdW5jdGlvbih0KXtuLmFkZChJKHQpKX0pLEFycmF5LmZyb20odC5jaGlsZHJlbikuZm9yRWFjaChmdW5jdGlvbih0KXt0IGluc3RhbmNlb2YgSFRNTEVsZW1lbnQmJmUodCl9KX0oZSksaT1uLFs0LFByb21pc2UuYWxsKHIuZmlsdGVyKGZ1bmN0aW9uKHQpe3JldHVybiBpLmhhcyhJKHQuc3R5bGUuZm9udEZhbWlseSkpfSkubWFwKGZ1bmN0aW9uKHQpe3ZhciBlPXQucGFyZW50U3R5bGVTaGVldD90LnBhcmVudFN0eWxlU2hlZXQuaHJlZjpudWxsO3JldHVybiBSKHQuY3NzVGV4dCxlLGMpfSkpXTtjYXNlIDI6cmV0dXJuWzIsdC5zZW50KCkuam9pbigiXG4iKV19dmFyIGUsbn0pfSl9ZnVuY3Rpb24gSCh1LGEpe3JldHVybiB2b2lkIDA9PT1hJiYoYT17fSksZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgaSxvLGM7cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybiBvPWcodSxhKSxpPW8ud2lkdGgsbz1vLmhlaWdodCxbNCxQKHUsYSwhMCldO2Nhc2UgMTpyZXR1cm5bNCxmdW5jdGlvbihvLGMpe3JldHVybiBkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBlLG4scixpO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gbnVsbD09Yy5mb250RW1iZWRDU1M/WzMsMV06KGU9Yy5mb250RW1iZWRDU1MsWzMsNV0pO2Nhc2UgMTpyZXR1cm4gYy5za2lwRm9udHM/KG49bnVsbCxbMyw0XSk6WzMsMl07Y2FzZSAyOnJldHVybls0LEQobyxjKV07Y2FzZSAzOm49dC5zZW50KCksdC5sYWJlbD00O2Nhc2UgNDplPW4sdC5sYWJlbD01O2Nhc2UgNTpyZXR1cm4oaT1lKSYmKHI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic3R5bGUiKSxpPWRvY3VtZW50LmNyZWF0ZVRleHROb2RlKGkpLHIuYXBwZW5kQ2hpbGQoaSksby5maXJzdENoaWxkP28uaW5zZXJ0QmVmb3JlKHIsby5maXJzdENoaWxkKTpvLmFwcGVuZENoaWxkKHIpKSxbMl19fSl9KX0oYz10LnNlbnQoKSxhKV07Y2FzZSAyOnJldHVybiB0LnNlbnQoKSxbNCxBKGMsYSldO2Nhc2UgMzpyZXR1cm4gdC5zZW50KCksZT1hLG49Yy5zdHlsZSxlLmJhY2tncm91bmRDb2xvciYmKG4uYmFja2dyb3VuZENvbG9yPWUuYmFja2dyb3VuZENvbG9yKSxlLndpZHRoJiYobi53aWR0aD0iIi5jb25jYXQoZS53aWR0aCwicHgiKSksZS5oZWlnaHQmJihuLmhlaWdodD0iIi5jb25jYXQoZS5oZWlnaHQsInB4IikpLG51bGwhPShyPWUuc3R5bGUpJiZPYmplY3Qua2V5cyhyKS5mb3JFYWNoKGZ1bmN0aW9uKHQpe25bdF09clt0XX0pLFs0LEYoYyxpLG8pXTtjYXNlIDQ6cmV0dXJuWzIsdC5zZW50KCldfXZhciBlLG4scn0pfSl9ZnVuY3Rpb24gTShsLGgpe3JldHVybiB2b2lkIDA9PT1oJiYoaD17fSksZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXt2YXIgbixyLGksbyxjLHUsYSxzO3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm4gcj1nKGwsaCksbj1yLndpZHRoLHI9ci5oZWlnaHQsWzQsSChsLGgpXTtjYXNlIDE6cmV0dXJuWzQsbSh0LnNlbnQoKSldO2Nhc2UgMjpyZXR1cm4gaT10LnNlbnQoKSxvPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImNhbnZhcyIpLGM9by5nZXRDb250ZXh0KCIyZCIpLHU9aC5waXhlbFJhdGlvfHxmdW5jdGlvbigpe3ZhciB0O3RyeXtlPXByb2Nlc3N9Y2F0Y2godCl7fXZhciBlPWUmJmUuZW52P2UuZW52LmRldmljZVBpeGVsUmF0aW86bnVsbDtyZXR1cm4gZSYmKHQ9cGFyc2VJbnQoZSwxMCksTnVtYmVyLmlzTmFOKHQpJiYodD0xKSksdHx8d2luZG93LmRldmljZVBpeGVsUmF0aW98fDF9KCksYT1oLmNhbnZhc1dpZHRofHxuLHM9aC5jYW52YXNIZWlnaHR8fHIsby53aWR0aD1hKnUsby5oZWlnaHQ9cyp1LGguc2tpcEF1dG9TY2FsZXx8KChlPW8pLndpZHRoPnB8fGUuaGVpZ2h0PnApJiYoZS53aWR0aD5wJiZlLmhlaWdodD5wP2Uud2lkdGg+ZS5oZWlnaHQ/KGUuaGVpZ2h0Kj1wL2Uud2lkdGgsZS53aWR0aD1wKTooZS53aWR0aCo9cC9lLmhlaWdodCxlLmhlaWdodD1wKTplLndpZHRoPnA/KGUuaGVpZ2h0Kj1wL2Uud2lkdGgsZS53aWR0aD1wKTooZS53aWR0aCo9cC9lLmhlaWdodCxlLmhlaWdodD1wKSksby5zdHlsZS53aWR0aD0iIi5jb25jYXQoYSksby5zdHlsZS5oZWlnaHQ9IiIuY29uY2F0KHMpLGguYmFja2dyb3VuZENvbG9yJiYoYy5maWxsU3R5bGU9aC5iYWNrZ3JvdW5kQ29sb3IsYy5maWxsUmVjdCgwLDAsby53aWR0aCxvLmhlaWdodCkpLGMuZHJhd0ltYWdlKGksMCwwLG8ud2lkdGgsby5oZWlnaHQpLFsyLG9dfXZhciBlfSl9KX10LmdldEZvbnRFbWJlZENTUz1mdW5jdGlvbihlLG4pe3JldHVybiB2b2lkIDA9PT1uJiYobj17fSksZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3JldHVyblsyLEQoZSxuKV19KX0pfSx0LnRvQmxvYj1mdW5jdGlvbihlLG4pe3JldHVybiB2b2lkIDA9PT1uJiYobj17fSksZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuWzQsTShlLG4pXTtjYXNlIDE6cmV0dXJuWzQsKG89dC5zZW50KCksdm9pZCAwPT09YyYmKGM9e30pLG8udG9CbG9iP25ldyBQcm9taXNlKGZ1bmN0aW9uKHQpe28udG9CbG9iKHQsYy50eXBlfHwiaW1hZ2UvcG5nIixjLnF1YWxpdHl8fDEpfSk6bmV3IFByb21pc2UoZnVuY3Rpb24odCl7Zm9yKHZhciBlPXdpbmRvdy5hdG9iKG8udG9EYXRhVVJMKGMudHlwZXx8dm9pZCAwLGMucXVhbGl0eXx8dm9pZCAwKS5zcGxpdCgiLCIpWzFdKSxuPWUubGVuZ3RoLHI9bmV3IFVpbnQ4QXJyYXkobiksaT0wO2k8bjtpKz0xKXJbaV09ZS5jaGFyQ29kZUF0KGkpO3QobmV3IEJsb2IoW3JdLHt0eXBlOmMudHlwZXx8ImltYWdlL3BuZyJ9KSl9KSldO2Nhc2UgMjpyZXR1cm5bMix0LnNlbnQoKV19dmFyIG8sY30pfSl9LHQudG9DYW52YXM9TSx0LnRvSnBlZz1mdW5jdGlvbihlLG4pe3JldHVybiB2b2lkIDA9PT1uJiYobj17fSksZCh0aGlzLHZvaWQgMCx2b2lkIDAsZnVuY3Rpb24oKXtyZXR1cm4gdih0aGlzLGZ1bmN0aW9uKHQpe3N3aXRjaCh0LmxhYmVsKXtjYXNlIDA6cmV0dXJuWzQsTShlLG4pXTtjYXNlIDE6cmV0dXJuWzIsdC5zZW50KCkudG9EYXRhVVJMKCJpbWFnZS9qcGVnIixuLnF1YWxpdHl8fDEpXX19KX0pfSx0LnRvUGl4ZWxEYXRhPWZ1bmN0aW9uKHIsaSl7cmV0dXJuIHZvaWQgMD09PWkmJihpPXt9KSxkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3ZhciBlLG47cmV0dXJuIHYodGhpcyxmdW5jdGlvbih0KXtzd2l0Y2godC5sYWJlbCl7Y2FzZSAwOnJldHVybiBuPWcocixpKSxlPW4ud2lkdGgsbj1uLmhlaWdodCxbNCxNKHIsaSldO2Nhc2UgMTpyZXR1cm5bMix0LnNlbnQoKS5nZXRDb250ZXh0KCIyZCIpLmdldEltYWdlRGF0YSgwLDAsZSxuKS5kYXRhXX19KX0pfSx0LnRvUG5nPWZ1bmN0aW9uKGUsbil7cmV0dXJuIHZvaWQgMD09PW4mJihuPXt9KSxkKHRoaXMsdm9pZCAwLHZvaWQgMCxmdW5jdGlvbigpe3JldHVybiB2KHRoaXMsZnVuY3Rpb24odCl7c3dpdGNoKHQubGFiZWwpe2Nhc2UgMDpyZXR1cm5bNCxNKGUsbildO2Nhc2UgMTpyZXR1cm5bMix0LnNlbnQoKS50b0RhdGFVUkwoKV19fSl9KX0sdC50b1N2Zz1IfSk7" referrerpolicy="no-referrer"></script>
-    <script>
-      (function() {
-        // Standalone guard: only activate the editor host-bridge when running
-        // inside the editor preview iframe. Opened directly as a file, this
-        // returns immediately so native fetch / localStorage / URL.createObjectURL
-        // (downloads) work normally.
-        if (window.parent === window.self) return;
-        // Capture host references before any artifact code runs: Window.parent
-        // is [Replaceable] (a top-level `var parent` in artifact code would
-        // replace the accessor with a data property), and a top-level
-        // `const crypto` would shadow the global — either would otherwise
-        // silently break the bridge for artifacts that worked before.
-        const realParent = window.parent;
-        const cryptoObj = window.crypto;
-        // crypto.randomUUID exists only in Secure Contexts; fall back to a
-        // unique non-crypto id elsewhere (http://LAN-IP dev flows) —
-        // uniqueness is what the bridge needs, unpredictability is
-        // defense-in-depth on top of the source guards.
-        const newRequestId =
-          cryptoObj && typeof cryptoObj.randomUUID === "function"
-            ? function () { return cryptoObj.randomUUID(); }
-            : function () { return Date.now() + "-" + Math.random(); };
-        const originalConsole = window.console;
-        window.console = {
-          log: (...args) => {
-            originalConsole.log(...args);
-            realParent.postMessage({ type: 'console', message: args.join(' ') }, '*');
-          },
-          error: (...args) => {
-            originalConsole.error(...args);
-            realParent.postMessage({ type: 'console', message: 'Error: ' + args.join(' ') }, '*');
-          },
-          warn: (...args) => {
-            originalConsole.warn(...args);
-            realParent.postMessage({ type: 'console', message: 'Warning: ' + args.join(' ') }, '*');
-          }
-        };
-
-        // Bridge request ids are crypto-random (not sequential) so they
-        // cannot be predicted by other frames in the tab.
-        let callbacksMap = new Map();
-        let streamControllers = new Map();
-        
-        window.claude = {
-          complete: (prompt) => {
-            return new Promise((resolve, reject) => {
-              const id = newRequestId();
-              callbacksMap.set(id, { resolve, reject });
-              realParent.postMessage({ type: 'claudeComplete', id, prompt }, '*');
-            });
-          }
-        };
-
-        window.storage = {
-          get: (key, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = newRequestId();
-              callbacksMap.set(id, { resolve, reject });
-              realParent.postMessage({ type: 'storageGet', id, key, shared }, '*');
-            });
-          },
-          set: (key, value, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = newRequestId();
-              callbacksMap.set(id, { resolve, reject });
-              realParent.postMessage({ type: 'storageSet', id, key, value, shared }, '*');
-            });
-          },
-          delete: (key, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = newRequestId();
-              callbacksMap.set(id, { resolve, reject });
-              realParent.postMessage({ type: 'storageDelete', id, key, shared }, '*');
-            });
-          },
-          list: (prefix, shared = false) => {
-            return new Promise((resolve, reject) => {
-              const id = newRequestId();
-              callbacksMap.set(id, { resolve, reject });
-              realParent.postMessage({ type: 'storageList', id, prefix, shared }, '*');
-            });
-          }
-        };
-
-        let pendingBlobs = new Map();
-        URL.createObjectURL = (blob) => {
-          // Store the blob and create an ID and URL for it
-          const blobId = `blob-${Date.now()}-${Math.random()}`;
-          pendingBlobs.set(blobId, blob);
-          return `blob-request://${blobId}`;
-        };
-
-        URL.revokeObjectURL = (url) => {
-          // Remove the blob from our store
-          const blobId = url.replace("blob-request://", "");
-          pendingBlobs.delete(blobId);
-        };
-
-        const getBlobFromURL = (url) => {
-          const blobId = url.replace("blob-request://", "");
-          return pendingBlobs.get(blobId);
-        };
-
-        // Override global fetch with streaming support
-        window.fetch = (url, init = {}) => {
-          return new Promise((resolve, reject) => {
-            const id = newRequestId();
-            const channelId = `fetch-${id}-${Date.now()}`;
-            
-            callbacksMap.set(id, { 
-              resolve: (response) => {
-                // Null-body statuses: Response(stream, {status: 204}) throws
-                // per the Fetch spec, which would escape this resolver and
-                // hang the artifact's await forever.
-                if (response.status === 204 || response.status === 205 || response.status === 304) {
-                  try {
-                    resolve(new Response(null, {
-                      status: response.status,
-                      statusText: response.statusText,
-                      headers: response.headers
-                    }));
-                  } catch (err) {
-                    // Invalid statusText/header bytes can throw here too.
-                    reject(new TypeError(
-                      'Bridge fetch: unconstructable response (status ' + response.status + ')'
-                    ));
-                  }
-                  return;
-                }
-                // Create a ReadableStream for the response body
-                const stream = new ReadableStream({
-                  start(controller) {
-                    streamControllers.set(channelId, controller);
-                  },
-                  cancel() {
-                    streamControllers.delete(channelId);
-                  }
-                });
-                
-                // Create and return the Response with the stream. Response()
-                // requires status in [200, 599]; an opaque/no-cors fetch
-                // forwards status 0, which would throw here and escape the
-                // resolver, hanging the artifact's await. Surface it as a
-                // network-error-shaped rejection instead.
-                try {
-                  resolve(new Response(stream, {
-                    status: response.status,
-                    statusText: response.statusText,
-                    headers: response.headers
-                  }));
-                } catch (err) {
-                  streamControllers.delete(channelId);
-                  reject(new TypeError(
-                    'Bridge fetch: unconstructable response (status ' + response.status + ')'
-                  ));
-                }
-              },
-              reject,
-              channelId
-            });
-            
-            realParent.postMessage({
-              type: 'proxyFetch',
-              id,
-              url,
-              init,
-              channelId
-            }, '*');
-          });
-        };
-
-        window.addEventListener('message', async (event) => {
-          // Only the embedding parent may drive the bridge — sibling and
-          // nested frames can also postMessage into this window.
-          if (event.source !== realParent) return;
-          if (event.data.type === 'takeScreenshot') {
-            // Echo the request's nonce so the requester can correlate the
-            // reply to ITS request — a reply without the expected nonce
-            // (e.g. from a stale pre-remount artifact) is ignored upstream.
-            const screenshotNonce = event.data.nonce;
-            const rootElement = document.getElementById('artifacts-component-root-html');
-            if (!rootElement) {
-              realParent.postMessage({
-                type: 'screenshotError',
-                nonce: screenshotNonce,
-                error: new Error('Root element not found'),
-              }, '*');
-              return;
-            }
-            // Catch CDN load failures (htmlToImage undefined) and toPng errors
-            // so the parent always gets a response instead of hanging forever.
-            try {
-              const screenshot = await htmlToImage.toPng(rootElement, {
-                imagePlaceholder:
-                  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdjePDgwX8ACOQDoNsk0PMAAAAASUVORK5CYII=",
-              });
-              realParent.postMessage({
-                type: 'screenshotData',
-                nonce: screenshotNonce,
-                data: screenshot,
-              }, '*');
-            } catch (err) {
-              realParent.postMessage({
-                type: 'screenshotError',
-                nonce: screenshotNonce,
-                error: err instanceof Error ? err : new Error(String(err)),
-              }, '*');
-            }
-          } else if (event.data.type === 'claudeComplete') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.completion);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'proxyFetchResponse') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-              callbacksMap.delete(event.data.id);
-            } else {
-              // Initial response with headers, status, etc.
-              callback.resolve({
-                status: event.data.status,
-                statusText: event.data.statusText,
-                headers: event.data.headers
-              });
-              // Don't delete the callback yet if streaming
-              if (!event.data.body) {
-                callbacksMap.delete(event.data.id);
-              }
-            }
-          } else if (event.data.type === 'proxyFetchStream') {
-            // Handle streaming data chunks
-            const controller = streamControllers.get(event.data.channelId);
-            if (controller) {
-              if (event.data.error) {
-                controller.error(new Error(event.data.error));
-                streamControllers.delete(event.data.channelId);
-              } else if (event.data.done) {
-                controller.close();
-                streamControllers.delete(event.data.channelId);
-                // Clean up the callback
-                const callback = Array.from(callbacksMap.entries()).find(
-                  ([_, value]) => value.channelId === event.data.channelId
-                );
-                if (callback) {
-                  callbacksMap.delete(callback[0]);
-                }
-              } else if (event.data.chunk) {
-                controller.enqueue(new Uint8Array(event.data.chunk));
-              }
-            }
-          } else if (event.data.type === 'storageGet') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageSet') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageDelete') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          } else if (event.data.type === 'storageList') {
-            const callback = callbacksMap.get(event.data.id);
-            if (!callback) return;
-            if (event.data.error) {
-              callback.reject(new Error(event.data.error));
-            } else {
-              callback.resolve(event.data.result);
-            }
-            callbacksMap.delete(event.data.id);
-          }
-        });
-
-        window.addEventListener('click', (event) => {
-          const isEl = event.target instanceof HTMLElement;
-          if (!isEl) return;
-    
-          // find ancestor links
-          const linkEl = event.target.closest("a");
-          if (!linkEl || !linkEl.href) return;
-    
-          event.preventDefault();
-          event.stopImmediatePropagation();
-    
-          if (linkEl.href.startsWith("blob-request:")) {
-            const blob = getBlobFromURL(linkEl.href);
-            if (!blob) return;
-            void blob.arrayBuffer().then((data) => {
-              realParent.postMessage({
-                type: "downloadFile",
-                filename: linkEl.download,
-                data,
-                mimeType: blob.type || "application/octet-stream",
-              });
-            });
-          } else if (linkEl.href.startsWith("data:")) {
-            const [header, base64Data] = linkEl.href.split(",");
-            const mimeMatch = header.match(/data:([^;]+)/);
-            const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
-            const binaryString = atob(base64Data);
-            const data = Uint8Array.from(binaryString, (c) =>
-              c.charCodeAt(0),
-            ).buffer;
-            realParent.postMessage({
-              type: "downloadFile",
-              filename: linkEl.download,
-              data,
-              mimeType,
-            });
-          } else {
-            let linkUrl;
-            try {
-              linkUrl = new URL(linkEl.href);
-            } catch (error) {
-              return;
-            }
-    
-            if (linkUrl.hostname === window.location.hostname) return;
-      
-            realParent.postMessage({
-              type: 'openExternal',
-              href: linkEl.href,
-            }, '*');
-          }
-      });
-
-        const originalOpen = window.open;
-        window.open = function (url) {
-          realParent.postMessage({
-            type: "openExternal",
-            href: url,
-          }, "*");
-        };
-
-        window.addEventListener('error', (event) => {
-          realParent.postMessage({ type: 'console', message: 'Uncaught Error: ' + event.message }, '*');
-        });
-      })();
-    </script>
-  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1875,7 +1512,7 @@ p{text-wrap:pretty}
 .appnav{transform:translateZ(0)}
 </style>
 </head>
-<body id="artifacts-component-root-html">
+<body>
 
 
 <canvas id="app_sea" aria-hidden="true"></canvas>
@@ -2141,6 +1778,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="dt-section-head">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Comissões</h3><span class="last-edit" id="nv_comissao_lastedit"></span></div>
   <div class="nv-toolbar">
+    <button class="nv-editbtn" id="nv_comissao_arquivo">🗂 Anos anteriores</button>
     <button class="nv-editbtn" id="nv_comissao_edit">✎ Editar tabela</button>
     <span class="nv-edit-actions" id="nv_comissao_edit_actions" hidden="">
       <button class="dt-colbtn" id="nv_comissao_addcol">+ coluna</button>
@@ -2423,6 +2061,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="stats-grid" id="ppss_stats"></div>
 
 <button class="nv-editbtn sec-toggle" id="ppss_tbl_toggle">📋 Ver / editar tabela completa</button>
+<button class="nv-editbtn sec-toggle" id="ppss_arquivo">🗂 Anos anteriores</button>
 <div id="ppss_tbl_section" hidden="">
 <div class="dt-section-head">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Pedidos de Serviço</h3><span class="last-edit" id="ppss_tbl_lastedit"></span></div>
@@ -2871,15 +2510,6 @@ var SB_TABLE=SB_URL+"/rest/v1/agenda_data";
 // Override de teste: localStorage.setItem('aa_backend_override','local') força o modo sem sync;
 // removeItem volta ao normal (recarregar a página nos dois casos).
 var BACKEND_OVERRIDE=localStorage.getItem("aa_backend_override")||null;
-/* Fora do iframe do artifact não existe window.storage (bridge) — em modo local, persiste no localStorage. */
-if(!window.storage){
-  window.storage={
-    get:async function(k){var v=localStorage.getItem(k);return v==null?null:{key:k,value:v};},
-    set:async function(k,v){localStorage.setItem(k,String(v));},
-    delete:async function(k){localStorage.removeItem(k);},
-    list:async function(prefix){return Object.keys(localStorage).filter(function(k){return!prefix||k.indexOf(prefix)===0;}).map(function(k){return{key:k,value:localStorage.getItem(k)};});}
-  };
-}
 function sbHeaders(extra){var tok=aaToken();var bearer=tok?tok:SB_KEY;var h={apikey:SB_KEY,Authorization:"Bearer "+bearer};if(extra)Object.assign(h,extra);return h;}
 function bkSynced(){return bk==="supabase";}
 
@@ -3135,8 +2765,9 @@ async function initBkSupabase(){
   }catch(e){console.warn("Supabase indisponível:",e.message);bk="local";}
 }
 
-async function sbGetDoc(){
-  if(dc)return dc;
+var dcLoading=null; // carga em andamento: chamadas simultâneas esperam a mesma, em vez de cada uma trocar `dc`
+function sbGetDoc(){return dc?Promise.resolve(dc):dcLoading||(dcLoading=sbLoadDoc());}
+async function sbLoadDoc(){
   try{
     var r=await fetch(SB_TABLE+"?select=key,value,updated_at&key=neq.ag_config",{headers:sbHeaders()});
     if(!r.ok)throw new Error("HTTP "+r.status);
@@ -3234,14 +2865,14 @@ async function svs(k,v){
     if(!dc)await sbGetDoc();
     if(bk==="supabase"){dc[k]=val;schedFlushKey(k);return;}
   }
-  try{await window.storage.set(k,val);}catch(e){}
+  try{localStorage.setItem(k,val);}catch(e){}
 }
 async function gts(k){
   if(bk==="supabase"&&!DEVICE_KEYS[k]){
     var d=await sbGetDoc();
     if(bk==="supabase")return d[k]!==undefined?d[k]:null;
   }
-  try{var r=await window.storage.get(k);return(r&&r.value)?r.value:null;}catch(e){return null;}
+  try{return localStorage.getItem(k)||null;}catch(e){return null;}
 }
 async function gtj(k){var v=await gts(k);try{return v?JSON.parse(v):null;}catch(e){return null;}}
 
@@ -3918,6 +3549,40 @@ function auditPush(entries){
 }
 // Trilha e "última edição" só acumulam e são gravadas a cada save de qualquer aba: num conflito de
 // gravação, junta o que é local com o que veio do servidor e regrava, em vez de descartar e avisar.
+/* ── Virada de ano de uma lista (PPSS, Comissões) ──
+   A lista viva pertence ao ano gravado em <chave>_ano. Na primeira carga num ano novo ela vai inteira para o
+   arquivo do ano que fechou (consulta em "🗂 Anos anteriores") e a lista viva fica só com o que `keep`
+   mantém. Tudo no servidor: quem abre primeiro grava, os demais recebem pelo sync. Devolve a lista nova,
+   ou null se não havia virada a fazer. */
+function arqKey(key,ano){return key.replace(/_v1$/,"_"+ano+"_v1");}
+async function rollList(key,rows,keep){
+  var yk=arqKey(key,"ano"),y=+(await gts(yk))||2026; // sem marcador: a lista é de 2026, ano em que esta virada entrou
+  if(y>=CUR_YEAR)return null;
+  await svs(yk,String(CUR_YEAR));
+  if(!rows.length)return null;
+  var kept=rows.filter(keep);
+  await svs(arqKey(key,y),rows);
+  await svs(key,kept);
+  return kept;
+}
+/* Consulta somente leitura dos anos arquivados de uma lista, com as colunas da tabela viva. */
+async function openArquivo(titulo,key,cols,ano){
+  var anos=[];
+  for(var y=CUR_YEAR-1;y>=2025;y--)if(await gtj(arqKey(key,y)))anos.push(y);
+  var bg=ensureModal("arquivoBg",titulo+" — anos anteriores"),body=bg.querySelector(".mbody");
+  bg.classList.add("open");
+  if(!anos.length){body.innerHTML='<div class="empty">Nenhum ano arquivado ainda — a lista do ano corrente é arquivada na virada do ano.</div>';return;}
+  ano=ano||anos[0];
+  var rows=(await gtj(arqKey(key,ano)))||[];
+  body.innerHTML='<div class="nv-toolbar" style="justify-content:flex-start">'+
+    anos.map(function(a){return '<button type="button" class="chip-btn'+(a===ano?' active" style="background:var(--c-blue);border-color:var(--c-blue)':'')+'" data-y="'+a+'">'+a+'</button>';}).join("")+
+    '<span style="font-size:11px;font-weight:600;color:var(--text3)">'+rows.length+' registro(s) · somente consulta</span></div>'+
+    '<div class="dt-table-wrap" style="max-height:62vh;overflow:auto"><table class="dt-table"><thead><tr>'+
+    cols.map(function(c){return '<th>'+esc(c.title)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr>'+cols.map(function(c){return colTd(r,c,false,"dt-cell","dt-cell-ro");}).join("")+'</tr>';}).join("")+
+    '</tbody></table></div>';
+  body.querySelectorAll("[data-y]").forEach(function(b){b.onclick=function(){openArquivo(titulo,key,cols,+b.dataset.y);};});
+}
 function auditId(e){return e.ts+"|"+e.scope+"|"+e.rowId+"|"+e.action+"|"+e.field;}
 // Entradas vindas do servidor reaproveitam o objeto já em memória: listas de lançamentos abertas guardam
 // referência a ele, e o estorno marca `estornado` nesse objeto.
@@ -5878,19 +5543,13 @@ document.getElementById("addyearbtn").onclick=async function(){
   await addYear(next);toast("✓ "+next+" adicionado.","ok");
 };
 /* ── VIRADA DE ANO AUTOMÁTICA ──
-   Ao abrir o app num ano-calendário novo: arquiva snapshot integral do ano anterior
-   (aa_hist_<ano>), adiciona o ano novo à Agenda, marca aa_rollover_pending — cada módulo
-   (Comissões, PPSS, Férias) aplica sua regra de continuidade ao carregar — e mostra o aviso
-   único com o pedido de renovação dos PPSS. Nenhuma ação do operador é necessária. */
+   Ao abrir o app num ano-calendário novo: adiciona o ano novo à Agenda e mostra, uma vez por aparelho
+   (aa_rollover_pending), o aviso com o pedido de renovação dos PPSS. PPSS e Comissões fazem a própria
+   virada no servidor ao carregar (rollList). Nenhuma ação do operador é necessária. */
 (function(){
   function roll(){
     var lastY=activeYears[activeYears.length-1];
     if(CUR_YEAR<=lastY){aaShowRollNotice(null);return;}
-    try{
-      var snap={};
-      for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^aa_/.test(k)&&!/^aa_(hist_|rd_|session|bio_)/.test(k))snap[k]=localStorage.getItem(k);}
-      localStorage.setItem("aa_hist_"+lastY,JSON.stringify(snap));
-    }catch(e){}
     try{localStorage.setItem("aa_rollover_pending",JSON.stringify({from:lastY,to:CUR_YEAR}));}catch(e){}
     var chain=Promise.resolve();
     for(var y=lastY+1;y<=CUR_YEAR;y++)(function(yy){chain=chain.then(function(){return addYear(yy);});})(y);
@@ -5907,9 +5566,9 @@ document.getElementById("addyearbtn").onclick=async function(){
     bg.querySelector(".mbody").innerHTML=
       '<div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;line-height:1.55">'+
       '<div>✅ <b>Continuam automaticamente:</b> demandas do dia, eficiência dos meios e tabela do CONDEF, PPSS com recurso indicado / serviço em andamento, timeline de CONDEF (a última condição segue evoluindo dia a dia), estoque de CLG (o novo ano parte do estoque de 31/12), previsão de duração (médias acumuladas com todo o histórico), horas de motores, militares do departamento e frota da Garagem.</div>'+
-      '<div>♻ <b>Reiniciados para '+p.to+':</b> comissões concluídas (arquivadas — as em andamento na virada continuam), PPSS concluídos/cancelados, percentual de férias gozadas (novo ciclo criado) e relatórios mensais da Garagem.</div>'+
+      '<div>♻ <b>Reiniciados para '+p.to+':</b> comissões concluídas (arquivadas — as em andamento na virada continuam), PPSS sem recurso indicado, percentual de férias gozadas (novo ciclo criado) e relatórios mensais da Garagem.</div>'+
       '<div style="background:color-mix(in srgb,var(--c-amber) 14%,transparent);border:1px solid var(--c-amber);border-radius:8px;padding:9px 11px">⚠ <b>PPSS:</b> solicite aos Navios a <b>renovação dos pedidos</b> vinculados às restrições de CONDEF, visando o orçamento de '+p.to+'.</div>'+
-      '<div>🗂 O ano de '+p.from+' permanece disponível para consulta nas próprias abas (navegação de anos e timelines) — snapshot arquivado automaticamente.</div>'+
+      '<div>🗂 O ano de '+p.from+' permanece disponível para consulta nas próprias abas (navegação de anos e timelines) e no botão “🗂 Anos anteriores” de PPSS e de CONDEF › Comissões.</div>'+
       '</div>';
     bg.classList.add("open");
   };
@@ -6741,20 +6400,14 @@ setTimeout(hideSplash,12000);
     if(c==null){try{c=JSON.parse(localStorage.getItem(NAVIOS_COMISSAO_COLS_KEY));}catch(e){}}
     if(c&&c.length)navComissaoCols=c;
     navComissaoCols.forEach(function(col){if(col.key==="inicio"||col.key==="fim")col.type="date";});
-    // Virada de ano: comissões concluídas até 31/12 são arquivadas (ficam no snapshot);
-    // só continuam as que atravessam a virada (fim em jan do ano novo em diante).
-    try{
-      var _rp2=JSON.parse(localStorage.getItem("aa_rollover_pending")||"null");
-      if(_rp2&&!localStorage.getItem("aa_rd_com_"+_rp2.to)){
-        var _j1=new Date(_rp2.to,0,1).getTime(),_n0=navComissoes.length;
-        navComissoes=navComissoes.filter(function(c){
-          var f=c&&c.fim?new Date(String(c.fim).split("/").reverse().join("-")+"T00:00:00").getTime():0;
-          return f>=_j1||String(c&&c.status||"")==="Em andamento";
-        });
-        if(navComissoes.length!==_n0)navSaveComissoes();
-        localStorage.setItem("aa_rd_com_"+_rp2.to,"1");
-      }
-    }catch(e){}
+    // Virada de ano: só continuam na lista as comissões que atravessam a virada (fim em jan do ano novo em
+    // diante) ou ainda em andamento; a lista inteira do ano que fechou fica em "🗂 Anos anteriores".
+    var j1=new Date(CUR_YEAR,0,1).getTime();
+    var kept=await rollList(NAVIOS_COMISSAO_KEY,navComissoes,function(c){
+      var f=c&&c.fim?new Date(String(c.fim).split("/").reverse().join("-")+"T00:00:00").getTime():0;
+      return f>=j1||String(c&&c.status||"")==="Em andamento";
+    });
+    if(kept){navComissoes=kept;navSaveComissoes();}
   }
   function navSaveComissoes(){try{localStorage.setItem(NAVIOS_COMISSAO_KEY,JSON.stringify(navComissoes));}catch(e){}}
   function navSaveComissaoCols(){try{localStorage.setItem(NAVIOS_COMISSAO_COLS_KEY,JSON.stringify(navComissaoCols));}catch(e){}}
@@ -7069,7 +6722,8 @@ setTimeout(hideSplash,12000);
   function navFindCard(cid){return navCards.find(function(c){return c.id===cid;});}
   navGetState=function(){if(!navLoaded)return null;return{ships:JSON.parse(JSON.stringify(navShips)),cards:JSON.parse(JSON.stringify(navCards)),cols:cloneCols(navCols)};};
   // Consulta das comissões pelo importador de CLG sem precisar abrir a aba CONDEF (carrega sob demanda).
-  navGetComissoes=async function(){if(!navComissoes.length)await navLoadComissoes();return navComissoes;};
+  // comArquivo: junta as do ano que fechou (quem importa dezembro em janeiro precisa delas)
+  navGetComissoes=async function(comArquivo){if(!navComissoes.length)await navLoadComissoes();return comArquivo?navComissoes.concat((await gtj(arqKey(NAVIOS_COMISSAO_KEY,CUR_YEAR-1)))||[]):navComissoes;};
   /* ── ABA IMPORTAR — PMPE (PDF → tabela Comissões do CONDEF) ──
      Extração POSICIONAL validada contra os PDFs reais: cada página é uma tabela sem
      bordas; as colunas vêm dos centros dos rótulos do cabeçalho (linhas 8/9 visuais)
@@ -7483,6 +7137,7 @@ setTimeout(hideSplash,12000);
     document.getElementById("nv_condef_edit_btn").onclick=navOpenEditShipPicker;
     document.getElementById("nv_ppsslink_open_btn").onclick=navOpenPpssLinkShipPicker;
     navBindComissaoTable();
+    document.getElementById("nv_comissao_arquivo").onclick=function(){openArquivo("Comissões",NAVIOS_COMISSAO_KEY,navComissaoCols);};
     wireCardsGrid({gridId:"nv_grid",addcardId:"nv_addcard",st:navCardSt,
       getCards:function(){return navCards;},setCards:function(v){navCards=v;},
       save:navSaveCards,pushTag:"navPush",key:function(){return NAVIOS_CARDS_KEY;},
@@ -8534,7 +8189,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     if(!files.length){toast("Selecione ao menos um arquivo ODS de CLG.","info");impClgRender();return;}
     await clgInit(); // garante os dados de CLG carregados mesmo sem a aba ter sido aberta
     var coms=[];
-    try{coms=await navGetComissoes();}catch(e){}
+    try{coms=await navGetComissoes(true);}catch(e){}
     var parsed=[];
     for(var i=0;i<files.length;i++){
       try{
@@ -9250,20 +8905,14 @@ function openPpssKpiDrawer(navio,metric,tipo){
   renderPpss=function(){renderPpssKpis();renderPpssWorklist();renderPpssMacro();renderPpssStats();renderPpssTable();renderPpssCards();};
   ppssInit=function(){return ppssInitP||(ppssInitP=(async function(){
     await ppssLoad();
-    // Virada de ano: PPSS concluídos/cancelados do ano anterior são arquivados (snapshot);
-    // continuam só os com recurso indicado / serviço em andamento, a título de acompanhamento.
-    try{
-      var _rp3=JSON.parse(localStorage.getItem("aa_rollover_pending")||"null");
-      if(_rp3&&!localStorage.getItem("aa_rd_ppss_"+_rp3.to)){
-        var _keep=ppssRows.filter(function(r){
-          var st=r.situacao||"";
-          return st==="Recurso Indicado"||(st==="Falta Indicar"&&moneyVal(r.recInd)>0);
-        });
-        if(_keep.length!==ppssRows.length){ppssRows=_keep;ppssSaveRows();}
-        localStorage.setItem("aa_rd_ppss_"+_rp3.to,"1");
-        toast("Virada de ano: PPSS de "+_rp3.from+" arquivados. Solicite aos Navios a renovação dos PPSS para o orçamento de "+_rp3.to+".","info");
-      }
-    }catch(e){}
+    // Virada de ano: no ano novo ficam só os PPSS com recurso indicado (os demais são renovados pelos
+    // Navios); a lista inteira do ano que fechou fica em "🗂 Anos anteriores".
+    var kept=await rollList(PPSS_KEY,ppssRows,function(r){
+      var st=r.situacao||"";
+      return st==="Recurso Indicado"||(st==="Falta Indicar"&&moneyVal(r.recInd)>0);
+    });
+    if(kept){ppssRows=kept;ppssSaveRows();toast("Virada de ano: os PPSS do ano que fechou estão em 🗂 Anos anteriores. Solicite aos Navios a renovação dos PPSS para o orçamento de "+CUR_YEAR+".","info");}
+    document.getElementById("ppss_arquivo").onclick=function(){openArquivo("PPSS",PPSS_KEY,ppssCols);};
     var selNav=document.getElementById("ppss_f_navio");
     if(selNav)selNav.innerHTML='<option value="">Todos os navios</option>'+PPSS_NAVIOS.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join("");
     if(selNav)selNav.onchange=function(){ppssFlt.navio=selNav.value;ppssWorklistPage=0;ppssRenderFiltered();};
