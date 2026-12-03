@@ -3100,6 +3100,32 @@ function impManter(novos,antigos,chave){
   novos.forEach(function(n){var i=antigos.findIndex(function(a){return chave.every(function(c){return a[c]===n[c];});});if(i<0)return;
     var a=antigos.splice(i,1)[0];n.sel=a.sel;if(n.status==="dias")n.dias=a.dias;if(n.status==="data")n.dataStr=a.dataStr;});
 }
+/* Utilitários de precisão da leitura (2026-12): nº de evento normalizado ("2.8" → "02.08"),
+   colunas achadas pelo TEXTO do cabeçalho (inserir/mover coluna não desloca a leitura) e
+   conferência do lote de vários meses (mês repetido / mês faltando). */
+function impNormEvt(v){var t=String(v==null?"":v).trim().replace(/,/g,".");var m=/^(\d{1,2})[.\-\/ ](\d{1,2})$/.exec(t);return m?m[1].padStart(2,"0")+"."+m[2].padStart(2,"0"):t;}
+function impNormHdr(v){return String(v==null?"":v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[º°]/g,"O").toUpperCase().replace(/\s+/g," ").trim();}
+function impHdrCols(rows,spec,req,maxScan){
+  for(var i=0;i<Math.min(rows.length,maxScan||20);i++){
+    var cols={},r=rows[i]||[];
+    for(var j=0;j<r.length;j++){var t=impNormHdr(r[j]);if(!t)continue;Object.keys(spec).forEach(function(k){if(!(k in cols)&&spec[k].test(t))cols[k]=j;});}
+    if(req.every(function(k){return k in cols;})){cols._row=i;return cols;}
+  }
+  return null;
+}
+function impLoteMeses(pfs,avisos){
+  pfs.sort(function(a,b){return a.refKey<b.refKey?-1:(a.refKey>b.refKey?1:0);});
+  var out=[];
+  pfs.forEach(function(pf){
+    var prev=out[out.length-1];
+    if(prev&&prev.refKey===pf.refKey){avisos.push("o mês "+pf.refKey.slice(5)+"/"+pf.refKey.slice(0,4)+" veio em dois arquivos ("+prev.arquivo+" e "+pf.arquivo+") — só o primeiro foi considerado; retire o duplicado");return;}
+    if(prev){var y=+prev.refKey.slice(0,4),m=+prev.refKey.slice(5)+1;if(m>12){m=1;y++;}var esp=y+"-"+String(m).padStart(2,"0");
+      if(esp!==pf.refKey)avisos.push("falta(m) mês(es) entre "+prev.refKey.slice(5)+"/"+prev.refKey.slice(0,4)+" e "+pf.refKey.slice(5)+"/"+pf.refKey.slice(0,4)+" no lote — o cálculo de "+pf.refKey.slice(5)+"/"+pf.refKey.slice(0,4)+" acumula o período inteiro; inclua a planilha que falta");}
+    out.push(pf);
+  });
+  pfs.length=0;out.forEach(function(x){pfs.push(x);});
+  return pfs;
+}
 function impMudou(q){
   if(impLida[q]===impVer(q))return false;
   toast("⚠ Os dados mudaram depois que a planilha foi lida. Nada foi gravado: clique em Ler de novo.","err");return true;
@@ -7173,7 +7199,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       if(e.tipo==="ADM")return; // ADM não é comissão operativa
       vistos[e.meio+"|"+e.nEvt]=true;
       var fimT=pmpeImpDate(e.fim); // encerradas TAMBÉM entram (viram "Concluída" no status auto)
-      var row=navComissoes.find(function(r){return String(r.meio||"").trim()===e.meio&&String(r.pmpe||"").trim()===e.nEvt;});
+      var row=navComissoes.find(function(r){return String(r.meio||"").trim()===e.meio&&impNormEvt(r.pmpe)===impNormEvt(e.nEvt);});
       var it={e:e,meio:e.meio,pmpe:e.nEvt,comissao:e.operacao,inicio:e.inicio,fim:e.fim,sel:false,info:""};
       if(!row){
         it.kind="novo";
@@ -7203,7 +7229,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     navComissoes.forEach(function(r){
       var st=String(r.status||"");
       if(st==="Concluída"||st==="Cancelada")return;
-      if(vistos[String(r.meio||"").trim()+"|"+String(r.pmpe||"").trim()])return;
+      if(vistos[String(r.meio||"").trim()+"|"+impNormEvt(r.pmpe)])return;
       impPmpeItens.push({kind:"remover",rowId:r.id,meio:r.meio,pmpe:r.pmpe,comissao:r.comissao||"",inicio:r.inicio,fim:r.fim,sel:false,info:"não consta no PMPE lido — remova só se tiver certeza"});
     });
   }
@@ -8234,6 +8260,11 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   // colunas 0-based das abas (mesmo mapeamento de scripts/clg_extrair.py)
   var CLG_IMP_COLS_CONSUMO={gasolina:8,qav:9,odm:10,odr:11,lub:12,alcool:13,graxa:14};
   var CLG_IMP_COLS_ESTOQUE={gasolina:1,qav:2,odm:3,odr:4,lub:5,alcool:6,graxa:7};
+  // cabeçalhos (texto normalizado por impNormHdr) → colunas; o índice fixo acima é só fallback
+  var CLG_IMP_PRODKEYS=["gasolina","qav","odm","odr","lub","alcool","graxa"];
+  var CLG_IMP_HDR_PROD={gasolina:/^TIPO 0?1$/,qav:/^TIPO 0?34$/,odm:/^TIPO 0?4 ?M$/,odr:/^TIPO 0?4 ?R$/,lub:/^TIPO 0?6$/,alcool:/^TIPO 0?7$/,graxa:/^TIPO 0?8$/};
+  var CLG_IMP_HDR_CONSUMO=Object.assign({om:/^OM$/,epoca:/^EPOCA$/,ref:/^REF\.? ?EVT/,evt:/^N.? ?EVT/,desc:/^DESCRICAO/,util:/^UTILIZADOR/},CLG_IMP_HDR_PROD);
+  var CLG_IMP_HDR_ESTOQUE=Object.assign({om:/^OM( ARMAZENADORA)?$/},CLG_IMP_HDR_PROD);
   function clgImpTxt(v){return String(v==null?"":v).trim();}
   function clgImpPad2(n){return String(n).padStart(2,"0");}
   function clgImpNum(v){if(typeof v==="number")return isNaN(v)?NaN:v;return clgNum(v);}
@@ -8250,7 +8281,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   // dias de comissão pelo nº do evento PMPE na tabela Comissões do CONDEF (preferindo a
   // linha cujo meio é o mesmo navio, se o nº se repetir)
   function clgImpDias(nEvt,shipKey,coms){
-    var cands=coms.filter(function(c){return clgImpTxt(c.pmpe)===nEvt;});
+    var cands=coms.filter(function(c){return impNormEvt(c.pmpe)===impNormEvt(nEvt);});
     var c=cands.find(function(x){return clgImpShip(x.meio)===shipKey;})||cands[0];
     if(!c)return null;
     var i=clgDateT(c.inicio),f=clgDateT(c.fim);
@@ -8273,15 +8304,23 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     }
     if(epoca&&CLG_IMP_MESES[epoca]&&CLG_IMP_MESES[epoca]!==mes)
       impClgAvisos.push(fileName+": a ÉPOCA interna indica "+epoca+", mas o nome do arquivo indica "+m[1].toUpperCase()+"/"+ano+" — usando o nome do arquivo");
-    var consumos=[],ignorados={};
-    cons.rows.forEach(function(r){
-      if(r.length<11||clgImpTxt(r[1])!=="CHN-4")return;
-      var util=clgImpTxt(r[7]);
+    var consumos=[],ignorados={},epocaDif={};
+    var hc=impHdrCols(cons.rows,CLG_IMP_HDR_CONSUMO,["util","ref","evt","odm"]);
+    var CC=hc||{om:1,epoca:2,ref:3,evt:4,desc:5,util:7};
+    var CP=hc?CLG_IMP_PRODKEYS.reduce(function(o,k){if(k in hc)o[k]=hc[k];return o;},{}):CLG_IMP_COLS_CONSUMO;
+    if(!hc)impClgAvisos.push(fileName+': cabeçalho da aba "Consumos" não reconhecido — lendo pelas colunas padrão; confira a prévia');
+    cons.rows.forEach(function(r,ri){
+      if(hc&&ri<=hc._row)return;
+      if(clgImpTxt(r[CC.om])!=="CHN-4")return;
+      var util=clgImpTxt(r[CC.util]);
       if(!util)return;
+      var ep=clgImpTxt(r[CC.epoca]).toUpperCase();
+      if(ep&&CLG_IMP_MESES[ep]&&CLG_IMP_MESES[ep]!==mes)epocaDif[util+" ("+ep+")"]=true;
       var prods={};
-      Object.keys(CLG_IMP_COLS_CONSUMO).forEach(function(k){
-        var v=clgImpNum(r[CLG_IMP_COLS_CONSUMO[k]]);
+      Object.keys(CP).forEach(function(k){
+        var v=clgImpNum(r[CP[k]]);
         if(!isNaN(v)&&v>0)prods[k]=v;
+        else if(isNaN(v)&&clgImpTxt(r[CP[k]])&&clgImpTxt(r[CP[k]])!=="-")impClgAvisos.push(fileName+": "+util+" — valor \""+clgImpTxt(r[CP[k]])+"\" em "+k.toUpperCase()+" não é número; ignorado");
       });
       if(!Object.keys(prods).length)return;
       var shipKey=clgImpShip(util);
@@ -8289,18 +8328,30 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       Object.keys(prods).forEach(function(k){
         if(!CLG_IMP_PROD[k])impClgAvisos.push(fileName+": "+util+" — consumo de "+k.toUpperCase()+" ("+clgImpFmtL(prods[k])+") não tem tabela no artefato; ignorado");
       });
-      consumos.push({shipKey:shipKey,util:util,tipo:clgImpTxt(r[3])==="PMPE"?"Operativo":"Administrativo",nEvt:clgImpTxt(r[4]),descricao:clgImpTxt(r[5]),prods:prods});
+      var evRaw=clgImpTxt(r[CC.evt]),evN=impNormEvt(evRaw);
+      var tipoC=clgImpTxt(r[CC.ref]).toUpperCase()==="PMPE"?"Operativo":"Administrativo";
+      if(tipoC==="Operativo"&&evN!==evRaw)impClgAvisos.push(fileName+": "+util+" — nº do evento \""+evRaw+"\" lido como "+evN);
+      if(tipoC==="Operativo"&&!/^\d{2}\.\d{2}$/.test(evN))impClgAvisos.push(fileName+": "+util+" — nº do evento \""+evRaw+"\" fora do padrão NN.NN; confira");
+      consumos.push({shipKey:shipKey,util:util,tipo:tipoC,nEvt:evN,descricao:clgImpTxt(r[CC.desc]),prods:prods});
     });
+    Object.keys(epocaDif).forEach(function(u){impClgAvisos.push(fileName+": a coluna ÉPOCA da linha de "+u+" não é o mês do arquivo — data alterada ou linha copiada de outro mês? Lançado no mês do arquivo; confira");});
     Object.keys(ignorados).forEach(function(u){impClgAvisos.push(fileName+': utilizador "'+u+'" não é meio do artefato — ignorado');});
     var estoques={};
     var est=byName["Estoques Físicos"];
-    if(est)est.rows.forEach(function(r){
-      var shipKey=clgImpShip(clgImpTxt(r[0]));
-      if(!shipKey||r.length<8)return;
-      var o={};
-      Object.keys(CLG_IMP_COLS_ESTOQUE).forEach(function(k){var v=clgImpNum(r[CLG_IMP_COLS_ESTOQUE[k]]);o[k]=isNaN(v)?0:v;});
-      estoques[shipKey]=o;
-    });
+    if(est){
+      var he=impHdrCols(est.rows,CLG_IMP_HDR_ESTOQUE,["om","odm"]);
+      var CE=he?CLG_IMP_PRODKEYS.reduce(function(o,k){if(k in he)o[k]=he[k];return o;},{}):CLG_IMP_COLS_ESTOQUE;
+      var c0=he?he.om:0,fimTab=false;
+      est.rows.forEach(function(r,ri){
+        if(fimTab||(he&&ri<=he._row))return;
+        if(/REGISTRO|MOVIMENTA/.test(impNormHdr(r[c0])))return void(fimTab=true); // daqui pra baixo é transferência, não estoque
+        var shipKey=clgImpShip(clgImpTxt(r[c0]));
+        if(!shipKey||estoques[shipKey])return;
+        var o={};
+        Object.keys(CE).forEach(function(k){var v=clgImpNum(r[CE[k]]);o[k]=isNaN(v)?0:v;});
+        estoques[shipKey]=o;
+      });
+    }
     else impClgAvisos.push(fileName+': aba "Estoques Físicos" não encontrada — abastecimentos não serão inferidos');
     return{mes:mes,ano:ano,refKey:ano+"-"+clgImpPad2(mes),consumos:consumos,estoques:estoques,arquivo:fileName};
   }
@@ -8384,6 +8435,11 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
           var pos=depoisDoMes(tgt.row.id,prodField);
           if(pos){impClgItens.push({kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:NaN,sel:false,status:"revisar",info:"não inferido: há lançamento em "+pos.data+", depois deste mês, e o saldo não pode partir do estoque atual — confira o físico ("+clgImpFmtL(fisico)+") e lance manualmente se for o caso"});return;}
           var abast=Math.round((fisico-saldo)*10)/10;
+          var capF=tgt.tab==="t1"?clgNum(tgt.row.capacidade):NaN;
+          if(!isNaN(capF)&&fisico>capF){ // fisicamente impossível: erro de digitação no estoque
+            impClgItens.push({kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:Math.abs(abast),sel:false,status:"revisar",info:"estoque físico informado ("+clgImpFmtL(fisico)+") ACIMA da capacidade ("+clgImpFmtL(capF)+") — erro de digitação na planilha? corrija e leia de novo"});
+            return;
+          }
           if(Math.abs(abast)<=0.5)return; // saldo bate com o físico — sem abastecimento
           var it={kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:abast,sel:false,status:"lanc",info:"inferido: físico "+clgImpFmtL(fisico)+" − saldo calculado "+clgImpFmtL(saldo)};
           if(abast<0){
@@ -8487,6 +8543,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         if(pf){if(pf.consumos.length||Object.keys(pf.estoques).length)parsed.push(pf);else impClgAvisos.push(files[i].name+": nenhum consumo/estoque dos meios do artefato encontrado");}
       }catch(e){impClgAvisos.push(files[i].name+": "+e.message);}
     }
+    impLoteMeses(parsed,impClgAvisos);
     impClgPrev=function(){impClgMontar(parsed,coms);};
     impClgPrev();impClgPrev0=JSON.stringify(impClgItens);
     impClgRender();
@@ -11628,6 +11685,7 @@ function pdfTextRuns(buf){
     var n=parseFloat(s);
     return isNaN(n)?null:n;
   }
+  function impNormSerie(v){var t=String(v==null?"":v).toUpperCase().replace(/[\s.\-\/]/g,"");return /^(NA|INEXISTENTE|0)?$/.test(t)?"":t;}
   function impFmtH(n){
     var neg=n<0;n=Math.abs(Math.round(n*10)/10);
     var i=Math.floor(n),d=Math.round((n-i)*10);
@@ -11650,13 +11708,16 @@ function pdfTextRuns(buf){
     if(doNome&&doTitulo&&(doNome.mes!==doTitulo.mes||doNome.ano!==doTitulo.ano))
       impHorasAvisos.push(fileName+": o título interno indica "+impPad2(doTitulo.mes)+"/"+doTitulo.ano+", mas o nome do arquivo indica "+impPad2(doNome.mes)+"/"+doNome.ano+" — usando o nome do arquivo");
     var motores=[];
-    chn.rows.forEach(function(r){
-      if(r.length<10)return;
-      var key=impShipKey(r[0]);
+    var hc=impHdrCols(chn.rows,{meio:/^MEIO$/,tipo:/^TIPO DO MOTOR/,bordo:/^BORDO$/,serie:/^NO DE SERIE|^N\.? ?SERIE|^NUMERO DE SERIE/,acum:/^HORAS EM OPERACAO/},["meio","tipo","acum"]);
+    var C=hc||{meio:0,tipo:3,bordo:4,serie:7,acum:8};
+    if(!hc)impHorasAvisos.push(fileName+": cabeçalho da aba CHN4 não reconhecido — lendo pelas colunas padrão; confira a prévia");
+    chn.rows.forEach(function(r,ri){
+      if(hc&&ri<=hc._row)return;
+      var key=impShipKey(r[C.meio]);
       if(!key)return;
-      var acum=impNum(r[8]);
-      if(acum==null)return;
-      motores.push({navio:key,meio:impTxt(r[0]),tipo:impTxt(r[3]).toUpperCase(),bordo:impTxt(r[4]).toUpperCase(),numSerie:impTxt(r[7]),acum:acum});
+      var acum=impNum(r[C.acum]);
+      if(acum==null){var raw=impTxt(r[C.acum]);if(raw&&!/^(-|NA|N\/A)$/i.test(raw))impHorasAvisos.push(fileName+": "+impTxt(r[C.meio])+" "+impTxt(r[C.tipo])+" — horas \""+raw+"\" não é número; ignorado");return;}
+      motores.push({navio:key,meio:impTxt(r[C.meio]),tipo:impTxt(r[C.tipo]).toUpperCase(),bordo:C.bordo!=null?impTxt(r[C.bordo]).toUpperCase():"",numSerie:C.serie!=null?impTxt(r[C.serie]):"",acum:acum});
     });
     return{mes:ref.mes,ano:ref.ano,refKey:ref.ano+"-"+impPad2(ref.mes),motores:motores,arquivo:fileName};
   }
@@ -11666,12 +11727,20 @@ function pdfTextRuns(buf){
   function impHorasMontar(parsedFiles){
     impHorasItens=[];
     parsedFiles.sort(function(a,b){return a.refKey<b.refKey?-1:1;});
-    var virt={};
+    var virt={},virtT={};
     parsedFiles.forEach(function(pf){
       var mesInput=pf.ano+"-"+impPad2(pf.mes),mesLbl=impPad2(pf.mes)+"/"+pf.ano;
       pf.motores.forEach(function(mo){
         var s=horasShips[mo.navio];
         var rows=horasMatchRows(mo.navio,mo.tipo,mo.bordo);
+        // nº de série é a identidade física do motor: se casar com exatamente uma linha, manda
+        // (linhas trocadas de ordem ou tipo/bordo digitado errado na planilha não desviam o lançamento)
+        var ns=impNormSerie(mo.numSerie);
+        if(ns&&s){var bySerie=s.rows.filter(function(r){return impNormSerie(r.numSerie)===ns;});
+          if(bySerie.length===1&&(rows.length!==1||rows[0].id!==bySerie[0].id)){
+            if(rows.length===1)impHorasAvisos.push(pf.arquivo+": "+(s.title||mo.navio)+" — a planilha diz "+mo.tipo+" "+mo.bordo+", mas o nº de série "+mo.numSerie+" é do motor "+horasMotorLabel(bySerie[0])+"; lançado no motor do nº de série");
+            rows=bySerie;
+          }}
         var it={shipKey:mo.navio,shipTitle:s?s.title:mo.navio,motor:mo.tipo+(mo.bordo&&mo.bordo!=="NA"?" "+mo.bordo:""),mesLbl:mesLbl,mesInput:mesInput,acumArq:mo.acum,acumAtual:null,delta:null,sel:false};
         if(rows.length!==1){
           it.kind="semmotor";it.info=rows.length?"mais de um motor casa com tipo+bordo":"motor não cadastrado na aba Horas";
@@ -11685,10 +11754,13 @@ function pdfTextRuns(buf){
         var refFim=new Date(pf.ano,pf.mes,0);refFim.setHours(0,0,0,0);var tRef=refFim.getTime();
         var latestT=histArr.length?histArr[histArr.length-1].t:null;
         var atual=(row.id in virt)?virt[row.id]:horasParseNum(row.horasOperacao);
+        var tPrev=(row.id in virtT)?virtT[row.id]:latestT;
+        // teto físico: um motor não roda mais que as horas corridas do período
+        var tetoH=(tPrev!=null&&tPrev<tRef)?(tRef-tPrev)/3600000:new Date(pf.ano,pf.mes,0).getDate()*24;
         if(isNaN(atual)&&histArr.length)atual=histArr[histArr.length-1].v;
         if(isNaN(atual)&&!histArr.length){
           it.kind="baseline";it.sel=true;
-          virt[row.id]=mo.acum;
+          virt[row.id]=mo.acum;virtT[row.id]=tRef;
         }else if(latestT!==null&&tRef<latestT){
           // RETROATIVO: mês anterior às leituras já existentes → implantação histórica,
           // sem mexer no valor atual (horas nunca regridem). Compara com o mês que se segue.
@@ -11702,6 +11774,9 @@ function pdfTextRuns(buf){
           }else if(prv&&mo.acum<prv.v-0.05){
             it.kind="revisar";it.delta=Math.round((mo.acum-prv.v)*10)/10;
             it.info="acumulado retroativo menor que a leitura anterior ("+lblT(prv.t)+": "+impFmtH(prv.v)+" h)";
+          }else if(prv&&mo.acum-prv.v>(tRef-prv.t)/3600000+0.05){
+            it.kind="revisar";it.delta=Math.round((mo.acum-prv.v)*10)/10;
+            it.info="+"+impFmtH(it.delta)+" h desde "+lblT(prv.t)+" é mais do que as horas corridas do período ("+impFmtH((tRef-prv.t)/3600000)+" h) — erro de digitação?";
           }else{
             it.kind="retro";it.sel=true;
           }
@@ -11710,9 +11785,10 @@ function pdfTextRuns(buf){
           it.acumAtual=atual;
           var delta=Math.round((mo.acum-atual)*10)/10;
           it.delta=delta;
-          if(delta>0){it.kind="lanc";it.sel=true;virt[row.id]=mo.acum;}
-          else if(delta===0)it.kind="emdia";
-          else it.kind="revisar";
+          if(delta>tetoH+0.05){it.kind="revisar";it.info="+"+impFmtH(delta)+" h é mais do que as horas corridas do período ("+impFmtH(tetoH)+" h) — erro de digitação ou mês faltando?";}
+          else if(delta>0){it.kind="lanc";it.sel=true;virt[row.id]=mo.acum;virtT[row.id]=tRef;}
+          else if(delta===0){it.kind="emdia";virtT[row.id]=tRef;}
+          else{it.kind="revisar";it.info="acumulado diminuiu — linhas trocadas ou erro de digitação na planilha?";}
         }
         impHorasItens.push(it);
       });
@@ -11723,7 +11799,7 @@ function pdfTextRuns(buf){
     baseline:{lbl:"Baseline — define o acumulado inicial, sem lançamento",cor:"var(--c-purple)"},
     retro:{lbl:"Retroativo — carrega como histórico; NÃO altera o valor atual",cor:"var(--c-blue)"},
     emdia:{lbl:"Já em dia",cor:"var(--text3)"},
-    revisar:{lbl:"REVISAR — acumulado diminuiu (erro na planilha?)",cor:"var(--c-red)"},
+    revisar:{lbl:"REVISAR — não será gravado",cor:"var(--c-red)"},
     semmotor:{lbl:"Sem correspondência",cor:"var(--c-gold)"}
   };
   function impHorasRender(){
@@ -11758,6 +11834,7 @@ function pdfTextRuns(buf){
         if(pf){if(pf.motores.length)parsed.push(pf);else impHorasAvisos.push(files[i].name+": nenhum motor reconhecido na aba CHN4");}
       }catch(e){impHorasAvisos.push(files[i].name+": "+e.message);}
     }
+    impLoteMeses(parsed,impHorasAvisos);
     impHorasPrev=function(){impHorasMontar(parsed);};
     impHorasPrev();impHorasPrev0=JSON.stringify(impHorasItens);
     impHorasRender();
