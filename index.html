@@ -1920,7 +1920,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="kpis" id="ppss_kpis"></div>
 
 <div class="flt-bar">
-  <select id="ppss_f_navio"><option value="">Todos os navios</option></select>
+  <select id="ppss_f_navio"><option value="">Todas as embarcações</option></select>
   <select id="ppss_f_tipo"><option value="">Programadas + Correntes</option><option value="Programada">Programadas</option><option value="Corrente">Correntes</option></select>
   <input id="ppss_f_q" placeholder="🔍 Pesquisar pedido, descrição, OMPS, DS, mensagem...">
   </div>
@@ -1929,10 +1929,10 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div id="ppss_worklist"></div>
 <div class="ps-dots" id="ppss_worklist_dots"></div>
 
-<div class="dt-section-head" style="margin-top:20px"><h3 class="dt-table-title">Manutenções Correntes — visão geral por navio (macro)</h3></div>
+<div class="dt-section-head" style="margin-top:20px"><h3 class="dt-table-title">Manutenções Correntes — visão geral por embarcação (macro)</h3></div>
 <div class="ovw-grid" id="ppss_macro_corrente"></div>
 
-<div class="dt-section-head" style="margin-top:20px"><h3 class="dt-table-title">Manutenções Programadas — visão geral por navio (macro)</h3></div>
+<div class="dt-section-head" style="margin-top:20px"><h3 class="dt-table-title">Manutenções Programadas — visão geral por embarcação (macro)</h3></div>
 <div class="ovw-grid" id="ppss_macro"></div>
 <div class="stats-grid" id="ppss_stats"></div>
 
@@ -3841,7 +3841,7 @@ function closeDetailDrawer(){var bg=document.getElementById("detailDrawerBg");if
 
 
 /* ── Gráficos SVG leves (sem dependência) ── */
-function moneyVal(v){var m=String(v||"").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",",".");var n=parseFloat(m);return isNaN(n)?0:n;}
+function moneyVal(v){var sv=String(v||""),li=sv.lastIndexOf("R$");if(li>0&&sv.indexOf("R$")<li)sv=sv.slice(li);/* "Orçamento anterior: R$ X  R$ Y" → vale o último */var m=sv.replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",",".");var n=parseFloat(m);return isNaN(n)?0:n;}
 function fmtBRL(n){
   if(n>=1e6)return "R$ "+(n/1e6).toFixed(2).replace(".",",")+" mi";
   if(n>=1e3)return "R$ "+Math.round(n/1e3)+" mil";
@@ -7053,11 +7053,54 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
      Em andamento/Prevista/Concluída; linha sumida do PMPE vira sugestão de remoção,
      nunca pré-marcada. ── */
   var PMPE_IMP_MESES={JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12};
-  var PMPE_IMP_DISTINTIVO=[["garnier sampaio","NHoGSampaio"],["tenente castelo","NHiBTenCastelo"],["rio tocantins","AvHoFluRioTocantins"],["rio xingu","AvHoFluRioXingu"],["vega","AvBVega"],["denebola","AvBDenébola"],["denébola","AvBDenébola"],["regulus","AvBRégulus"],["régulus","AvBRégulus"],["boto","AvBBoto"]];
-  function pmpeImpMeio(unidade){
-    var u=String(unidade||"").toLowerCase();
-    for(var i=0;i<PMPE_IMP_DISTINTIVO.length;i++)if(u.indexOf(PMPE_IMP_DISTINTIVO[i][0])>=0)return PMPE_IMP_DISTINTIVO[i][1];
-    return null;
+  // distintivos tolerantes a grafias vistas nos PMPE reais ("Guarnier", "Rio To- cantins", "NhiBTenCastelo")
+  var PMPE_IMP_DISTINTIVO=[[/g[u]?arnier/,"NHoGSampaio"],[/ten(ente)?\s*cas-?\s*telo/,"NHiBTenCastelo"],[/rio\s*to-?\s*can-?\s*tins/,"AvHoFluRioTocantins"],[/rio\s*xin-?\s*gu/,"AvHoFluRioXingu"],[/\bvega\b/,"AvBVega"],[/denebola/,"AvBDenébola"],[/regulus/,"AvBRégulus"],[/\bboto\b/,"AvBBoto"]];
+  function pmpeImpNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function pmpeImpMeios(unidade){
+    var u=pmpeImpNorm(unidade),c=u.replace(/[\s\-"“”'’]/g,""),out=[];
+    PMPE_IMP_DISTINTIVO.forEach(function(d){
+      // compacto (sem espaço/hífen) pega "Caste- lo", "NhiBTenCastelo"; vega/boto só como palavra inteira
+      var ok=d[0].test(u)||(!/\\b/.test(d[0].source)&&new RegExp(d[0].source.replace(/\\s\*|-\?/g,"")).test(c));
+      if(ok&&out.indexOf(d[1])<0)out.push(d[1]);
+    });
+    return out;
+  }
+  function pmpeImpMeio(unidade){return pmpeImpMeios(unidade)[0]||null;}
+  // consumo autorizado POR MEIO: nos eventos com vários meios o PMPE lista "- <meio> ODM… Subtotal";
+  // sem divisão, mantém o total do evento em cada meio com observação (decisão do Lucas, 03/12/2026)
+  function pmpeImpClgMeio(obs,meio,meios){
+    function fuels(t){var r=[],re=/\b(ODM|ODR|OL|GAS|QAV):[\s.]*(\d[\d.,]*)\s*L?/g,m;while((m=re.exec(t)))r.push(m[1]+": "+m[2].replace(/[.,]$/,"").replace(/,(?=\d{3}(?!\d))/g,".")+"L");return r;}
+    var n=pmpeImpNorm(obs),rx=null,outros=[];
+    PMPE_IMP_DISTINTIVO.forEach(function(d){
+      if(d[1]===meio)rx=d[0];
+      else if(meios.indexOf(d[1])>=0){var mo=new RegExp(d[0].source).exec(n);if(mo)outros.push(mo.index);}
+    });
+    var m=rx?new RegExp(rx.source,"g").exec(n):null;
+    if(m){
+      var resto=obs.slice(m.index),fim=/subtotal/i.exec(resto);
+      var f=fuels(fim?resto.slice(0,fim.index):resto);
+      if(f.length)return f.join("\n");
+    }else if(outros.length&&meios.length>1){
+      // o cabeçalho deste meio se perdeu (quebra de página) mas o dos outros está lá: o bloco dele é o que vem antes
+      var f2=fuels(obs.slice(0,Math.min.apply(null,outros)));
+      if(f2.length)return f2.join("\n");
+    }
+    // evento do próprio CHN-4: consumo entre "Consumo:" e o 1º "TOTAL"
+    if(/Diretiva:\s*C[HN]{2}-4/i.test(obs)){
+      var ic=obs.search(/Consumo\s*:/i);
+      if(ic>=0){var rc0=obs.slice(ic),ft=/TOTAL/i.exec(rc0),f0=fuels(ft?rc0.slice(0,ft.index):rc0);
+        if(f0.length){if(meios.length>1)f0.push("Obs.: consumo autorizado total do evento, compartilhado entre "+meios.join(" e "));return f0.join("\n");}}
+    }
+    // bloco do CHN-4 num evento de várias OM ("(2) CHN-4 ODM… Subtotal"), fora a "Diretiva: CHN-4"
+    var reC=/C[HN]{2}-4/g,mc,tot=[];
+    while((mc=reC.exec(obs))){
+      if(/Diretiva:\s*$/i.test(obs.slice(Math.max(0,mc.index-12),mc.index)))continue;
+      var rc=obs.slice(mc.index),fc=/subtotal/i.exec(rc);
+      tot=fuels(fc?rc.slice(0,fc.index):rc);if(tot.length)break;
+    }
+    if(!tot.length)tot=fuels(obs);
+    if(meios.length>1&&tot.length)tot.push("Obs.: consumo autorizado total do evento, compartilhado entre "+meios.join(" e "));
+    return tot.join("\n");
   }
   function pmpeImpCellLines(runs){
     var lines=[];
@@ -7071,50 +7114,103 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   function pmpeImpJoinLines(lines){
     var out="";
     lines.forEach(function(l){
-      if(/-$/.test(out))out=out.replace(/-$/,"")+l; // hifenização quebrada entre linhas
+      if(/-$/.test(out)){
+        // "Pará-"+"PA" mantém o hífen; "seguran -"+"ça" e "HIDROGRÁ-"+"FICA" juntam
+        if(/\s-$/.test(out)&&/^[A-ZÀ-Ü0-9]/.test(l))out+=" "+l; // "ORIENTAL -"+"ELEIÇÕES": travessão separador
+        else if(/[a-zà-ÿ]-$/.test(out)&&/^[A-ZÀ-Ü]/.test(l))out+=l;
+        else out=out.replace(/\s*-$/,"")+l;
+      }
+      else if(/(^|\s)[A-ZÀ-Ü][a-zà-ÿ]{1,2}$/.test(out)&&!/(^|\s)(Rio|Sul|São|Dos|Das|Ilha|Em|De|Do|Da)$/.test(out)&&/^[a-zà-ÿ]{3,}/.test(l))out+=l; // "Rio Ta"+"pajós" (quebra sem hífen)
       else out+=(out?" ":"")+l;
     });
-    return out.replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
+    return out.replace(/[“”]/g,'"').replace(/\s+/g," ").replace(/ ([,;]|\.$)/g,"$1").trim();
   }
   function pmpeImpPeriodo(txt,mesRef,anoRef){
-    var t=String(txt||"").replace(/\s+/g,"").toUpperCase();
+    var t=String(txt||"").replace(/\s+/g,"").toUpperCase().replace(/^[^0-9]+|[^0-9A-Z]+$/g,"");
     function d(dia,mes,ano){return String(dia).padStart(2,"0")+"/"+String(mes).padStart(2,"0")+"/"+ano;}
-    var m=/^(\d{1,2})([A-ZÇ]{3})?A(\d{1,2})([A-ZÇ]{3})?$/.exec(t);
+    var m=/^(\d{1,2})([A-ZÇ]{3})?[AE](\d{1,2})([A-ZÇ]{3})?$/.exec(t); // "24SET e 03OUT" = erro de digitação de "a"
     if(m){
       var m1=m[2]?PMPE_IMP_MESES[m[2]]:mesRef,m2=m[4]?PMPE_IMP_MESES[m[4]]:mesRef;
       if(!m1||!m2)return[null,null];
+      if(!m[2]&&m[4]&&m2<m1)m1=m2; // "5 a 21AGO"
       if(m2===m1&&+m[3]<+m[1])m2=m1%12+1; // "28 A 03": o dia final é do mês seguinte
       return[d(+m[1],m1,anoRef),d(+m[3],m2,(m2>=m1)?anoRef:anoRef+1)];
     }
+    m=/^(\d{1,2})([A-ZÇ]{3})?$/.exec(t); // evento de um dia
+    if(m){var mm=m[2]?PMPE_IMP_MESES[m[2]]:mesRef;if(mm)return[d(+m[1],mm,anoRef),d(+m[1],mm,anoRef)];}
+    // várias faixas na célula (ALT mal tachada, "13 a 31 30JUL a 17AGO"): vale a ÚLTIMA (a mais recente)
+    var MES="(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)",fx=new RegExp("(\\d{1,2})\\s*"+MES+"?\\s*A\\s*(\\d{1,2})\\s*"+MES+"?(?![\\d.,])","g"),fm,ult=null,nf=0;
+    var Uf=String(txt||"").toUpperCase();
+    while((fm=fx.exec(Uf))){ult=fm;nf++;}
+    if(nf>1&&ult)return pmpeImpPeriodo(ult[1]+(ult[2]||"")+"A"+ult[3]+(ult[4]||""),mesRef,anoRef);
+    // célula "suja" (texto de coluna vizinha) ou dias avulsos ("03, 06 e 09"): 1º e último dia
+    var U=String(txt||"").toUpperCase(),tk=[],re=/(^|[^\d.\-])(\d{1,2})\s*(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)?(?![\d.]|,\d)/g,x;
+    while((x=re.exec(U)))tk.push({d:+x[2],m:x[3]?PMPE_IMP_MESES[x[3]]:null});
+    tk=tk.filter(function(k){return k.d>=1&&k.d<=31;});
+    if(tk.length>=2&&!/\bA\s*$/.test(U.trim())){
+      var a=tk[0],b=tk[tk.length-1],ma=a.m||(b.m&&b.d<a.d?(b.m+10)%12+1:b.m)||mesRef,mb=b.m||ma;
+      if(mb===ma&&b.d<a.d)mb=ma%12+1;
+      return[d(a.d,ma,anoRef),d(b.d,mb,(mb>=ma)?anoRef:anoRef+1)];
+    }
     return[null,null];
   }
-  function pmpeImpEventos(pages,mesRef,anoRef,avisos){
+  /* ALTERAÇÕES (ALT-n): a informação antiga vem TACHADA (traço desenhado sobre o texto,
+     em geral vermelho) e o valor em vigor vem ao lado, em AZUL. Runs tachados saem do
+     conteúdo das células (vale sempre o valor em vigor = data para a qual a comissão foi
+     adiada) e ficam só como histórico em e.alt. Evento com o código tachado ou com
+     "EVENTO CANCELADO" fica e.cancelado=true. */
+  function pmpeImpTachado(r,strikes){
+    var sz=r.size||10;
+    return(strikes||[]).some(function(s){
+      var dy=s.y-r.y,ov=Math.min(s.x1,r.x+r.w)-Math.max(s.x0,r.x);
+      return dy>sz*0.05&&dy<sz*0.65&&ov>=0.5*(r.w||1);
+    });
+  }
+  function pmpeImpEventos(pages,mesRef,anoRef,avisos,parteNome){
     var eventos=[];
     var HDRS=[["EVENTO","evento"],["GRUPAMENTO","gpt"],["UNIDADE","unidade"],["PERÍODO","periodo"],["ÁREA/PORTO","area"],["OPERAÇÕES/EXERCÍCIO","oper"],["OBSERVAÇÕES","obs"]];
-    pages.forEach(function(pg){
+    var parte=parteNome||"I";
+    // Blocos de evento ATRAVÉS das páginas: o que fica acima do 1º evento de uma página é o fim
+    // do evento anterior; runs sem nº no pé da página são o começo do evento seguinte (nº na outra página)
+    var blocks=[],pending=null,NP=pages.length;
+    pages.forEach(function(pg,pIdx){
+      if(pg.runs.some(function(x){return /^PARTE\s+II$/i.test(x.text.trim());}))parte="II";
       var cols=[],hdrY=null;
+      // cabeçalho com rótulo partido em runs ("PERÍO"+"DO" no PMPE DEZ): funde vizinhos da mesma linha
+      var hRuns=[];
+      pg.runs.slice().sort(function(a,b){return Math.abs(b.y-a.y)>=2?b.y-a.y:a.x-b.x;}).forEach(function(r){
+        var l=hRuns[hRuns.length-1],gap=l?r.x-(l.x+l.w):0;
+        if(l&&Math.abs(l.y-r.y)<2&&gap>-1&&gap<3){l.text+=r.text;l.w=(r.x+(r.w||0))-l.x;}
+        else hRuns.push({x:r.x,y:r.y,w:r.w||0,text:r.text});
+      });
       HDRS.forEach(function(h){
-        var r=pg.runs.find(function(x){return x.text.trim().toUpperCase()===h[0];});
+        var r=hRuns.find(function(x){return x.text.replace(/\s+/g,"").toUpperCase()===h[0];}) // "ÁREA/ PORTO" na P II
+          ||hRuns.find(function(x){var t=x.text.replace(/[\s-]+/g,"").toUpperCase();return t.length>=5&&h[0].indexOf(t)===0;}); // "PERÍO-/DO" em 2 linhas
         if(r){cols.push({key:h[1],cx:r.x+r.w/2});if(h[1]==="evento")hdrY=r.y;}
       });
       if(cols.length<6||hdrY==null)return; // página sem a tabela (capa etc.)
       cols.sort(function(a,b){return a.cx-b.cx;});
+      var alinha=null; // margem esquerda das colunas (runs largos) p/ classificar runs curtos ("COM", "III)")
       function colOf(run){
+        if(alinha&&(run.w||0)<40){var ax=alinha[Math.round(run.x)]||alinha[Math.round(run.x)-1]||alinha[Math.round(run.x)+1];if(ax)return ax;}
         var cx=run.x+(run.w||0)/2,best=null,bd=1e9;
         cols.forEach(function(c){var d=Math.abs(cx-c.cx);if(d<bd){bd=d;best=c.key;}});
         return best;
       }
-      var JUNK=/DOCUMENTO PREPARAT|Art\. 3|^[-\s]*\d+\s+de\s+\d+[-\s]*$|MARINHA DO BRASIL|COMANDO DO|Programa de Movi|M[ÊE]S:/;
-      // pré-fusão de runs contíguos na mesma linha visual (vão < 2.5pt)
+      var JUNK=/DOCUMENTO PREPARAT|Art\. 3|^[-\s]*\d+\s+de\s+\d+[-\s]*$|MARINHA DO BRASIL|COMANDO DO|Programa de Movi|M[ÊE]S:|^(PROP[ÓO]SITO|OPERATIVO|GRUPAMENTO)$/;
+      // pré-fusão de runs contíguos na mesma linha visual (vão < 2.5pt) — nunca funde tachado com vigente
       var merged=[];
       pg.runs.filter(function(r){return r.y<hdrY-6;})
-        .sort(function(a,b){return b.y-a.y||a.x-b.x;})
+        .map(function(r){return{x:r.x,y:r.y,w:r.w||0,size:r.size,text:r.text,tach:pmpeImpTachado(r,pg.strikes)};})
+        .sort(function(a,b){return Math.abs(b.y-a.y)>=2?b.y-a.y:a.x-b.x;}) // mesma linha visual (±2pt) em ordem de x
         .forEach(function(r){
           var last=merged[merged.length-1];
-          if(last&&Math.abs(last.y-r.y)<2&&(r.x-(last.x+last.w))<2.5){last.text+=r.text;last.w=(r.x+r.w)-last.x;}
-          else merged.push({x:r.x,y:r.y,w:r.w||0,text:r.text});
+          if(last&&Math.abs(last.y-r.y)<2&&(r.x-(last.x+last.w))<2.5&&(r.x-(last.x+last.w))>-1&&last.tach===r.tach){last.text+=r.text;last.w=(r.x+r.w)-last.x;}
+          else merged.push(r);
         });
       var body=merged.filter(function(r){return !JUNK.test(r.text.trim());});
+      var cnt={};body.forEach(function(r){if(r.w>=40){var k=Math.round(r.x),c=colOf(r);(cnt[k]||(cnt[k]={}))[c]=((cnt[k]||{})[c]||0)+1;}});
+      alinha={};Object.keys(cnt).forEach(function(k){var best=null,n=0;Object.keys(cnt[k]).forEach(function(c){if(cnt[k][c]>n){n=cnt[k][c];best=c;}});if(n>=3)alinha[k]=best;});
       // células da coluna EVENTO → clusters por vão vertical; vãos internos chegam a
       // ~31pt (parágrafos entre referências), entre linhas o vão é ≥60 → limiar 45
       var evRuns=body.filter(function(r){return colOf(r)==="evento";}).sort(function(a,b){return b.y-a.y;});
@@ -7129,54 +7225,112 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       var rows=[];
       clusters.forEach(function(cl){
         var rs=cl.runs,blockStart=0;
+        // "(PMPE)" no topo da página = sobra do código que ficou no pé da página anterior
+        while(blockStart<rs.length&&/^\((PMPE|ADM)\)$/.test(rs[blockStart].text.trim()))blockStart++;
+        if(blockStart>=rs.length)return;
         for(var i2=0;i2<rs.length;i2++){
-          if(!/^\d{2}\.\d{2}$/.test(rs[i2].text.trim()))continue;
+          if(!/^(?:[A-Z]{1,4}\s*-\s*)?\d{2}\.\d{2}$/.test(rs[i2].text.trim()))continue; // P II usa "IN-10.21"
           var endI=i2;
           if(endI+1<rs.length&&/^\((PMPE|ADM)\)$/.test(rs[endI+1].text.trim()))endI++;
           rows.push({top:rs[blockStart].y,code:rs[i2]});
           blockStart=endI+1;
         }
+        // runs sem nº abaixo do último código = início de um evento cujo nº está na página seguinte
+        if(blockStart<rs.length)rows.push({top:rs[blockStart].y,code:null});
       });
       rows.sort(function(a,b){return b.top-a.top;});
+      var yOff=(NP-pIdx)*10000;
+      function adj(r){return{x:r.x,y:r.y+yOff,w:r.w,size:r.size,text:r.text,tach:r.tach,col:colOf(r)};}
+      // limite de cada linha = borda horizontal da tabela logo acima do 1º run da célula EVENTO
+      // (nomes em células vizinhas podem começar bem acima desse run); sem borda → +12pt
+      var sepY={};(pg.strikes||[]).forEach(function(s){var k=Math.round(s.y);sepY[k]=(sepY[k]||0)+Math.abs(s.x1-s.x0);});
+      var seps=Object.keys(sepY).filter(function(k){return sepY[k]>(pg.width||600)*0.5;}).map(Number).sort(function(a,b){return a-b;});
+      var tops=rows.map(function(rw){for(var k=0;k<seps.length;k++)if(seps[k]>rw.top+1)return seps[k];return rw.top+12;});
+      for(var k2=1;k2<tops.length;k2++)if(tops[k2]>=tops[k2-1]-0.5)tops[k2]=Math.min(rows[k2].top+12,tops[k2-1]-0.5); // células sem borda entre si
+      var firstTop=rows.length?tops[0]:-1e9;
+      var sobra=body.filter(function(r){return r.y>firstTop;}).map(adj);
+      if(sobra.length){
+        if(pending)pending=pending.concat(sobra); // evento cujo nº ainda vem abaixo nesta página
+        else if(blocks.length)blocks[blocks.length-1].runs=blocks[blocks.length-1].runs.concat(sobra);
+      }
       rows.forEach(function(rw,ci){
-        var cr=rw.code;
-        // +12: a 1ª linha das células vizinhas fica alguns pontos acima do 1º run da célula EVENTO
-        var topo=rw.top+12;
-        var fundo=(ci+1<rows.length)?rows[ci+1].top+12:-1e9;
-        var band=body.filter(function(r){return r.y<=topo&&r.y>fundo;});
-        var tipoRun=band.find(function(r){return /^\((PMPE|ADM)\)$/.test(r.text.trim())&&colOf(r)==="evento";});
-        var tipo=tipoRun?tipoRun.text.replace(/[()]/g,""):"PMPE";
-        var cell={};
-        band.forEach(function(r){var k2=colOf(r);(cell[k2]||(cell[k2]=[])).push(r);});
-        var unidade=pmpeImpJoinLines(pmpeImpCellLines(cell.unidade||[]));
-        var meio=pmpeImpMeio(unidade);
-        if(!meio)return; // não é meio do artefato
-        var periodoTxt=pmpeImpJoinLines(pmpeImpCellLines(cell.periodo||[]));
-        var per=pmpeImpPeriodo(periodoTxt,mesRef,anoRef);
-        var area=pmpeImpJoinLines(pmpeImpCellLines(cell.area||[]));
-        var operLines=pmpeImpCellLines(cell.oper||[]);
-        // operação = linhas iniciais TODAS EM CAIXA-ALTA; o resto é o propósito
-        var opNome=[];
-        for(var li=0;li<operLines.length;li++){
-          var l=operLines[li];
-          if(l===l.toUpperCase()&&/[A-ZÀ-Ü]/.test(l))opNome.push(l);
-          else break;
-        }
-        var operacao=pmpeImpJoinLines(opNome).replace(/\.$/,"");
-        var obsLines=pmpeImpCellLines(cell.obs||[]);
-        var clg=[];
-        obsLines.forEach(function(l){
-          var mm=/^\(?\d?\)?\s*([A-ZÇ]{2,6}):\s*([\d.,]+)\s*L\.?$/.exec(l.trim());
-          if(mm&&mm[1]!=="TOTAL")clg.push(mm[1]+": "+mm[2]+"L");
-        });
-        var dm=/Dura[çc][ãa]o:\s*(\d+)\s*DC/i.exec(pmpeImpJoinLines(obsLines));
-        if(per[0]==null&&avisos)avisos.push("evento "+cr.text.trim()+" ("+meio+"): período \""+periodoTxt+"\" não reconhecido — informe as datas na prévia");
-        eventos.push({nEvt:cr.text.trim(),tipo:tipo,meio:meio,inicio:per[0],fim:per[1],periodoTexto:periodoTxt,area:area,operacao:operacao,clg:clg.join("\n"),duracao:dm?+dm[1]:null});
+        var topo=tops[ci];
+        var fundo=(ci+1<rows.length)?tops[ci+1]:-1e9;
+        var band=body.filter(function(r){return r.y<=topo&&r.y>fundo;}).map(adj);
+        if(!rw.code){pending=band;return;}
+        blocks.push({code:rw.code,parte:parte,runs:(pending||[]).concat(band)});pending=null;
       });
+    });
+    blocks.forEach(function(bk){
+        var cr=bk.code,bandAll=bk.runs,parte=bk.parte;
+        var band=bandAll.filter(function(r){return !r.tach;});
+        var tipoRun=bandAll.find(function(r){return /^\((PMPE|ADM)\)$/.test(r.text.trim())&&r.col==="evento";});
+        var tipo=tipoRun?tipoRun.text.replace(/[()]/g,""):"PMPE";
+        var cell={},cellAll={};
+        band.forEach(function(r){(cell[r.col]||(cell[r.col]=[])).push(r);});
+        bandAll.forEach(function(r){(cellAll[r.col]||(cellAll[r.col]=[])).push(r);});
+        var gptTxt=pmpeImpJoinLines(pmpeImpCellLines((cell.gpt||[]).concat(cell.evento||[]))).replace(/[\s-]/g,"").toUpperCase();
+        var cancelado=!!cr.tach||/CANCELAD/.test(gptTxt);
+        var unidade=pmpeImpJoinLines(pmpeImpCellLines(cell.unidade||[]));
+        var meios=pmpeImpMeios(unidade);
+        if(!meios.length&&cancelado)meios=pmpeImpMeios(pmpeImpJoinLines(pmpeImpCellLines(cellAll.unidade||[])));
+        if(!meios.length)return; // não é meio do artefato
+        var C=cancelado?cellAll:cell; // cancelado: tudo tachado — lê o texto original só p/ identificar
+        var periodoTxt=pmpeImpJoinLines(pmpeImpCellLines(C.periodo||[]));
+        var per=pmpeImpPeriodo(periodoTxt,mesRef,anoRef);
+        var dmPre=/Dura[çc][ãa]o:?\s*([\d,]+)\s*DC/i.exec(pmpeImpJoinLines(pmpeImpCellLines(C.obs||[])));
+        var dcPre=dmPre?+dmPre[1].replace(",","."):null,inferido="";
+        if(per[0]&&dcPre){
+          // confere com o DC: span = DC (ou DC+1, 1º dia não conta); se não bate e a célula não traz
+          // o mês, testa os meses vizinhos (ex.: "01 a 09" que é do mês seguinte/anterior)
+          var spanOf=function(p){var a=pmpeImpDate(p[0]),b=pmpeImpDate(p[1]);return(a==null||b==null)?null:Math.round((b-a)/864e5)+1;};
+          var bate=function(p){var sp=spanOf(p);return sp!=null&&sp>=1&&(Math.abs(sp-dcPre)<=0.5||Math.abs(sp-1-dcPre)<=0.5);};
+          var avulsos=/\d\s*,|\d\s+e\s+\d/i.test(periodoTxt); // "03, 06 e 09": dias soltos, não é faixa
+          if(!bate(per)&&!avulsos&&!/JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ/i.test(periodoTxt)){
+            var dd=/^\D*(\d{1,2})\s*a\s*(\d{1,2})\D*$/i.exec(periodoTxt);
+            if(dd){
+              var cands=[[mesRef-1,mesRef],[mesRef,mesRef+1],[mesRef-1,mesRef-1],[mesRef+1,mesRef+1]];
+              for(var q=0;q<cands.length;q++){
+                var m1=(cands[q][0]+11)%12+1,m2=(cands[q][1]+11)%12+1;
+                var y1=anoRef+(cands[q][0]<1?-1:cands[q][0]>12?1:0),y2=anoRef+(cands[q][1]<1?-1:cands[q][1]>12?1:0);
+                var pc=[String(+dd[1]).padStart(2,"0")+"/"+String(m1).padStart(2,"0")+"/"+y1,String(+dd[2]).padStart(2,"0")+"/"+String(m2).padStart(2,"0")+"/"+y2];
+                if(bate(pc)){per=pc;inferido="mês inferido pelo DC ("+dcPre+" DC): "+pc[0]+" a "+pc[1];break;}
+              }
+            }
+          }
+          if(!bate(per)&&!avulsos&&avisos&&!cancelado)avisos.push("evento "+cr.text.trim()+": período "+per[0]+" a "+per[1]+" dá "+spanOf(per)+" dias, mas o PMPE informa "+dcPre+" DC — confira (vale o DC p/ o CLG)");
+        }
+        var areaLines=pmpeImpCellLines(C.area||[]);
+        var operLines=pmpeImpCellLines(C.oper||[]);
+        // nome da operação = linhas iniciais (quase) todas em caixa-alta, antes do propósito em texto
+        // corrido; aceita "RIO XINGU II (Parte II)" e erros como "AUXÍlLIOS"
+        var ehNome=function(l){var le=l.replace(/\([^)]*\)?/g,"").replace(/[^A-Za-zÀ-ÿ]/g,"");if(le.length<3)return /^[A-ZÀ-Ü0-9IVX()\/\s.-]+$/.test(l.trim())&&/[A-Z]/.test(l);var up=le.replace(/[^A-ZÀ-Ü]/g,"").length;return up/le.length>=0.6;};
+        var pegaNome=function(lines){var out=[],li=0;
+          while(li<lines.length&&!ehNome(lines[li]))li++; // pula sobra do evento anterior
+          if(li>=3)return{nome:[],resto:lines};
+          for(;li<lines.length&&ehNome(lines[li]);li++)out.push(lines[li]);
+          return{nome:out,resto:lines.filter(function(x){return out.indexOf(x)<0;})};};
+        var pn=pegaNome(operLines),nomeOrigem="oper";
+        if(!pn.nome.length){var pa=pegaNome(areaLines);if(pa.nome.length&&pa.resto.length){pn=pa;areaLines=pa.resto;nomeOrigem="area";}} // nome digitado na coluna ÁREA
+        var area=pmpeImpJoinLines(areaLines);
+        var operacao=pmpeImpJoinLines(pn.nome.map(function(l,i){return i&&/^[ÇÃÕ]/.test(l)?"\u0000"+l:l;})).replace(/ ?\u0000/g,"") // "APURA"+"ÇÃO"
+          .replace(/([A-ZÀ-Ü])[a-zà-ÿ](?=[A-ZÀ-Ü]{2})/g,"$1").toUpperCase().replace(/\.$/,"").trim();
+        var nomeSusp=!operacao?"nome da comissão não encontrado":(/[-(\/]$|\(PARTE$|\([^)]*$/.test(operacao)||operacao.length<4)?"nome da comissão parece truncado: «"+operacao+"»":"";
+        var obs=pmpeImpJoinLines(pmpeImpCellLines(C.obs||[]));
+        var dm=/Dura[çc][ãa]o:?\s*([\d,]+)\s*DC/i.exec(obs);
+        var cont=/Continua[çc][ãa]o do EVT\s*(\d{2}\.\d{2})/i.exec(obs);
+        var alt=cancelado?"":bandAll.filter(function(r){return r.tach;}).map(function(r){return r.text.trim();}).filter(Boolean).join(" ");
+        var nEvt=cr.text.replace(/\s+/g,"").trim(),nNum=/(\d{2})\.\d{2}$/.exec(nEvt);
+        if(avisos&&nNum&&+nNum[1]!==mesRef&&!cont)avisos.push("evento "+nEvt+" ("+meios.join(", ")+") no PMPE de "+String(mesRef).padStart(2,"0")+"/"+anoRef+": nº não corresponde ao mês — confira digitação");
+        if(per[0]==null&&!cancelado&&avisos)avisos.push("evento "+nEvt+" ("+meios.join(", ")+"): período \""+periodoTxt+"\" não reconhecido — informe as datas na prévia");
+        meios.forEach(function(meio){
+          eventos.push({nEvt:nEvt,parte:parte,tipo:tipo,meio:meio,meios:meios,inicio:per[0],fim:per[1],periodoTexto:periodoTxt,area:area,operacao:operacao,
+            clg:pmpeImpClgMeio(obs,meio,meios),duracao:dm?+dm[1].replace(",","."):null,contDe:cont?cont[1]:null,cancelado:cancelado,nomeSusp:nomeSusp,nomeOrigem:nomeOrigem,alt:alt+(inferido?(alt?" · ":"")+inferido:"")});
+        });
     });
     return eventos;
   }
-  var impPmpeItens=[],impPmpeAvisos=[];
+  var impPmpeItens=[],impPmpeAvisos=[],impPmpeAlias={};
   function pmpeImpDate(s){
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||"").trim());
     if(m)return new Date(+m[1],+m[2]-1,+m[3]).getTime();
@@ -7192,6 +7346,67 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   }
   // status que o importador PODE trocar; "A ser adiada"/"Cancelada" são decisões manuais
   var PMPE_IMP_STATUS_AUTO={"":1,"Em andamento":1,"Prevista":1,"Concluída":1};
+  /* Consolida os eventos lidos (ordem cronológica; o mais recente prevalece):
+     1) "Continuação do EVT X" → mesma comissão, guardada sob o nº de origem (cadeia 04.25→05.08→06.05);
+     2) mesmo nº na Parte I e na Parte II do mesmo mês: é o mesmo evento se for o mesmo meio E a
+        mesma comissão (nome) ou o mesmo período; senão são eventos distintos e o da P II recebe "(P II)";
+     3) mesmo meio + mesma comissão (nome) em nº diferentes, sem "continuação", a ≤45 dias: tratado
+        como REMARCAÇÃO — vale a data mais recente (comissão adiada); o anterior sai, com aviso. */
+  function pmpeImpConsolidar(lidos,avisos){
+    var porChave={};impPmpeAlias={};
+    function nome(t){return pmpeImpNorm(t).replace(/[^a-z0-9]/g,"");}
+    lidos.forEach(function(l){l.evs.forEach(function(e){
+      e.nEvtOrig=e.nEvt;
+      if(e.contDe){var ka=e.meio+"|"+e.contDe,can=impPmpeAlias[ka+"#n"]||e.contDe;impPmpeAlias[e.meio+"|"+e.nEvt+"#n"]=can;e.nEvt=can;impPmpeAlias[e.meio+"|"+e.nEvtOrig]="continuação do EVT "+can;}
+      if(e.contDe&&!porChave[e.meio+"|"+e.nEvt]){
+        // "continuação do EVT X" sem X deste meio: nº mal digitado? procura o mesmo meio com mesma comissão ou mesmo início
+        var alvo=Object.keys(porChave).map(function(k0){return porChave[k0];}).find(function(o){return o.meio===e.meio&&!o.cancelado&&((nome(o.operacao)&&nome(o.operacao)===nome(e.operacao))||(o.inicio&&o.inicio===e.inicio));});
+        if(alvo){avisos.push("EVT "+e.nEvtOrig+" ("+e.meio+") diz ser continuação do EVT "+e.contDe+", que não é deste meio — vinculado ao EVT "+alvo.nEvt+" (mesma comissão/início); confira o nº no PMPE");
+          impPmpeAlias[e.meio+"|"+e.nEvtOrig+"#n"]=alvo.nEvt;impPmpeAlias[e.meio+"|"+e.nEvtOrig]="continuação do EVT "+alvo.nEvt;e.nEvt=alvo.nEvt;}
+      }
+      var k=e.meio+"|"+e.nEvt,prev=porChave[k];
+      e.nEvtsLidos=(prev?(prev.nEvtsLidos||[prev.nEvtOrig]):[]).concat([e.nEvtOrig]).filter(function(v,ix,ar){return ar.indexOf(v)===ix;});
+      if(prev&&e.contDe)["inicio","fim","operacao","area","clg","duracao"].forEach(function(f){if(e[f]==null||e[f]===""){e[f]=prev[f];if(f==="fim")e.periodoTexto=prev.periodoTexto;}});
+      if(prev&&prev.parte!==e.parte&&prev.nEvtOrig===e.nEvtOrig){
+        var mesmo=(nome(prev.operacao)&&nome(prev.operacao)===nome(e.operacao))||(prev.inicio&&prev.inicio===e.inicio&&prev.fim===e.fim);
+        if(!mesmo){
+          avisos.push("EVT "+e.nEvtOrig+" ("+e.meio+") aparece na Parte I e na Parte II com comissões diferentes («"+(prev.operacao||"—")+"» × «"+(e.operacao||"—")+"») — mantidos os dois; o da P "+e.parte+" fica como "+e.nEvtOrig+" (P "+e.parte+")");
+          e.nEvt=e.nEvtOrig+" (P "+e.parte+")";k=e.meio+"|"+e.nEvt;
+        }else avisos.push("EVT "+e.nEvtOrig+" ("+e.meio+") repetido na Parte I e na Parte II (mesma comissão) — considerado uma vez");
+      }
+      if(prev&&prev.operacao&&!prev.nomeSusp&&(e.nomeSusp||!e.operacao)){e.operacao=prev.operacao;e.nomeSusp="";} // nome truncado nesta versão: usa o da anterior
+      porChave[k]=e;
+    });});
+    // nome ainda vazio/truncado: procura o mesmo nº lido em outro PMPE (outro meio/parte) com nome íntegro
+    Object.keys(porChave).forEach(function(k){var e=porChave[k];if(!e.nomeSusp)return;
+      var cands=[];lidos.forEach(function(l){l.evs.forEach(function(o){if(o!==e&&!o.nomeSusp&&o.operacao&&((e.nEvtsLidos||[e.nEvtOrig]).indexOf(o.nEvtOrig)>=0||o.nEvt===e.nEvt&&o.meio===e.meio))cands.push(o.operacao);});});
+      var pre=nome(e.operacao),ok=cands.find(function(c){return !pre||nome(c).indexOf(pre)===0;});
+      if(ok){e.operacao=ok;e.nomeSusp="";}
+      else avisos.push("EVT "+e.nEvt+" ("+e.meio+"): "+e.nomeSusp+" — sugestão: edite o nome da comissão manualmente na prévia");
+    });
+    // remarcação (mesmo meio + mesmo nome, nº distintos, sem continuação)
+    var lista=Object.keys(porChave).map(function(k){return porChave[k];}).filter(function(e){return !e.cancelado&&e.inicio&&nome(e.operacao);});
+    lista.sort(function(a,b){return pmpeImpDate(a.inicio)-pmpeImpDate(b.inicio);});
+    for(var i=0;i<lista.length;i++)for(var j=i+1;j<lista.length;j++){
+      var a=lista[i],b=lista[j];
+      if(a.meio!==b.meio||a.nEvt===b.nEvt||nome(a.operacao)!==nome(b.operacao))continue;
+      var gap=(pmpeImpDate(b.inicio)-pmpeImpDate(a.fim||a.inicio))/864e5;
+      if(gap<0||gap>45)continue;
+      var ka2=a.meio+"|"+a.nEvt;
+      if(!porChave[ka2])continue;
+      delete porChave[ka2];
+      impPmpeAlias[ka2]="remarcada para EVT "+b.nEvt+" ("+b.inicio+" a "+b.fim+")";
+      avisos.push("EVT "+a.nEvt+" e EVT "+b.nEvt+" ("+a.meio+"): mesma comissão «"+a.operacao+"» em datas diferentes — considerada ADIADA para "+b.inicio+" a "+b.fim+" (vale a data mais recente); confira");
+    }
+    return porChave;
+  }
+  // nº de continuação lidos (p/ o CLG achar a linha pelo nº do mês) e DC do PMPE (regra: vale o DC do PMPE)
+  function pmpeImpExtras(row,e){
+    if(!e)return;
+    var outros=(e.nEvtsLidos||[]).filter(function(n){return impNormEvt(n)!==impNormEvt(row.pmpe);});
+    if(outros.length)row.pmpeCont=outros.join(", ");
+    if(e.duracao!=null)row.dc=e.duracao;
+  }
   function impPmpeMontar(eventos){
     impPmpeItens=[];
     var vistos={};
@@ -7199,18 +7414,35 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       if(e.tipo==="ADM")return; // ADM não é comissão operativa
       vistos[e.meio+"|"+e.nEvt]=true;
       var fimT=pmpeImpDate(e.fim); // encerradas TAMBÉM entram (viram "Concluída" no status auto)
-      var row=navComissoes.find(function(r){return String(r.meio||"").trim()===e.meio&&impNormEvt(r.pmpe)===impNormEvt(e.nEvt);});
+      // linha já lançada: pelo nº canônico ou por qualquer nº lido do mesmo evento (continuações em outros meses)
+      var nums=[e.nEvt].concat(e.nEvtsLidos||[]).map(impNormEvt);
+      var doMeio=navComissoes.filter(function(r){return String(r.meio||"").trim()===e.meio&&nums.indexOf(impNormEvt(r.pmpe))>=0;});
+      doMeio.sort(function(a,b){return nums.indexOf(impNormEvt(a.pmpe))-nums.indexOf(impNormEvt(b.pmpe));});
+      var row=doMeio[0];
+      doMeio.slice(1).forEach(function(d){vistos[e.meio+"|"+impNormEvt(d.pmpe)]=true;
+        impPmpeItens.push({kind:"remover",rowId:d.id,meio:d.meio,pmpe:d.pmpe,comissao:d.comissao||"",inicio:d.inicio,fim:d.fim,sel:false,info:"mesmo evento do EVT "+e.nEvt+" (nº de continuação lido em outro PMPE) — esta linha é duplicata, pode remover"});});
+      if(row)vistos[e.meio+"|"+impNormEvt(row.pmpe)]=true;
       var it={e:e,meio:e.meio,pmpe:e.nEvt,comissao:e.operacao,inicio:e.inicio,fim:e.fim,sel:false,info:""};
+      if(e.nomeSusp&&!(row&&row.comissao))it.nomeSusp=e.nomeSusp; // vira campo editável na prévia
+      var nota=(e.nEvtOrig&&e.nEvtOrig!==e.nEvt?" · lido como EVT "+e.nEvtOrig+(e.contDe?" (continuação)":""):"")+(e.alt?" · ALT, antes: «"+e.alt.slice(0,80)+"»":"");
+      if(e.cancelado){
+        if(!row)return; // cancelado e nunca lançado: nada a fazer
+        it.rowId=row.id;
+        var manC=Array.isArray(row.manualFields)?row.manualFields:[];
+        if(String(row.status||"")!=="Cancelada"&&manC.indexOf("status")<0){it.kind="upd";it.sel=true;it.muda=["status"];it.stAuto="Cancelada";it.info="EVENTO CANCELADO no PMPE"+nota;}
+        else{it.kind="emdia";it.info="cancelado"+nota;}
+        impPmpeItens.push(it);return;
+      }
       if(!row){
         it.kind="novo";
         if(e.inicio==null){it.status="datas";it.info="período \""+e.periodoTexto+"\" não reconhecido — informe início e fim";}
-        else{it.sel=true;it.info=e.area.slice(0,60);}
+        else{it.sel=true;it.info=e.area.slice(0,60)+nota;}
         impPmpeItens.push(it);return;
       }
       it.rowId=row.id;
       var manual=Array.isArray(row.manualFields)?row.manualFields:[];
       var muda=[],travados=[];
-      var novo={comissao:e.operacao,inicio:e.inicio,fim:e.fim,localizacao:e.area,clg:e.clg};
+      var novo={comissao:e.nomeSusp?null:e.operacao,inicio:e.inicio,fim:e.fim,localizacao:e.area,clg:e.clg}; // nome truncado não sobrescreve o já lançado
       Object.keys(novo).forEach(function(k){
         if(novo[k]==null||novo[k]==="")return; // nunca apaga com vazio
         var atual=String(row[k]||"");
@@ -7221,16 +7453,18 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       });
       var stAuto=pmpeImpStatusAuto(pmpeImpDate(e.inicio),fimT);
       if(e.inicio!=null&&manual.indexOf("status")<0&&PMPE_IMP_STATUS_AUTO[String(row.status||"")]&&String(row.status||"")!==stAuto)muda.push("status");
-      if(muda.length){it.kind="upd";it.sel=true;it.muda=muda;it.stAuto=stAuto;it.info=muda.join(", ")+(travados.length?" · travados preservados: "+travados.join(", "):"");}
-      else{it.kind="emdia";it.info=travados.length?"travados preservados: "+travados.join(", "):"";}
+      if(muda.length){it.kind="upd";it.sel=true;it.muda=muda;it.stAuto=stAuto;it.info=muda.join(", ")+(travados.length?" · travados preservados: "+travados.join(", "):"")+nota;}
+      else{it.kind="emdia";it.info=(travados.length?"travados preservados: "+travados.join(", "):"")+nota;}
       impPmpeItens.push(it);
     });
     // linhas não-terminais que não constam mais do PMPE lido → SUGESTÃO de remoção
     navComissoes.forEach(function(r){
       var st=String(r.status||"");
-      if(st==="Concluída"||st==="Cancelada")return;
-      if(vistos[String(r.meio||"").trim()+"|"+impNormEvt(r.pmpe)])return;
-      impPmpeItens.push({kind:"remover",rowId:r.id,meio:r.meio,pmpe:r.pmpe,comissao:r.comissao||"",inicio:r.inicio,fim:r.fim,sel:false,info:"não consta no PMPE lido — remova só se tiver certeza"});
+      var kr=String(r.meio||"").trim()+"|"+impNormEvt(r.pmpe);
+      if(vistos[kr])return;
+      var ali=impPmpeAlias[kr];
+      if(!ali&&(st==="Concluída"||st==="Cancelada"))return; // encerrada sem duplicata/remarcação: fica
+      impPmpeItens.push({kind:"remover",rowId:r.id,meio:r.meio,pmpe:r.pmpe,comissao:r.comissao||"",inicio:r.inicio,fim:r.fim,sel:false,info:ali?ali+" — esta linha é duplicata, pode remover":"não consta no PMPE lido — remova só se tiver certeza"});
     });
   }
   var PMPE_IMP_K={
@@ -7258,9 +7492,19 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         var chk=selecionavel?'<input type="checkbox" data-i="'+i+'"'+(it.sel?" checked":"")+(pmpeImpPronto(it)?"":" disabled")+'>':"";
         var iniTd=(it.kind==="novo"&&it.status==="datas")?'<input type="date" data-pmpei="'+i+'">':esc(it.inicio||"—");
         var fimTd=(it.kind==="novo"&&it.status==="datas")?'<input type="date" data-pmpef="'+i+'">':esc(it.fim||"—");
-        return '<tr><td>'+chk+'</td><td>'+esc(it.meio)+'</td><td>'+esc(it.pmpe)+'</td><td>'+esc(it.comissao||"—")+'</td><td style="white-space:nowrap">'+iniTd+'</td><td style="white-space:nowrap">'+fimTd+'</td><td style="color:'+st.cor+';white-space:nowrap">'+esc(st.lbl)+'</td><td style="font-size:var(--fs-data)">'+esc(it.info)+'</td></tr>';
+        return '<tr><td>'+chk+'</td><td>'+esc(it.meio)+'</td><td>'+esc(it.pmpe)+'</td><td>'+(it.nomeSusp?'<input type="text" data-pmpen="'+i+'" value="'+esc(it.comissao||"")+'" placeholder="nome da comissão" title="'+esc(it.nomeSusp)+' — edite manualmente" style="border:1px solid #d97706;min-width:180px"><div style="font-size:11px;color:#d97706">⚠ sugestão: '+esc(it.nomeSusp)+'; confira e edite</div>':esc(it.comissao||"—"))+'</td><td style="white-space:nowrap">'+iniTd+'</td><td style="white-space:nowrap">'+fimTd+'</td><td style="color:'+st.cor+';white-space:nowrap">'+esc(st.lbl)+'</td><td style="font-size:var(--fs-data)">'+esc(it.info)+'</td></tr>';
       }).join("")+'</tbody></table></div>';
     prev.querySelectorAll('input[type="checkbox"][data-i]').forEach(function(c){c.onchange=function(){impPmpeItens[+c.dataset.i].sel=c.checked;};});
+    prev.querySelectorAll('input[data-pmpen]').forEach(function(inp){
+      inp.onchange=function(){
+        var it=impPmpeItens[+inp.dataset.pmpen],v=inp.value.trim();
+        it.comissao=v;it.e.operacao=v;
+        if(it.rowId&&v){var row=navComissoes.find(function(r){return r.id===it.rowId;});
+          if(row&&String(row.comissao||"")!==v){if(it.kind==="emdia"){it.kind="upd";it.muda=[];it.stAuto=row.status;}if((it.muda||[]).indexOf("comissao")<0)it.muda.push("comissao");it.sel=true;}}
+        if(v)it.nomeSusp="";
+        impPmpeRender();
+      };
+    });
     prev.querySelectorAll('input[data-pmpei]').forEach(function(inp){
       inp.oninput=function(){
         var it=impPmpeItens[+inp.dataset.pmpei];
@@ -7294,14 +7538,14 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       if(!mm||!PMPE_IMP_MESES[mm[1]]){impPmpeAvisos.push(nome+": mês/ano não identificados no nome (esperado algo como PMPE JUL-2026)");continue;}
       try{
         var pages=pdfTextRuns(await files[i].arrayBuffer());
-        var evs=pmpeImpEventos(pages,PMPE_IMP_MESES[mm[1]],+mm[2],impPmpeAvisos);
+        var parteNome=/PARTE\s*II\b/i.test(nome)?"II":"I";
+        var evs=pmpeImpEventos(pages,PMPE_IMP_MESES[mm[1]],+mm[2],impPmpeAvisos,parteNome);
         if(!evs.length)impPmpeAvisos.push(nome+": nenhum evento de meio do artefato encontrado");
-        lidos.push({refKey:mm[2]+"-"+String(PMPE_IMP_MESES[mm[1]]).padStart(2,"0"),evs:evs});
+        lidos.push({refKey:mm[2]+"-"+String(PMPE_IMP_MESES[mm[1]]).padStart(2,"0")+"-"+parteNome,evs:evs});
       }catch(e){impPmpeAvisos.push(nome+": "+e.message);}
     }
     lidos.sort(function(a,b){return a.refKey<b.refKey?-1:1;});
-    var porChave={};
-    lidos.forEach(function(l){l.evs.forEach(function(e){porChave[e.meio+"|"+e.nEvt]=e;});});
+    var porChave=pmpeImpConsolidar(lidos,impPmpeAvisos);
     impPmpeMontar(Object.keys(porChave).map(function(k){return porChave[k];}));impLida.pmpe=impVer("pmpe");
     impPmpeRender();
   }
@@ -7316,6 +7560,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       if(it.kind==="novo"){
         var st=pmpeImpStatusAuto(pmpeImpDate(it.inicio),pmpeImpDate(it.fim));
         var r={id:genUid("cms"),meio:it.meio,comissao:it.e.operacao,inicio:it.inicio,fim:it.fim,localizacao:it.e.area,clg:it.e.clg,pmpe:it.pmpe,status:st,manualFields:[]};
+        pmpeImpExtras(r,it.e);
         navComissoes.push(r);
         auditPushOne("nv_comissao",r.id,"Comissão importada do PMPE: "+r.meio+" · PMPE "+r.pmpe+" · "+(r.comissao||"—")+" ("+r.inicio+" a "+r.fim+")");
         nN++;
@@ -7324,6 +7569,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         if(!row)return;
         var novo={comissao:it.e.operacao,inicio:it.e.inicio,fim:it.e.fim,localizacao:it.e.area,clg:it.e.clg,status:it.stAuto};
         it.muda.forEach(function(k){row[k]=novo[k];});
+        pmpeImpExtras(row,it.e);
         auditPushOne("nv_comissao",row.id,"Comissão atualizada pelo PMPE: "+row.meio+" · PMPE "+row.pmpe+" · campos: "+it.muda.join(", "));
         nU++;
       }else if(it.kind==="remover"){
@@ -8281,12 +8527,13 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   // dias de comissão pelo nº do evento PMPE na tabela Comissões do CONDEF (preferindo a
   // linha cujo meio é o mesmo navio, se o nº se repetir)
   function clgImpDias(nEvt,shipKey,coms){
-    var cands=coms.filter(function(c){return impNormEvt(c.pmpe)===impNormEvt(nEvt);});
+    var cands=coms.filter(function(c){return impNormEvt(c.pmpe)===impNormEvt(nEvt)||String(c.pmpeCont||"").split(",").some(function(x){return x.trim()&&impNormEvt(x)===impNormEvt(nEvt);});});
     var c=cands.find(function(x){return clgImpShip(x.meio)===shipKey;})||cands[0];
     if(!c)return null;
     var i=clgDateT(c.inicio),f=clgDateT(c.fim);
     if(i==null||f==null)return null;
     var dias=Math.round((f-i)/86400000)+1;
+    if(c.dc!=null&&+c.dc>0)dias=+c.dc; // DC informado no PMPE prevalece (1º dia só conta ao completar 24 h)
     return dias>=1?{dias:dias,inicio:i,comissao:clgImpTxt(c.comissao)}:null;
   }
   var impClgPrev=null,impClgPrev0="",impClgItens=[],impClgAvisos=[];
@@ -8849,8 +9096,27 @@ function openPpssKpiDrawer(navio,metric,tipo){
   window.openPpssKpiDrawer=openPpssKpiDrawer;
     var PPSS_KEY="aa_ppss_v1",PPSS_COLS_KEY="aa_ppss_cols_v1",PPSS_CARDS_KEY="aa_ppss_cards_v1";
   var PPSS_NAVIOS=["NHoGSampaio","NHiBTenCastelo","AvHoFluRioTocantins","AvHoFluRioXingu"];
+  // Avisos/balizadores e o próprio CHN-4: planilha "CHN4-AVISOS-CORRENTE" (nome da aba = embarcação).
+  var PPSS_AVISOS=["CHN4","AvBVega","AvBDenebola","AvBRegulus","AvBBoto"];
+  var PPSS_EMBARC=PPSS_NAVIOS.concat(PPSS_AVISOS);
+  // Filtro de embarcação: nome exato, ou grupo "@navios"/"@avisos".
+  function ppssNavOk(nav,flt){
+    if(!flt)return true;
+    if(flt==="@navios")return PPSS_NAVIOS.indexOf(nav)>=0;
+    if(flt==="@avisos")return PPSS_AVISOS.indexOf(nav)>=0;
+    return nav===flt;
+  }
+  // Embarcações exibidas nos cards/barras: o grupo filtrado; avisos só aparecem se tiverem pedido do tipo.
+  function ppssEmbList(tipo){
+    var f=ppssFlt.navio;
+    var base=f==="@navios"?PPSS_NAVIOS:(f==="@avisos"?PPSS_AVISOS:PPSS_EMBARC);
+    return base.filter(function(n){
+      if(PPSS_NAVIOS.indexOf(n)>=0)return true;
+      return ppssRows.some(function(r){return r.navio===n&&(!tipo||r.tipo===tipo);});
+    });
+  }
   var PPSS_FIXED=[
-    {key:"navio",title:"Navio",type:"choice",options:PPSS_NAVIOS},
+    {key:"navio",title:"Navio",type:"choice",options:PPSS_EMBARC},
     {key:"tipo",title:"Tipo",type:"choice",options:["Programada","Corrente"]},
     {key:"numero",title:"Nº"},
     {key:"descricao",title:"Descrição"},
@@ -8914,7 +9180,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
   function ppssSaveCols(){try{localStorage.setItem(PPSS_COLS_KEY,JSON.stringify(ppssCols));}catch(e){}}
   function ppssSaveCards(){try{localStorage.setItem(PPSS_CARDS_KEY,JSON.stringify(ppssCards));}catch(e){}}
   function ppssMatch(r){
-    if(ppssFlt.navio&&r.navio!==ppssFlt.navio)return false;
+    if(!ppssNavOk(r.navio,ppssFlt.navio))return false;
     if(ppssFlt.tipo&&r.tipo!==ppssFlt.tipo)return false;
     if(ppssFlt.statusKpi&&ppssStatusKey(r)!==ppssFlt.statusKpi)return false;
     if(ppssFlt.q){
@@ -8939,7 +9205,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
   function renderPpssKpis(){
     var el=document.getElementById("ppss_kpis");if(!el)return;
     var baseRows=ppssRows.filter(function(r){
-      if(ppssFlt.navio&&r.navio!==ppssFlt.navio)return false;
+      if(!ppssNavOk(r.navio,ppssFlt.navio))return false;
       if(ppssFlt.q){var q=ppssFlt.q.toLowerCase();if(!ppssCols.some(function(c){return String(r[c.key]||"").toLowerCase().indexOf(q)>=0;}))return false;}
       return true;
     });
@@ -9180,7 +9446,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     function renderSection(elId, tipo) {
       var el=document.getElementById(elId);
       if(!el)return;
-      el.innerHTML=PPSS_NAVIOS.map(function(nav){
+      el.innerHTML=ppssEmbList(tipo).map(function(nav){
         var peds=ppssRows.filter(function(r){return r.navio===nav&&r.tipo===tipo;});
         var valor=peds.reduce(function(a,r){return a+moneyVal(r.orcamento);},0);
         var com=peds.filter(function(r){return r.orcamento;}).length;
@@ -9221,7 +9487,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var el=document.getElementById("ppss_stats");
     if(!el)return;
     function porNavio(tipo,valueFn){
-      return PPSS_NAVIOS.map(function(n){
+      return ppssEmbList(tipo).map(function(n){
         return{k:n,v:ppssRows.filter(function(r){return r.navio===n&&r.tipo===tipo;}).reduce(function(a,r){return a+valueFn(r);},0)};
       });
     }
@@ -9274,8 +9540,11 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(kept){ppssRows=kept;ppssSaveRows();toast("Virada de ano: os PPSS do ano que fechou estão em 🗂 Anos anteriores. Solicite aos Navios a renovação dos PPSS para o orçamento de "+CUR_YEAR+".","info");}
     document.getElementById("ppss_arquivo").onclick=function(){openArquivo("PPSS",PPSS_KEY,ppssCols);};
     var selNav=document.getElementById("ppss_f_navio");
-    if(selNav)selNav.innerHTML='<option value="">Todos os navios</option>'+PPSS_NAVIOS.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join("");
-    if(selNav)selNav.onchange=function(){ppssFlt.navio=selNav.value;ppssWorklistPage=0;ppssRenderFiltered();};
+    function navOpts(l){return l.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join("");}
+    if(selNav)selNav.innerHTML='<option value="">Todas as embarcações</option><option value="@navios">Todos os navios</option><option value="@avisos">Todos os avisos/balizadores</option>'+
+      '<optgroup label="Navios">'+navOpts(PPSS_NAVIOS)+'</optgroup><optgroup label="Avisos / balizadores">'+navOpts(PPSS_AVISOS)+'</optgroup>';
+    // grupo muda os cards macro e as barras; navio isolado só filtra KPIs/micro/tabela
+    if(selNav)selNav.onchange=function(){ppssFlt.navio=selNav.value;ppssWorklistPage=0;ppssRenderFiltered();renderPpssMacro();renderPpssStats();};
     var selTipo=document.getElementById("ppss_f_tipo");
     if(selTipo)selTipo.onchange=function(){ppssFlt.tipo=selTipo.value;ppssWorklistPage=0;ppssRenderFiltered();};
     var q=document.getElementById("ppss_f_q");
@@ -9316,12 +9585,15 @@ function openPpssKpiDrawer(navio,metric,tipo){
      resolvido por localName (alguns exportadores usam purl.oclc.org); zero-padding
      do N° aplicado pelo numFmt custom ('0000') do styles.xml; cor de preenchimento
      da linha é o fallback da SITUAÇÃO quando a coluna de texto está vazia.
-     ODS: índices fixos 0-18 (layout estável) + estilos de célula p/ a cor.
+     ODS: também por cabeçalho (linha 8 = grupos, linha 9 = sub-colunas do MSG); ADT/REC IND
+     têm 1–4 colunas conforme a aba. Índices fixos só como reserva se o cabeçalho faltar.
+     Abas aceitas: navios + avisos/balizadores (PPSS_EMBARC). Chave: navio+tipo+OMPS+Nº
+     (a numeração recomeça por OMPS). MSG SATISFEITO + recurso indicado ⇒ Concluído; sem recurso ⇒ Cancelado.
      MSG: append-only (nunca sobrescreve o que o usuário guardou). Pedido que sumiu
      da planilha vira SUGESTÃO de remoção, nunca pré-marcada. Conflitos SITUAÇÃO×MSG
      (mecanismo anti-erro do skill) viram avisos na prévia. ── */
   var PPSS_IMP_COR_SIT={"#33cccc":"Concluído","#ff0000":"Cancelado","#dc85e9":"Falta Indicar","#2cee0e":"Recurso Indicado","#ffcc99":"Orçado e não Indicado","#536dfe":"Não orçado"};
-  var PPSS_IMP_TXT_SIT={"TERMINADO":"Concluído","CONCLUÍDO":"Concluído","CANCELADO":"Cancelado","FALTA INDICAR":"Falta Indicar","RECURSO INDICADO":"Recurso Indicado","ORÇADO E NÃO INDICADO":"Orçado e não Indicado","NÃO ORÇADO":"Não orçado"};
+  var PPSS_IMP_TXT_SIT={"INDICADO RECURSO INTEGRAL":"Recurso Indicado","TERMINADO":"Concluído","CONCLUÍDO":"Concluído","CANCELADO":"Cancelado","FALTA INDICAR":"Falta Indicar","RECURSO INDICADO":"Recurso Indicado","ORÇADO E NÃO INDICADO":"Orçado e não Indicado","NÃO ORÇADO":"Não orçado"};
   var PPSS_IMP_MSG_STAGE={msgOmpsOrc:1,msgNavSolIndRec:2,msgCominsupIndRec:3,msgSatisfCancelado:4};
   var PPSS_IMP_STAGE_NOME={0:"Não orçado",1:"Orçado e não Indicado",2:"Falta Indicar",3:"Recurso Indicado",4:"Concluído/Cancelado"};
   var PPSS_IMP_MSG_XLSX=[["OMPS – ORÇ","msgOmpsOrc"],["NAV – SOL IND REC","msgNavSolIndRec"],["COMINSUP – IND REC","msgCominsupIndRec"],["COMINSUP/NAV – IND REC","msgCominsupIndRec"],["COMINSUP/NAVIO – IND REC","msgCominsupIndRec"],["OMPS-TÉRMINO","msgOmpsTermino"],["SATISFEITO / CANCELADO","msgSatisfCancelado"]];
@@ -9360,10 +9632,10 @@ function openPpssKpiDrawer(navio,metric,tipo){
         if(bg)styles[name]=bg.toLowerCase();
       });
     });
-    var out={pedidos:[],abas:[]};
+    var out={pedidos:[],abas:[],avisos:[]};
     ppssImpEls(root,"table").forEach(function(tb){
       var navio=ppssImpAttr(tb,"name");
-      if(PPSS_NAVIOS.indexOf(navio)<0)return;
+      if(PPSS_EMBARC.indexOf(navio)<0)return;
       out.abas.push(navio);
       var rows=[];
       ppssImpEls(tb,"table-row").forEach(function(tr){
@@ -9379,25 +9651,90 @@ function openPpssKpiDrawer(navio,metric,tipo){
         if(repRow>1&&!cells.some(function(c){return c[0];}))return;
         rows.push(cells);
       });
-      function T(r,i){return(r.length>i&&r[i])?String(r[i][0]).trim():"";}
+      function T(r,i){return(i!=null&&r.length>i&&r[i])?String(r[i][0]).trim():"";}
+      function U(x){return String(x||"").replace(/\s+/g," ").trim().toUpperCase();}
+      // grupos da linha 8: cada um vai até o início do próximo
+      var g8=rows[7]||[],h9=rows[8]||[],gp=[];
+      g8.forEach(function(c,i){var t=U(c&&c[0]);if(t)gp.push([i,t]);});
+      function grp(){
+        for(var a=0;a<arguments.length;a++)for(var k=0;k<gp.length;k++){
+          if(gp[k][1].indexOf(arguments[a])===0){var o=[],end=k+1<gp.length?gp[k+1][0]:gp[k][0]+1;for(var i=gp[k][0];i<end;i++)o.push(i);return o;}
+        }
+        return null;
+      }
+      var cOrc=grp("ORÇAMENTO"),cAdt=grp("ADITAMENTO"),cRec=grp("REC IND","RECURSO INDICADO"),cFal=grp("FALTA INDICAR"),
+          cSit=grp("SITUAÇÃO"),cAlt=grp("ALTCRED"),cMsg=grp("MSG");
+      // planilhas padronizadas: colunas a mais de ADT/REC IND vão para o fim, cada uma com grupo "EXTRA - …"
+      function grpAll(pref){var o=[];gp.forEach(function(e,k){if(e[1].indexOf(pref)!==0)return;var end=k+1<gp.length?gp[k+1][0]:e[0]+1;for(var i=e[0];i<end;i++)o.push(i);});return o;}
+      if(cAdt)cAdt=cAdt.concat(grpAll("EXTRA - ADT"));
+      if(cRec)cRec=cRec.concat(grpAll("EXTRA - REC IND"));
+      var porCab=!!(cOrc&&cSit&&cMsg);
+      var cm={};
+      if(porCab){
+        cMsg.forEach(function(j){
+          var hh=U(T(h9,j));
+          if(hh.indexOf("ALT ESCOPO")===0)cm.altEscopo=j;
+          else if(hh.indexOf("OMPS – ORÇ")===0||hh.indexOf("OMPS - ORÇ")===0)cm.msgOmpsOrc=j;
+          else if(hh.indexOf("NAV – SOL")===0||hh.indexOf("NAV - SOL")===0)cm.msgNavSolIndRec=j;
+          else if(hh.indexOf("COMINSUP")===0)cm.msgCominsupIndRec=j;
+          else if(hh.indexOf("OMPS-TÉRMINO")===0||hh.indexOf("OMPS – TÉRMINO")===0||hh.indexOf("OMPS - TÉRMINO")===0)cm.msgOmpsTermino=j;
+          else if(hh.indexOf("SATISFEITO")===0)cm.msgSatisfCancelado=j;
+        });
+      }else{ // reserva: layout antigo de índice fixo
+        cOrc=[5];cAdt=[6,7];cRec=[8,9];cFal=[10];cSit=[17];cAlt=[18];
+        cm={altEscopo:11,msgOmpsOrc:12,msgNavSolIndRec:13,msgCominsupIndRec:14,msgOmpsTermino:15,msgSatisfCancelado:16};
+        out.avisos.push(navio+": cabeçalho (linhas 8/9) não reconhecido — lida por colunas fixas, conferir");
+      }
+      cAdt=cAdt||[];cRec=cRec||[];
       for(var ri=9;ri<rows.length;ri++){
         var r=rows[ri];
         var numero=T(r,1),navioCell=T(r,0);
         if(numero.toUpperCase()==="SUBTOTAL"||navioCell.toUpperCase()==="SUBTOTAL")break; // nada abaixo do SUBTOTAL é pedido
         if(!numero)continue;
         var bg=r[0]?r[0][1]:null;
-        var situacao=PPSS_IMP_TXT_SIT[T(r,17).toUpperCase()]||PPSS_IMP_COR_SIT[bg||""]||"";
-        var orc=T(r,5);
-        var rec=T(r,8)||T(r,9);
+        var sitTxt=U(T(r,cSit&&cSit[0]));
+        var situacao=PPSS_IMP_TXT_SIT[sitTxt]||PPSS_IMP_COR_SIT[bg||""]||"";
+        var orc=T(r,cOrc&&cOrc[0]);
+        // várias colunas de REC IND = indicações parciais → soma
+        var recVals=cRec.map(function(i){return T(r,i);}).filter(Boolean),rec="";
+        if(recVals.length===1)rec=recVals[0];
+        else if(recVals.length>1)rec=fmtBRLFull(recVals.reduce(function(a,v){return a+moneyVal(v);},0));
         if(!rec&&situacao==="Recurso Indicado")rec=orc; // indicado integral = o próprio orçado
-        out.pedidos.push({navio:navio,tipo:tipo,numero:numero,descricao:T(r,2),omps:T(r,3),ds:T(r,4),
-          orcamento:orc,aditamentos:[T(r,6),T(r,7)].filter(Boolean).join(" + "),recInd:rec,
-          faltaIndicar:T(r,10),altEscopo:T(r,11),
-          msgOmpsOrc:T(r,12),msgNavSolIndRec:T(r,13),msgCominsupIndRec:T(r,14),msgOmpsTermino:T(r,15),msgSatisfCancelado:T(r,16),
-          situacao:situacao,situacaoCor:bg||"",altcredBnvc:T(r,18)});
+        var p={navio:navio,tipo:tipo,numero:numero,descricao:T(r,2),omps:T(r,3),ds:T(r,4),
+          orcamento:orc,aditamentos:cAdt.map(function(i){return T(r,i);}).filter(Boolean).join(" + "),recInd:rec,
+          faltaIndicar:T(r,cFal&&cFal[0]),altEscopo:T(r,cm.altEscopo),
+          msgOmpsOrc:T(r,cm.msgOmpsOrc),msgNavSolIndRec:T(r,cm.msgNavSolIndRec),msgCominsupIndRec:T(r,cm.msgCominsupIndRec),msgOmpsTermino:T(r,cm.msgOmpsTermino),msgSatisfCancelado:T(r,cm.msgSatisfCancelado),
+          situacao:situacao,situacaoCor:bg||"",altcredBnvc:T(r,cAlt&&cAlt[0])};
+        ppssImpRegraSatisf(p,sitTxt);
+        out.pedidos.push(p);
       }
     });
     return out;
+  }
+  // Nº no padrão "0001/ANO" (pedido do Lucas): "1" → "0001/2026"; "0005/2026" fica.
+  function ppssNumNorm(n,ano){
+    var t=String(n||"").trim(),m=t.match(/^(\d{1,4})(?:\s*\/\s*(\d{4}))?$/);
+    if(!m)return t;
+    return m[1].padStart(4,"0")+"/"+(m[2]||ano);
+  }
+  // Regra do Lucas (03/12): MSG na coluna SATISFEITO/CANCELADO + recurso indicado ⇒ Concluído (satisfeito);
+  // MSG sem nenhum recurso indicado ⇒ Cancelado. Só conta MSG de verdade (DTG).
+  function ppssImpRegraSatisf(p,sitTxt){
+    // célula de MSG pode ter várias mensagens (ex.: 4 orçamentos, 2 indicações): uma por linha
+    PPSS_MSG_KEYS.forEach(function(k){p[k]=String(p[k]||"").replace(/[ \t]+(?=[A-Z]?\d{6}Z)/gi,"\n").replace(/\n{2,}/g,"\n").trim();});
+    if(!/\d{6}Z/i.test(String(p.msgSatisfCancelado||"")))return;
+    var indicado=moneyVal(p.recInd)>0||/\d{6}Z/i.test(String(p.msgCominsupIndRec||""));
+    p.situacao=indicado?"Concluído":"Cancelado";
+    // indicado e satisfeito sem valor em REC IND = indicado integralmente (preenche com o orçado)
+    if(indicado&&!(moneyVal(p.recInd)>0)&&moneyVal(p.orcamento)>0){
+      p.recInd=p.orcamento;
+      if(Math.abs(moneyVal(p.faltaIndicar)-moneyVal(p.orcamento))<0.005)p.faltaIndicar="R$ 0,00";
+    }
+  }
+  // PS só existe com descrição e/ou alguma MSG; linha só com Nº (mesmo com OMPS) é reserva da tabela
+  function ppssImpExiste(p){
+    if(String(p.descricao||"").trim())return true;
+    return PPSS_MSG_KEYS.some(function(k){return String(p[k]||"").trim();});
   }
   function ppssImpXlsx(files,tipo){
     function xml(name){return ppssImpXml(zipFileText(files,name));}
@@ -9433,10 +9770,10 @@ function openPpssKpiDrawer(navio,metric,tipo){
       return raw;
     }
     function V(vals,i){return String(vals[i]==null?"":vals[i]).trim();}
-    var out={pedidos:[],abas:[]};
+    var out={pedidos:[],abas:[],avisos:[]};
     ppssImpEls(wb,"sheet").forEach(function(sh){
       var navio=sh.getAttribute("name");
-      if(PPSS_NAVIOS.indexOf(navio)<0)return;
+      if(PPSS_EMBARC.indexOf(navio)<0)return;
       var tgt=rels[ppssImpAttr(sh,"id")];
       if(!tgt)return;
       out.abas.push(navio);
@@ -9473,6 +9810,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
       function h1(lbl,dflt){return(hdr[lbl]&&hdr[lbl].length)?hdr[lbl][0]:dflt;}
       var cNavio=h1("NAVIO",0),cNum=h1("N°",1),cDesc=h1("DESCRIÇÃO",2),cOmps=h1("OMPS",3),cDs=h1("DS",4);
       var colsOrc=groupCols("ORÇAMENTO"),colsAdit=groupCols("ADITAMENTO"),colsRec=groupCols("REC IND");
+      if(!colsRec.length)colsRec=groupCols("RECURSO INDICADO");
       var cFalta=grp["FALTA INDICAR"]?grp["FALTA INDICAR"][0]:null;
       var cAltEsc=hdr["ALT ESCOPO"]?hdr["ALT ESCOPO"][0]:null;
       var cSit=grp["SITUAÇÃO"]?grp["SITUAÇÃO"][0]:null;
@@ -9494,7 +9832,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
         if(!numero)return;
         var sitTxt=cSit!=null?V(vals,cSit).toUpperCase():"";
         var bg=(cNavio in stylesRow)?(fills[xfFill[stylesRow[cNavio]]||0]||""):"";
-        var situacao=PPSS_IMP_TXT_SIT[sitTxt]||PPSS_IMP_COR_SIT[bg]||"";
+        var situacao=PPSS_IMP_TXT_SIT[sitTxt.replace(/\s+/g," ")]||PPSS_IMP_COR_SIT[bg]||"";
         function first(cols){for(var i2=0;i2<cols.length;i2++){var vv=V(vals,cols[i2]);if(vv)return vv;}return"";}
         var orc=first(colsOrc);
         var rec=first(colsRec);
@@ -9514,6 +9852,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
           altEscopo:cAltEsc!=null?V(vals,cAltEsc):"",
           msgOmpsOrc:msgs.msgOmpsOrc.join("\n"),msgNavSolIndRec:msgs.msgNavSolIndRec.join("\n"),msgCominsupIndRec:msgs.msgCominsupIndRec.join("\n"),msgOmpsTermino:msgs.msgOmpsTermino.join("\n"),msgSatisfCancelado:msgs.msgSatisfCancelado.join("\n"),
           situacao:situacao,situacaoCor:bg||"",altcredBnvc:cAltcred!=null?V(vals,cAltcred):""});
+        ppssImpRegraSatisf(out.pedidos[out.pedidos.length-1],sitTxt);
       });
     });
     return out;
@@ -9522,21 +9861,34 @@ function openPpssKpiDrawer(navio,metric,tipo){
   // campos que a planilha traz e portanto sobrescreve; MSG é append-only (abaixo)
   var PPSS_IMP_CAMPOS=["descricao","omps","ds","orcamento","aditamentos","recInd","faltaIndicar","altEscopo","situacao","situacaoCor","altcredBnvc"];
   function ppssImpMergeMsg(oldV,newV){
-    var oldS=String(oldV||"");
+    // leituras antigas gravaram várias MSG numa linha só: separa uma por linha antes de comparar
+    var oldS=String(oldV||"").replace(/[ \t]+(?=[A-Z]?\d{6}Z)/gi,"\n").replace(/\n{2,}/g,"\n").trim();
     var add=String(newV||"").split("\n").map(function(s){return s.trim();}).filter(function(l){return l&&oldS.indexOf(l)<0;});
     if(!add.length)return oldS;
     return(oldS?oldS+"\n":"")+add.join("\n");
   }
   function impPpssMontar(extraidos,covered){
     impPpssItens=[];
-    var byKey={};
-    extraidos.forEach(function(p){byKey[p.navio+"|"+p.tipo+"|"+p.numero]=true;});
+    // chave navio+tipo+OMPS+Nº: a numeração recomeça em cada OMPS (BNVC, BNA, AMRJ…)
+    function U(x){return String(x||"").trim().toUpperCase();}
+    var byKey={},usados={};
+    extraidos.forEach(function(p){byKey[p.navio+"|"+p.tipo+"|"+U(p.omps)+"|"+p.numero]=true;});
+    function acha(p){
+      var cand=ppssRows.filter(function(r){return r.navio===p.navio&&r.tipo===p.tipo&&ppssNumNorm(r.numero,p.ano)===p.numero&&!usados[r.id];});
+      // mesmo Nº normalizado: prefere quem já tem a grafia lida da planilha (evita casar com órfão de numeração antiga)
+      var r=cand.find(function(x){return U(x.omps)===U(p.omps)&&String(x.numero)===p.numeroOrig;})||cand.find(function(x){return U(x.omps)===U(p.omps);});
+      // reserva: linha antiga cuja OMPS mudou/estava vazia e não casa com nenhum pedido da planilha
+      if(!r)r=cand.find(function(x){return !byKey[x.navio+"|"+x.tipo+"|"+U(x.omps)+"|"+ppssNumNorm(x.numero,p.ano)];});
+      if(r)usados[r.id]=true;
+      return r;
+    }
     extraidos.forEach(function(p){
-      var row=ppssRows.find(function(r){return r.navio===p.navio&&r.tipo===p.tipo&&String(r.numero)===p.numero;});
+      var row=acha(p);
       var it={p:p,navio:p.navio,tipo:p.tipo,numero:p.numero,situacao:p.situacao,sel:false,info:""};
       if(!row){it.kind="novo";it.sel=true;it.info=p.descricao.slice(0,70);}
       else{
         var muda=[];
+        if(String(row.numero)!==p.numero)muda.push("Nº "+row.numero+" → "+p.numero);
         PPSS_IMP_CAMPOS.forEach(function(k){if(String(row[k]||"")!==String(p[k]||""))muda.push(k);});
         PPSS_MSG_KEYS.forEach(function(k){if(ppssImpMergeMsg(row[k],p[k])!==String(row[k]||""))muda.push(k+" (+msg)");});
         if(muda.length){it.kind="upd";it.rowId=row.id;it.sel=true;it.info=muda.join(", ");}
@@ -9547,7 +9899,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     // pedidos do artefato que sumiram da planilha — SÓ para abas cobertas pelos arquivos lidos
     ppssRows.forEach(function(r){
       if(!covered[r.navio+"|"+r.tipo])return;
-      if(byKey[r.navio+"|"+r.tipo+"|"+String(r.numero)])return;
+      if(usados[r.id])return;
       impPpssItens.push({kind:"remover",rowId:r.id,navio:r.navio,tipo:r.tipo,numero:String(r.numero),situacao:r.situacao||"",sel:false,info:(r.descricao||"").slice(0,70)});
     });
   }
@@ -9589,8 +9941,15 @@ function openPpssKpiDrawer(navio,metric,tipo){
         var zf=zipRead(await files[i].arrayBuffer());
         var out=zf["content.xml"]?ppssImpOds(zf,tipo):(zf["xl/workbook.xml"]?ppssImpXlsx(zf,tipo):null);
         if(!out)throw new Error("formato não reconhecido (nem ODS nem XLSX)");
+        var ano=(nome.match(/20\d\d/)||[String(CUR_YEAR)])[0];
+        var reservas=out.pedidos.filter(function(pp){return !ppssImpExiste(pp);});
+        if(reservas.length)impPpssAvisos.push(nome+": "+reservas.length+" linha(s) só com Nº ignorada(s) (reserva da tabela): "+reservas.map(function(pp){return pp.navio+" #"+pp.numero;}).join(", "));
+        out.pedidos=out.pedidos.filter(ppssImpExiste);
+        out.pedidos.forEach(function(pp){pp.ano=ano;pp.numeroOrig=pp.numero;pp.numero=ppssNumNorm(pp.numero,ano);});
         out.abas.forEach(function(n){covered[n+"|"+tipo]=true;});
-        var faltam=PPSS_NAVIOS.filter(function(n){return out.abas.indexOf(n)<0;});
+        (out.avisos||[]).forEach(function(a){impPpssAvisos.push(nome+": "+a);});
+        var esperadas=nomeU.indexOf("AVISO")>=0?PPSS_AVISOS:PPSS_NAVIOS;
+        var faltam=esperadas.filter(function(n){return out.abas.indexOf(n)<0;});
         if(faltam.length)impPpssAvisos.push(nome+": sem aba de "+faltam.join(", "));
         extraidos=extraidos.concat(out.pedidos);
       }catch(e){impPpssAvisos.push(nome+": "+e.message);}
@@ -9617,6 +9976,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
       }else if(it.kind==="upd"){
         var row=ppssRows.find(function(x){return x.id===it.rowId;});
         if(!row)return;
+        row.numero=it.p.numero;
         PPSS_IMP_CAMPOS.forEach(function(k){row[k]=it.p[k]||"";});
         PPSS_MSG_KEYS.forEach(function(k){row[k]=ppssImpMergeMsg(row[k],it.p[k]);});
         auditPushOne("ppss_tbl",row.id,"PPSS importado: "+row.navio+" #"+row.numero+" · "+(row.situacao||"—")+(row.orcamento?" ("+row.orcamento+")":""));
@@ -10878,6 +11238,10 @@ function pdfTextRuns(buf){
     });
     var runs=[];
     var font=null,size=0,x=0,y=0,lineX=0,lineY=0,TL=0,inBT=false;
+    // gráficos mínimos p/ o PMPE: cor de preenchimento do texto (ALT em azul) e traços
+    // horizontais finos (tachado da informação antiga, desenhado como "m l S" ou "re f")
+    var strikes=[],ctm=[1,0,0,1,0,0],fill=null,gst=[],path=[],cur=null;
+    function tp(px,py){return[ctm[0]*px+ctm[2]*py+ctm[4],ctm[1]*px+ctm[3]*py+ctm[5]];}
     var i=0,n=content.length;
     var tokens=[];
     while(i<n){
@@ -10940,7 +11304,19 @@ function pdfTextRuns(buf){
       var tk=tokens[k];
       if(tk.t==="op"){
         var op=tk.v;
-        if(op==="BT"){inBT=true;x=y=lineX=lineY=0;}
+        var nums=stack.filter(function(v){return typeof v==="number";});
+        if(op==="q")gst.push({ctm:ctm.slice(),fill:fill});
+        else if(op==="Q"){var gs=gst.pop();if(gs){ctm=gs.ctm;fill=gs.fill;}}
+        else if(op==="cm"&&nums.length>=6){var M=nums.slice(-6),A=ctm;ctm=[M[0]*A[0]+M[1]*A[2],M[0]*A[1]+M[1]*A[3],M[2]*A[0]+M[3]*A[2],M[2]*A[1]+M[3]*A[3],M[4]*A[0]+M[5]*A[2]+A[4],M[4]*A[1]+M[5]*A[3]+A[5]];}
+        else if(op==="rg"&&nums.length>=3)fill=nums.slice(-3);
+        else if(op==="g"&&nums.length)fill=[nums[nums.length-1],nums[nums.length-1],nums[nums.length-1]];
+        else if(op==="k"&&nums.length>=4){var K=nums.slice(-4);fill=[(1-K[0])*(1-K[3]),(1-K[1])*(1-K[3]),(1-K[2])*(1-K[3])];}
+        else if(op==="m"&&nums.length>=2&&!inBT)cur=tp(nums[nums.length-2],nums[nums.length-1]);
+        else if(op==="l"&&nums.length>=2&&!inBT){var pl=tp(nums[nums.length-2],nums[nums.length-1]);if(cur)path.push([cur,pl]);cur=pl;}
+        else if(op==="re"&&nums.length>=4){var R=nums.slice(-4),p0=tp(R[0],R[1]),p1=tp(R[0]+R[2],R[1]+R[3]);if(Math.abs(p1[1]-p0[1])<2){var ym=(p0[1]+p1[1])/2;path.push([[p0[0],ym],[p1[0],ym]]);}}
+        else if(/^(S|s|f|F|f\*|B|B\*|b|b\*)$/.test(op)){path.forEach(function(sg){if(Math.abs(sg[0][1]-sg[1][1])<0.6&&Math.abs(sg[0][0]-sg[1][0])>1)strikes.push({x0:Math.min(sg[0][0],sg[1][0]),x1:Math.max(sg[0][0],sg[1][0]),y:(sg[0][1]+sg[1][1])/2});});path=[];cur=null;}
+        else if(op==="n"){path=[];cur=null;}
+        else if(op==="BT"){inBT=true;x=y=lineX=lineY=0;}
         else if(op==="ET")inBT=false;
         else if(op==="Tf"){var fname=stack[stack.length-2];size=stack[stack.length-1];font=(fname&&fonts[fname.v])||null;}
         else if(op==="Td"){lineX+=stack[stack.length-2];lineY+=stack[stack.length-1];x=lineX;y=lineY;}
@@ -10952,7 +11328,7 @@ function pdfTextRuns(buf){
           if(op!=="Tj"){lineY-=TL;x=lineX;y=lineY;}
           var st=null;
           for(var b2=stack.length-1;b2>=0;b2--){if(stack[b2]&&stack[b2].t){st=stack[b2];break;}}
-          if(st&&inBT){var dec=decodeStr(st);if(dec.s)runs.push({x:x,y:y,w:dec.w,size:size,text:dec.s});}
+          if(st&&inBT){var dec=decodeStr(st);if(dec.s)runs.push({x:x,y:y,w:dec.w,size:size,text:dec.s,color:fill});}
         }
         else if(op==="TJ"){
           var parts=[],depth3=0,b3;
@@ -10964,14 +11340,14 @@ function pdfTextRuns(buf){
           parts.reverse();
           var txt2="",w2=0;
           parts.forEach(function(p){if(p&&(p.t==="str"||p.t==="hex")){var dec2=decodeStr(p);txt2+=dec2.s;w2+=dec2.w;}});
-          if(txt2&&inBT)runs.push({x:x,y:y,w:w2,size:size,text:txt2});
+          if(txt2&&inBT)runs.push({x:x,y:y,w:w2,size:size,text:txt2,color:fill});
         }
         stack.length=0;
       }else if(tk.t==="num")stack.push(tk.v);
       else stack.push(tk);
     }
     var mb=pg.dict.MediaBox||[0,0,595,842];
-    out.push({width:mb[2],height:mb[3],runs:runs});
+    out.push({width:mb[2],height:mb[3],runs:runs,strikes:strikes});
   });
   return out;
 }
@@ -11681,6 +12057,7 @@ function pdfTextRuns(buf){
     if(typeof v==="number")return isNaN(v)?null:v;
     var s=impTxt(v);
     if(!s||s==="-"||s==="NA")return null;
+    s=s.replace(/\s*H(ORAS|S)?\.?$/i,""); // "40.746,6H" (modelo de JUL/2026)
     s=s.replace(/\./g,"").replace(/,/g,".");
     var n=parseFloat(s);
     return isNaN(n)?null:n;
@@ -11696,11 +12073,19 @@ function pdfTextRuns(buf){
      do arquivo (Ref-MAI2026); o título interno às vezes fica desatualizado e, se
      divergir, vira aviso. */
   function impParseHorasFile(sheets,fileName){
+    // Dois modelos convivem: até JUN/2026 aba "CHN4" (título nas linhas 1–3, cabeçalho na 5);
+    // desde JUL/2026 aba "Motores em Operação" (cabeçalho na linha 1, colunas reordenadas,
+    // horas como texto "12.421H"). Abas Reserva/Descomissionados não são lidas.
+    var HSPEC={meio:/^MEIO$|^NAVIO$/,tipo:/^TIPO DO MOTOR/,bordo:/^BORDO$/,serie:/^NO DE SERIE|^N\.? ?SERIE|^NUMERO DE SERIE/,acum:/^HORAS EM OPERACAO/};
     var chn=null;
-    sheets.forEach(function(s){if(s.name==="CHN4")chn=s;});
-    if(!chn){impHorasAvisos.push(fileName+": aba CHN4 não encontrada");return null;}
+    sheets.forEach(function(s){if(!chn&&s.name==="CHN4")chn=s;});
+    sheets.forEach(function(s){if(!chn&&/MOTORES EM OPERA/.test(impNormHdr(s.name)))chn=s;});
+    sheets.forEach(function(s){if(!chn&&!/RESERVA|DESCOMISS/.test(impNormHdr(s.name))&&impHdrCols(s.rows,HSPEC,["meio","tipo","acum"]))chn=s;});
+    if(!chn){impHorasAvisos.push(fileName+": nenhuma aba de motores encontrada (esperado CHN4 ou Motores em Operação)");return null;}
+    var hc=impHdrCols(chn.rows,HSPEC,["meio","tipo","acum"]);
+    // título só acima do cabeçalho (no modelo novo não há título; células de dados citam outros meses)
     var doNome=impMesRe(fileName),doTitulo=null;
-    for(var i=0;i<Math.min(chn.rows.length,4)&&!doTitulo;i++){
+    for(var i=0;i<Math.min(chn.rows.length,hc?hc._row:4)&&!doTitulo;i++){
       for(var j=0;j<chn.rows[i].length;j++){var t=impMesRe(chn.rows[i][j]);if(t){doTitulo=t;break;}}
     }
     var ref=doNome||doTitulo;
@@ -11708,9 +12093,8 @@ function pdfTextRuns(buf){
     if(doNome&&doTitulo&&(doNome.mes!==doTitulo.mes||doNome.ano!==doTitulo.ano))
       impHorasAvisos.push(fileName+": o título interno indica "+impPad2(doTitulo.mes)+"/"+doTitulo.ano+", mas o nome do arquivo indica "+impPad2(doNome.mes)+"/"+doNome.ano+" — usando o nome do arquivo");
     var motores=[];
-    var hc=impHdrCols(chn.rows,{meio:/^MEIO$/,tipo:/^TIPO DO MOTOR/,bordo:/^BORDO$/,serie:/^NO DE SERIE|^N\.? ?SERIE|^NUMERO DE SERIE/,acum:/^HORAS EM OPERACAO/},["meio","tipo","acum"]);
     var C=hc||{meio:0,tipo:3,bordo:4,serie:7,acum:8};
-    if(!hc)impHorasAvisos.push(fileName+": cabeçalho da aba CHN4 não reconhecido — lendo pelas colunas padrão; confira a prévia");
+    if(!hc)impHorasAvisos.push(fileName+": cabeçalho da aba "+chn.name+" não reconhecido — lendo pelas colunas padrão; confira a prévia");
     chn.rows.forEach(function(r,ri){
       if(hc&&ri<=hc._row)return;
       var key=impShipKey(r[C.meio]);
@@ -11831,7 +12215,7 @@ function pdfTextRuns(buf){
       try{
         var sheets=await planilhaSheets(files[i]);
         var pf=impParseHorasFile(sheets,files[i].name);
-        if(pf){if(pf.motores.length)parsed.push(pf);else impHorasAvisos.push(files[i].name+": nenhum motor reconhecido na aba CHN4");}
+        if(pf){if(pf.motores.length)parsed.push(pf);else impHorasAvisos.push(files[i].name+": nenhum motor reconhecido na aba de motores");}
       }catch(e){impHorasAvisos.push(files[i].name+": "+e.message);}
     }
     impLoteMeses(parsed,impHorasAvisos);
