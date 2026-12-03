@@ -9644,7 +9644,8 @@ function openPpssKpiDrawer(navio,metric,tipo){
         Array.prototype.slice.call(tr.childNodes).forEach(function(tc){
           if(tc.nodeType!==1||!/table-cell$/.test(tc.localName))return;
           var rep=Math.min(+(ppssImpAttr(tc,"number-columns-repeated")||1),25);
-          var txt=ppssImpEls(tc,"p").map(function(pp){return pp.textContent;}).join(" ").replace(/\r\n?/g,"\n");
+          // ignora o texto das notas/comentários da célula (office:annotation): não é conteúdo
+          var txt=ppssImpEls(tc,"p").filter(function(pp){for(var a=pp.parentNode;a&&a!==tc;a=a.parentNode){if(a.localName==="annotation")return false;}return true;}).map(function(pp){return pp.textContent;}).join(" ").replace(/\r\n?/g,"\n");
           var bg=styles[ppssImpAttr(tc,"style-name")]||null;
           for(var k=0;k<rep;k++)cells.push([txt,bg]);
         });
