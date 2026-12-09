@@ -779,6 +779,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 #gar_tl .tl-header,#gar_tl .tl-row{width:max-content;min-width:100%} /* a linha acompanha a largura do ano: sem isso a coluna fixa sai junto quando a linha (da largura da tela) sai de vista */
 #gar_tl .tl-row .tl-name{background:var(--solid)} #gar_tl .tl-row .tl-name:hover{background:var(--c-sky)} /* --surface é translúcido: os dias passariam por baixo do nome */
 #gar_tl .tl-wrap.mpx-fade-l{-webkit-mask-image:none;mask-image:none} #gar_tl .tl-wrap.mpx-fade-l.mpx-fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)} /* coluna fixa: o esmaecido da esquerda apagaria o nome */
+#gar_tl .tl-cell:hover::after{content:"";position:absolute;inset:1px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--c-blue);pointer-events:none;z-index:2} /* anel de pré-seleção na célula sob o mouse */
+#gar_tl .tl-row.gtl-hov .tl-name{background:var(--c-sky);color:var(--ink-blue)} #gar_tl .tl-day-head.gtl-hov{background:var(--c-sky);color:var(--ink-blue);font-weight:800}
+.lchart-tt.gtl-tt{position:fixed;z-index:650;min-width:170px;background:var(--solid)}
 .tl-name{min-width:200px;max-width:200px;font-size:var(--fs-label);color:var(--text2);padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid var(--border);display:flex;align-items:center;gap:5px;font-weight:600;cursor:pointer;transition:background .1s}
 .tl-name .tl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .tl-cells{display:flex;flex:1}
@@ -1268,6 +1271,13 @@ tr[draggable="true"] td{background:var(--c-sky)!important}
    linha — table-layout:auto (ver navRenderComissoes/navRenderOperReport) some com a quebra feia
    em telas estreitas; o wrapper .dt-table-wrap já tem overflow-x:auto pra rolagem horizontal. */
 .dt-table.dt-nowrap th,.dt-table.dt-nowrap td{white-space:nowrap;overflow-wrap:normal}
+/* Comissões: Comissão, Localização e CLG Autorizado quebram linha com largura fixa — texto longo
+   (lista de municípios, "Obs.:" do CLG) esticava a tabela pra ~3400px. Assim as colunas cabem
+   numa tela de notebook (~1290px úteis) sem rolagem horizontal. */
+#nv_comissao_table td[data-key="comissao"],#nv_comissao_table td[data-key="localizacao"],#nv_comissao_table td[data-key="clg"]{white-space:normal;overflow-wrap:break-word}
+#nv_comissao_table td[data-key="comissao"]{width:220px;min-width:220px;max-width:220px}
+#nv_comissao_table td[data-key="localizacao"]{width:280px;min-width:280px;max-width:280px}
+#nv_comissao_table td[data-key="clg"]{width:220px;min-width:220px;max-width:220px}
 .nv-table tbody tr td,.dt-table tbody tr td{transition:background-color .16s ease}
 
 /* Cartões, KPIs e listas seguem o mesmo vocabulário de ilha */
@@ -3148,7 +3158,7 @@ function impVer(q){return dc?sbFp(Object.keys(dc).filter(function(k){return IMP_
 function impManter(novos,antigos,chave){
   antigos=antigos.slice();
   novos.forEach(function(n){var i=antigos.findIndex(function(a){return chave.every(function(c){return a[c]===n[c];});});if(i<0)return;
-    var a=antigos.splice(i,1)[0];n.sel=a.sel;if(n.status==="dias")n.dias=a.dias;if(n.status==="data"||a.dataEd)n.dataStr=a.dataStr;});
+    var a=antigos.splice(i,1)[0];n.sel=a.sel;if(n.status==="dias")n.dias=a.dias;if(n.status==="data"||a.dataEd)n.dataStr=a.dataStr;if(a.obs)n.obs=a.obs;});
 }
 /* Utilitários de precisão da leitura (2026-12): nº de evento normalizado ("2.8" → "02.08"),
    colunas achadas pelo TEXTO do cabeçalho (inserir/mover coluna não desloca a leitura) e
@@ -4753,7 +4763,7 @@ function dateTd(row,col,editing){
 // Colunas numéricas da CLG que ganham separador de milhar SÓ na exibição (a edição
 // mostra o valor cru, então o round-trip de edição não quebra). Chaves específicas
 // da CLG — não colidem com outras abas.
-var CLG_NUM_KEYS={estoque:1,capacidade:1,rop:1,naoAsp:1,estoqueMin:1};
+var CLG_NUM_KEYS={estoque:1,capacidade:1,rop:1,naoAsp:1};
 /* Colunas que exibem um item por linha (quebra em ";"). Só na leitura — ao editar,
    a célula volta a ser o texto cru, pra não brigar com o contenteditable. */
 var MULTILINE_KEYS={clg:1};
@@ -6805,6 +6815,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     ];
   }
   var navComissoes=[],navComissaoCols=navComissaoColsDefault();
+  var NAV_COMISSAO_PAGE=5,navComissaoShow=NAV_COMISSAO_PAGE;
   var navComissaoEditing=false,navComissaoDirty=false,navComissaoSnapshot=null,navComissaoColsSnapshot=null;
   async function navLoadComissoes(){
     var v=null;
@@ -6846,6 +6857,20 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     renderThead(document.getElementById("nv_comissao_thead"),navComissaoCols,editing,"dt-actions-col",[]);
     var colspan=navComissaoCols.length+1;
     var list=editing?navComissoes:navComissoesSorted();
+    // Fora da edição mostra 5 por vez (em andamento/previstas primeiro — ver navComissoesSorted);
+    // "Mostrar mais" revela +5. Na edição vai tudo, pro arrastar-reordenar enxergar a lista inteira.
+    var total=list.length,more="";
+    if(!editing&&total>NAV_COMISSAO_PAGE){
+      if(navComissaoShow>total)navComissaoShow=total;
+      if(navComissaoShow<NAV_COMISSAO_PAGE)navComissaoShow=NAV_COMISSAO_PAGE;
+      list=list.slice(0,navComissaoShow);
+      var rest=total-navComissaoShow;
+      more='<tr class="dt-addrow-tr"><td colspan="'+colspan+'" style="text-align:center">'+
+        '<span style="color:var(--text3);font-size:var(--fs-data);margin-right:10px">Exibindo '+navComissaoShow+' de '+total+'</span>'+
+        (rest>0?'<button type="button" class="nv-editbtn" id="nv_comissao_more">Mostrar mais ('+Math.min(NAV_COMISSAO_PAGE,rest)+')</button>':'')+
+        (navComissaoShow>NAV_COMISSAO_PAGE?' <button type="button" class="nv-editbtn" id="nv_comissao_less">Mostrar menos</button>':'')+
+      '</td></tr>';
+    }
     tbody.innerHTML=(list.length?list.map(function(r){
       var rcls=NAV_COMISSAO_STATUS_CLS[r.status]||"";
       return '<tr'+(editing?' data-rid="'+r.id+'"':'')+' data-id="'+r.id+'"'+(rcls?' class="'+rcls+'"':'')+'>'+
@@ -6853,8 +6878,11 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         actionsTd(editing,r.id)+
       '</tr>';
     }).join(""):(editing?'':'<tr><td colspan="'+colspan+'" style="text-align:center;color:var(--text3);font-style:italic">Nenhuma comissão lançada ainda.</td></tr>'))+
-      (editing?'<tr class="dt-addrow-tr"><td colspan="'+colspan+'"><button class="nv-addrow" id="nv_comissao_addrow">+ Adicionar comissão</button></td></tr>':'');
+      (editing?'<tr class="dt-addrow-tr"><td colspan="'+colspan+'"><button class="nv-addrow" id="nv_comissao_addrow">+ Adicionar comissão</button></td></tr>':more);
     if(editing)bindRowDragGeneric(tbody,function(){return navComissoes;},navRenderComissoes,function(){navComissaoDirty=true;});
+    var moreBtn=document.getElementById("nv_comissao_more"),lessBtn=document.getElementById("nv_comissao_less");
+    if(moreBtn)moreBtn.onclick=function(){navComissaoShow+=NAV_COMISSAO_PAGE;navRenderComissoes();};
+    if(lessBtn)lessBtn.onclick=function(){navComissaoShow=NAV_COMISSAO_PAGE;navRenderComissoes();};
     var legendEl=document.getElementById("nv_comissao_legend");
     if(legendEl)legendEl.innerHTML=NAV_COMISSAO_STATUS.map(function(k){return '<span><i style="background:'+NAV_COMISSAO_STATUS_COLOR[k]+'"></i>'+esc(k)+'</span>';}).join("");
     navUpdateComissaoToolbar();
@@ -7843,7 +7871,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
 (function(){
   var CLG_T1_KEY="aa_clg_t1_v1",CLG_T2_KEY="aa_clg_t2_v1",CLG_CARDS_KEY="aa_clg_cards_v1";
   var CLG_T1_COLS_KEY="aa_clg_t1_cols_v1",CLG_T2_COLS_KEY="aa_clg_t2_cols_v1";
-  var CLG_T1_FIXED=[{key:"meio",title:"Meio"},{key:"capacidade",title:"Capacidade"},{key:"estoque",title:"Estoque"},{key:"rop",title:"ROP"},{key:"naoAsp",title:"Não Aspirável"},{key:"estoqueMin",title:"Estoque Mínimo"}];
+  var CLG_T1_FIXED=[{key:"meio",title:"Meio"},{key:"capacidade",title:"Capacidade"},{key:"estoque",title:"Estoque"},{key:"rop",title:"ROP"},{key:"naoAsp",title:"Não Aspirável"},{key:"obs",title:"Observação"}];
   var CLG_T2_FIXED=[{key:"meio",title:"Meio"},{key:"data",title:"Data"},{key:"quantidade",title:"Quantidade"},{key:"local",title:"Local"},{key:"recebeu",title:"Recebeu"}];
   /* Colunas salvas em versões antigas não trazem os campos novos — insere na posição correta. */
   function clgReconcileCols(cols,rows,need){
@@ -7888,7 +7916,9 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     clgT2=(t2&&t2.length)?t2:[];
     try{t1c=await gtj(CLG_T1_COLS_KEY);}catch(e){}
     if(t1c==null){try{t1c=JSON.parse(localStorage.getItem(CLG_T1_COLS_KEY));}catch(e){}}
-    clgT1Cols=clgReconcileCols(migrateCols(t1c,CLG_T1_FIXED,clgT1),clgT1,[["estoqueMin","Estoque Mínimo","naoAsp"]]);
+    // Estoque Mínimo deu lugar a Observação (justificativa de estoque acima da capacidade, 12/2026)
+    clgT1Cols=migrateCols(t1c,CLG_T1_FIXED,clgT1).map(function(c){return c.key==="estoqueMin"?{key:"obs",title:"Observação",width:c.width}:c;});
+    clgT1Cols=clgReconcileCols(clgT1Cols,clgT1,[["obs","Observação","naoAsp"]]);
     try{t2c=await gtj(CLG_T2_COLS_KEY);}catch(e){}
     if(t2c==null){try{t2c=JSON.parse(localStorage.getItem(CLG_T2_COLS_KEY));}catch(e){}}
     clgT2Cols=clgReconcileCols(migrateCols(t2c,CLG_T2_FIXED,clgT2),clgT2,[["recebeu","Recebeu","local"]]);
@@ -8428,6 +8458,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       '<div class="mgrid">'+
         '<div class="fld"><label>Data</label><input type="date" id="clga_data" value="'+todayStr+'"></div>'+
         '<div class="fld full"><label>Quantidade abastecida</label><input id="clga_qtd" placeholder="Ex.: 150" inputmode="decimal"></div>'+
+        '<div class="fld full" id="clga_fld_obs" style="display:none"><label>Observação (obrigatória acima da capacidade total)</label><input id="clga_obs" placeholder="Ex.: 3.000 L em carotes no convés"></div>'+
         (retro?'<div class="fld full" style="font-size:var(--fs-data);color:var(--text3)">Lançamento retroativo: registra o abastecimento no gráfico de evolução <b>na data informada</b> e soma a quantidade ao estoque atual da tabela.</div>':'')+
       '</div>'+
       '<div id="clga_err" class="ferias-msg warn" style="display:none;margin-top:10px"></div>'+
@@ -8508,13 +8539,15 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       var delta=qtd-(editLanc&&editLanc.kind==="abastecimento"?editLanc.qtd:0);
       var ck=rowCap?clgChecaCap(rowCap,dataStr,delta):{nivel:""};
       var ckKey=dataStr+"|"+qtd;
-      if(ck.nivel==="total"){errEl.textContent=ck.msg;errEl.style.display="block";return;}
+      var obsTxt=(document.getElementById("clga_obs").value||"").trim();
+      if(ck.nivel==="total"&&!obsTxt){document.getElementById("clga_fld_obs").style.display="";errEl.textContent=ck.msg;errEl.style.display="block";return;}
+      if(ck.nivel==="total"&&rowCap){clgSetObs(rowCap,dataStr,obsTxt);var obsExtra=" · Obs: "+obsTxt;}
       if(ck.nivel==="efetiva"&&bg.dataset.capOk!==ckKey){bg.dataset.capOk=ckKey;errEl.textContent=ck.msg;errEl.style.display="block";return;}
     }
     delete bg.dataset.capOk;
     errEl.style.display="none";
     if(editLanc&&!await clgEstornarLanc(editLanc,true))return;
-    if(!await clgApplyAbastecimento(nome,tipo,{qtd:qtd,dataStr:dataStr,retro:retro}))return;
+    if(!await clgApplyAbastecimento(nome,tipo,{qtd:qtd,dataStr:dataStr,retro:retro,extra:obsExtra||""}))return;
     bg.classList.remove("open");
     toast(retro?"📜 Abastecimento retroativo registrado — estoque e gráfico atualizados":"✓ Abastecimento registrado","ok");
     clgLogEstoque();
@@ -8861,7 +8894,9 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
           if(ja){it.status="jalancado";it.info="registrado em "+ja.data;}
           else if(it.status==="lanc")it.sel=true;
           var pos=it.status!=="jalancado"&&depoisDoMes(it.rowId,prodField);
-          if(pos){it.status="revisar";it.sel=false;it.info="há lançamento em "+pos.data+", depois deste mês — o estoque atual já não é o do fim de "+mesLbl+"; confira e, se faltar, lance manualmente (retroativo)";}
+          // consumo explícito da planilha: o deslocamento do histórico (clgHistShift) cuida dos pontos
+          // posteriores, então pode ser gravado; só não vem pré-marcado
+          if(pos){it.sel=false;it.posterior=true;it.info+="; ⚠ há lançamento em "+pos.data+", depois deste mês: este lançamento entra na data dele e o estoque atual só soma a diferença. Confira e marque";}
           if(it.status!=="jalancado"){
             var g=grupo(clgImpHistKey(tgt,prodField));
             g.novos+=qtd;
@@ -8888,11 +8923,19 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
             if(ja){it.status="jalancado";it.info="registrada em "+ja.data;impClgItens.push(it);return;}
             if(!t.dataStr)it.status="data";else it.sel=true;
             var pos=depoisDoMes(tgt.row.id,prodField);
-            if(pos){it.status="revisar";it.sel=false;it.info+="; há lançamento em "+pos.data+", depois deste mês: confira e lance manualmente";}
-            else{var g=grupo(clgImpHistKey(tgt,prodField));if(entrada)g.entradas+=qtd;else g.novos+=qtd;}
+            if(pos){it.sel=false;it.posterior=true;it.info+="; ⚠ há lançamento em "+pos.data+", depois deste mês: este lançamento entra na data dele e o estoque atual só soma a diferença. Confira e marque";}
+            var g=grupo(clgImpHistKey(tgt,prodField));if(entrada)g.entradas+=qtd;else g.novos+=qtd;
             impClgItens.push(it);
           });
         });
+      });
+      var pares={};
+      impClgItens.forEach(function(o){if(o.par)(pares[o.par]||(pares[o.par]=[])).push(o);});
+      Object.keys(pares).forEach(function(pid){
+        var ls=pares[pid];if(ls.length<2)return;
+        var ja=ls.filter(function(o){return o.status==="jalancado";}).length;
+        if(ja&&ja<ls.length)ls.forEach(function(o){if(o.status!=="jalancado"){o.status="revisar";o.sel=false;o.info+="; o outro lado desta transferência já está lançado: confira e lance este lado manualmente";}});
+        else if(ls.some(function(o){return !o.sel;}))ls.forEach(function(o){o.sel=false;});
       });
       Object.keys(pf.estoques).forEach(function(shipKey){
         Object.keys(CLG_IMP_PROD).forEach(function(k){
@@ -8911,6 +8954,10 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
           if(ja)return; // abastecimento do mês já registrado — nada a inferir
           var pos=depoisDoMes(tgt.row.id,prodField);
           if(pos){impClgItens.push({kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:NaN,sel:false,status:"revisar",info:"não inferido: há lançamento em "+pos.data+", depois deste mês, e o saldo não pode partir do estoque atual — confira o físico ("+clgImpFmtL(fisico)+") e lance manualmente se for o caso"});return;}
+          var capT=tgt.tab==="t1"?clgNum(tgt.row.capacidade):NaN,acimaCap=!isNaN(capT)&&fisico>capT+0.5;
+          if(acimaCap)impClgItens.forEach(function(o){ // entradas de transferência do mesmo meio no mês
+            if(o.mesLbl===mesLbl&&o.kind==="abast"&&o.transf&&o.rowId===tgt.row.id&&o.prodField===prodField&&o.status!=="jalancado"){o.precisaObs=true;o.capInfo=clgImpFmtL(capT);}
+          });
           var abast=Math.round((fisico-saldo)*10)/10;
           if(Math.abs(abast)<=0.5)return; // saldo bate com o físico — sem abastecimento
           var it={kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:abast,sel:false,status:"lanc",info:"inferido: físico "+clgImpFmtL(fisico)+" − saldo calculado "+clgImpFmtL(saldo)};
@@ -8935,8 +8982,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
             it.dataStr=dataStr;
             it.info+="; data proposta: fim do mês (confira a data real)";
           }
-          var cap=tgt.tab==="t1"?clgNum(tgt.row.capacidade):NaN;
-          if(!isNaN(cap)&&fisico>cap)it.info+="; ⚠ o físico informado ("+clgImpFmtL(fisico)+") ultrapassa a capacidade cadastrada ("+clgImpFmtL(cap)+"): vale a planilha do navio, mas confira a capacidade na tabela";
+          if(acimaCap){it.precisaObs=true;it.capInfo=clgImpFmtL(capT);}
           // Abastecimento é INFERÊNCIA (não leitura direta da planilha): nunca vem pré-marcado —
           // o usuário confere a memória de cálculo na Situação e marca conscientemente.
           impClgItens.push(it);
@@ -8955,6 +9001,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   };
   function clgImpPronto(it){
     if((it.kind==="abast"||it.kind==="transf")&&!it.dataStr)return false;
+    if(it.precisaObs&&!String(it.obs||"").trim())return false;
     if(it.status==="lanc")return true;
     if(it.status==="dias")return it.dias>=1;
     if(it.status==="data")return !!it.dataStr;
@@ -8977,15 +9024,31 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         var qtdTxt=isNaN(it.qtd)?"—":(it.kind==="abast"?"+":"−")+clgImpFmtL(it.qtd);
         var diasTd=it.kind!=="consumo"?"—":(it.status==="dias"?'<input type="number" min="1" step="1" data-dias="'+i+'" style="width:58px" placeholder="'+(it.diasSug||"?")+'">':(it.dias==null?"—":String(it.dias)));
         var dataTd=dataEdit?'<input type="date" data-abast="'+i+'" value="'+esc(it.dataStr||"")+'">':(it.dataStr?esc(it.dataStr.split("-").reverse().join("/")):"—");
-        return '<tr><td>'+chk+'</td><td>'+esc(it.mesLbl)+'</td><td>'+esc(it.meioArtefato||it.util||"—")+'</td><td>'+esc(CLG_IMP_PROD_LBL[it.prodField]||it.prodField)+'</td><td>'+esc(lancTxt)+'</td><td style="color:'+(it.kind!=="abast"?"var(--c-red)":"var(--c-teal)")+';white-space:nowrap">'+qtdTxt+'</td><td>'+diasTd+'</td><td style="white-space:nowrap">'+dataTd+'</td><td style="color:'+st.cor+'">'+esc(st.lbl+(it.info?" — "+it.info:""))+'</td></tr>';
+        var obsTd=it.precisaObs&&selecionavel?'<div style="margin-top:4px">⚠ físico acima da capacidade cadastrada ('+esc(it.capInfo||"")+' L): informe a observação <input data-obs="'+i+'" value="'+esc(it.obs||"")+'" placeholder="Ex.: carotes extras" style="width:220px"></div>':"";
+        return '<tr><td>'+chk+'</td><td>'+esc(it.mesLbl)+'</td><td>'+esc(it.meioArtefato||it.util||"—")+'</td><td>'+esc(CLG_IMP_PROD_LBL[it.prodField]||it.prodField)+'</td><td>'+esc(lancTxt)+'</td><td style="color:'+(it.kind!=="abast"?"var(--c-red)":"var(--c-teal)")+';white-space:nowrap">'+qtdTxt+'</td><td>'+diasTd+'</td><td style="white-space:nowrap">'+dataTd+'</td><td style="color:'+st.cor+'">'+esc(st.lbl+(it.info?" — "+it.info:""))+obsTd+'</td></tr>';
       }).join("")+'</tbody></table></div>';
-    prev.querySelectorAll('input[type="checkbox"][data-i]').forEach(function(c){c.onchange=function(){impClgItens[+c.dataset.i].sel=c.checked;};});
+    prev.querySelectorAll('input[type="checkbox"][data-i]').forEach(function(c){c.onchange=function(){
+      var it=impClgItens[+c.dataset.i];it.sel=c.checked;
+      if(it.par)impClgItens.forEach(function(o,j){ // transferência: marca/desmarca os dois lados
+        if(o===it||o.par!==it.par)return;
+        var c2=prev.querySelector('input[type="checkbox"][data-i="'+j+'"]');
+        if(c.checked&&!clgImpPronto(o)){it.sel=false;c.checked=false;toast("Complete o outro lado da transferência ("+(o.meioArtefato||"")+") antes de marcar.","info");return;}
+        o.sel=c.checked;if(c2)c2.checked=c.checked;
+      });
+    };});
     prev.querySelectorAll('input[data-dias]').forEach(function(inp){
       inp.oninput=function(){
         var it=impClgItens[+inp.dataset.dias];
         var v=Math.round(+inp.value);
         it.dias=(v>=1)?v:null;
         var chk=prev.querySelector('input[type="checkbox"][data-i="'+inp.dataset.dias+'"]');
+        if(chk){chk.disabled=!clgImpPronto(it);if(chk.disabled){chk.checked=false;it.sel=false;}else{chk.checked=true;it.sel=true;}}
+      };
+    });
+    prev.querySelectorAll('input[data-obs]').forEach(function(inp){
+      inp.oninput=function(){
+        var it=impClgItens[+inp.dataset.obs];it.obs=inp.value;
+        var chk=prev.querySelector('input[type="checkbox"][data-i="'+inp.dataset.obs+'"]');
         if(chk){chk.disabled=!clgImpPronto(it);if(chk.disabled){chk.checked=false;it.sel=false;}else{chk.checked=true;it.sel=true;}}
       };
     });
@@ -9031,6 +9094,8 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   async function impClgGravar(){
     if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de gravar.","info");return;}
     var sel=impClgItens.filter(function(it){return it.sel&&clgImpPronto(it);});
+    var meio=sel.filter(function(it){return it.par&&impClgItens.some(function(o){return o!==it&&o.par===it.par&&o.status!=="jalancado"&&!(o.sel&&clgImpPronto(o));});});
+    if(meio.length){toast("Transferência com só um lado marcado ("+meio.map(function(it){return it.meioArtefato;}).join(", ")+"): marque os dois lados ou nenhum.","err");return;}
     if(!sel.length){toast("Nenhum lançamento selecionado.","info");return;}
     // ordem cronológica; na mesma data, consumos antes de abastecimentos
     sel.sort(function(a,b){return a.dataStr<b.dataStr?-1:(a.dataStr>b.dataStr?1:((a.kind==="abast"?1:0)-(b.kind==="abast"?1:0)));});
@@ -9052,7 +9117,9 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       }else if(it.kind==="transf"){
         if(await clgApplyTransferencia(it.meioArtefato,tipoApply,{qtd:it.qtd,dataStr:it.dataStr,extra:" · para "+it.outro+" · "+it.tag}))nT++;
       }else{
-        if(await clgApplyAbastecimento(it.meioArtefato,tipoApply,{qtd:it.qtd,dataStr:it.dataStr,retro:true,extra:(it.transf?" · Transferência de "+it.outro:"")+" · "+it.tag})){
+        var obsI=it.precisaObs?String(it.obs||"").trim():"";
+        if(obsI){var rObs=clgT1.find(function(r){return r.id===it.rowId;});if(rObs)clgSetObs(rObs,it.dataStr,obsI);}
+        if(await clgApplyAbastecimento(it.meioArtefato,tipoApply,{qtd:it.qtd,dataStr:it.dataStr,retro:true,extra:(it.transf?" · Transferência de "+it.outro:"")+" · "+it.tag+(obsI?" · Obs: "+obsI:"")})){
           if(it.transf)nT++;else nA++;
           var t2=it.t2Id&&clgT2.find(function(r){return r.id===it.t2Id&&!r.recebidoEm;});
           if(t2){t2.recebidoEm=it.dataStr;t2.recebeu="✓ Recebido em "+it.dataStr.split("-").reverse().join("/");t2Mud=true;}
@@ -9114,17 +9181,20 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     var cap=clgNum(row&&row.capacidade),ef=clgCapEfetiva(row);
     if(isNaN(cap)||cap<=0||!(qtd>0))return{nivel:"",msg:""};
     var pico=clgPicoComAbast(row,dataStr,qtd);
-    if(pico>cap+0.5)return{nivel:"total",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade total ("+clgImpFmtL(cap)+" L). Confira a quantidade, a data, se o abastecimento já foi lançado e a capacidade cadastrada."};
+    if(pico>cap+0.5)return{nivel:"total",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade total ("+clgImpFmtL(cap)+" L). Para lançar, informe a observação (ex.: carotes extras); ela vai para a coluna Observação do Estoque de ODM."};
     if(!isNaN(ef)&&pico>ef+0.5)return{nivel:"efetiva",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade efetiva ("+clgImpFmtL(ef)+" L = 95% de "+clgImpFmtL(cap)+" L). Clique em Salvar de novo para confirmar."};
     return{nivel:"",pico:pico,msg:""};
   }
-  function clgEstoqueSuspeito(r){var est=clgNum(r.estoque),cap=clgNum(r.capacidade);return est<0?"Estoque negativo — confira os lançamentos":(cap>0&&est>cap?"Estoque acima da capacidade — confira o valor":"");}
+  // Lançamento acima da capacidade total: a observação vai para a coluna Observação do meio
+  // (com a data) e para o registro do lançamento (" · Obs: …"). Gravada junto com o estoque.
+  function clgSetObs(row,dataStr,txt){row.obs=dataStr.split("-").reverse().join("/")+": "+txt;}
+  function clgEstoqueSuspeito(r){var est=clgNum(r.estoque),cap=clgNum(r.capacidade);return est<0?"Estoque negativo — confira os lançamentos":(cap>0&&est>cap&&!String(r.obs||"").trim()?"Estoque acima da capacidade sem observação — confira o valor":"");}
   function clgEstoqueAlert(r){
     // Sinaliza a situação de estoque como as demais abas (quadro de situação):
-    // abaixo/no Estoque Mínimo = crítico (row-bad, vermelho); abaixo/no ROP
+    // abaixo/no Não Aspirável = crítico (row-bad, vermelho); abaixo/no ROP
     // (ponto de reposição) = repor (row-warn, âmbar). Sem os limites, sem alerta.
     // Negativo ou acima da capacidade (ex.: gravado ×10 antes da vírgula decimal) = valor suspeito → row-bad.
-    var est=clgNum(r.estoque),min=clgNum(r.estoqueMin),rop=clgNum(r.rop);
+    var est=clgNum(r.estoque),min=clgNum(r.naoAsp),rop=clgNum(r.rop);
     if(isNaN(est))return "";
     if(clgEstoqueSuspeito(r))return "row-bad";
     if(!isNaN(min)&&est<=min)return "row-bad";
@@ -9196,6 +9266,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     body.innerHTML='<div class="mgrid">'+
         '<div class="fld"><label>Data do recebimento</label><input type="date" id="clgr_data" value="'+pad+'" max="'+hoje+'"></div>'+
         '<div class="fld"><label>Quantidade</label><input id="clgr_qtd" value="'+esc(String(qtd).replace(".",","))+'" disabled></div>'+
+        '<div class="fld full" id="clgr_fld_obs" style="display:none"><label>Observação (obrigatória acima da capacidade total)</label><input id="clgr_obs" placeholder="Ex.: 3.000 L em carotes no convés"></div>'+
       '</div>'+
       '<div id="clgr_dup" class="ferias-msg warn" style="display:none;margin-top:10px"></div>'+
       '<div id="clgr_err" class="ferias-msg warn" style="display:none;margin-top:10px"></div>'+
@@ -9234,12 +9305,14 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       var d=inp.value;
       if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>hoje){err.textContent="Informe a data do recebimento (até hoje).";err.style.display="block";return;}
       var ck=clgChecaCap(row,d,qtd);
-      if(ck.nivel==="total"){err.textContent=ck.msg+" Se a capacidade cadastrada estiver errada, corrija-a na tabela de Estoque de ODM.";err.style.display="block";return;}
+      var obsTxt=(document.getElementById("clgr_obs").value||"").trim();
+      if(ck.nivel==="total"&&!obsTxt){document.getElementById("clgr_fld_obs").style.display="";err.textContent=ck.msg;err.style.display="block";return;}
       if(ck.nivel==="efetiva"&&capOk!==d){capOk=d;err.textContent=ck.msg.replace("Salvar","Lançar");err.style.display="block";return;}
       if(!await sbFresh(save))return;
       var x=fresh();if(!x){bg.classList.remove("open");renderClgT2();return;}
       save.disabled=true;
-      if(!await clgApplyAbastecimento(row.meio,"odm",{qtd:qtd,dataStr:d,retro:d<hoje})){save.disabled=false;return;}
+      if(ck.nivel==="total")clgSetObs(row,d,obsTxt);
+      if(!await clgApplyAbastecimento(row.meio,"odm",{qtd:qtd,dataStr:d,retro:d<hoje,extra:ck.nivel==="total"?" · Obs: "+obsTxt:""})){save.disabled=false;return;}
       x.recebidoEm=d;x.recebeu="✓ Recebido em "+d.split("-").reverse().join("/");
       clgSaveT2();await pushKV("clgPush",CLG_T2_KEY,clgT2);
       bg.classList.remove("open");
@@ -9296,7 +9369,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
       getEditing:function(){return clgT1Editing;},setEditing:function(v){clgT1Editing=v;},
       getDirty:function(){return clgT1Dirty;},setDirty:function(v){clgT1Dirty=v;},
       getSnap:function(){return clgT1Snapshot;},setSnap:function(v){clgT1Snapshot=v;},
-      newRowFn:function(){return{id:genUid("t1"),meio:"",capacidade:"",estoque:"",rop:"",naoAsp:"",estoqueMin:""};},
+      newRowFn:function(){return{id:genUid("t1"),meio:"",capacidade:"",estoque:"",rop:"",naoAsp:"",obs:""};},
       addRowBtnId:"clg_t1_addrow",
       getTitles:function(){return clgT1Cols;},setTitles:function(v){clgT1Cols=v;},
       saveTitlesFn:clgSaveT1Cols,titlesKey:CLG_T1_COLS_KEY,
@@ -10899,9 +10972,67 @@ function openPpssKpiDrawer(navio,metric,tipo){
       if(c.dataset.im){garFicha(c.dataset.vid);return;} // IM no dia: a ficha mostra o motivo e permite mudar a situação
       openUsoModal({date:c.dataset.ds,vid:c.dataset.vid});
     };
+    garTlHover(el);
     var jb=document.getElementById("gar_tl_jump");
     if(jb)jb.querySelectorAll("button").forEach(function(b){b.onclick=function(){gtlScrollTo(+b.dataset.m,true);};});
     {var gw=document.querySelector("#gar_tl .tl-wrap");if(gw)whenShown(gw,function(){gtlScrollTo(garCalRef.m,false);});}
+  }
+  /* Hover na linha do tempo: anel na célula (CSS), nome da viatura e dia destacados e um resumo ao lado. */
+  function garTlTipHtml(c){
+    var r=garRow(c.dataset.vid);if(!r)return "";
+    var ds=c.dataset.ds,pp=ds.split("-"),dt=new Date(+pp[0],+pp[1]-1,+pp[2]);
+    var dia=["dom","seg","ter","qua","qui","sex","sáb"][dt.getDay()]+", "+usoBR(ds);
+    var st,cor,det="",hint;
+    if(c.dataset.im){
+      st="Impossibilitada (IM)";cor="var(--ink-red)";
+      var h=garSitHist(r.id).filter(function(x){return(x.data||"")<=ds;}).pop();
+      det=(h&&h.para==="IM"&&h.motivo)||(r.sit==="IM"&&r.sitMotivo)||"";
+      if(r.sit==="IM"&&r.sitPrev)det+=(det?" · ":"")+"retorno previsto "+usoBR(r.sitPrev);
+      hint="clique para abrir a ficha";
+    }else if(c.dataset.uid){
+      var e=vtrUsoLog.find(function(x){return x.id===c.dataset.uid;});
+      st=e?(USO_ACAO_LBL[e.acao]||e.acao):"Uso";cor=e&&e.acao==="previsao"?"var(--ink-amber)":"var(--ink-red)";
+      if(e)det=[usoQuemE(e),e.tempo||"",(e.dataFim&&e.dataFim!==e.data)?usoBR(e.data)+" – "+usoBR(e.dataFim):""].filter(function(x){return x&&x!=="—";}).join(" · ");
+      hint="clique para ver o lançamento";
+    }else{st="Disponível";cor="var(--ink-teal)";hint="clique para lançar uso";}
+    return '<div style="font-weight:700;color:var(--text);font-size:var(--fs-sm)">'+esc(r.modelo||r.placa||"—")+'</div>'+
+      (r.placa&&r.modelo?'<div style="color:var(--text3);font-size:var(--fs-label)">'+esc(r.placa)+'</div>':'')+
+      '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-weight:700;color:'+cor+'">'+st+'</div>'+
+      (det?'<div style="color:var(--text2)">'+esc(det)+'</div>':'')+
+      '<div style="color:var(--text3);font-size:var(--fs-label)">'+dia+'</div>'+
+      '<div style="color:var(--ink-blue);font-size:var(--fs-label);margin-top:4px;font-weight:600">▸ '+hint+'</div>';
+  }
+  function garTlHover(el){
+    var tip=document.getElementById("garTlTip");
+    if(!tip){
+      tip=document.createElement("div");tip.id="garTlTip";tip.className="lchart-tt gtl-tt";document.body.appendChild(tip);
+      document.addEventListener("scroll",function(){if(tip._off)tip._off();},{capture:true,passive:true}); // a página ou a timeline rolou: a célula saiu de baixo do mouse
+    }
+    if(tip._off)tip._off();
+    var cur=null;
+    function off(){
+      tip.style.display="none";if(!cur)return;
+      var rw=cur.closest(".tl-row");if(rw)rw.classList.remove("gtl-hov");
+      if(cur._gh)cur._gh.classList.remove("gtl-hov");
+      cur=null;
+    }
+    tip._off=off;
+    el.onmouseover=function(ev){
+      var c=ev.target.closest&&ev.target.closest(".tl-cell[data-vid]");
+      if(c===cur)return;off();if(!c)return;
+      cur=c;var rw=c.closest(".tl-row");if(rw)rw.classList.add("gtl-hov");
+      var i=Array.prototype.indexOf.call(c.parentNode.children,c),hd=el.querySelector(".tl-days");
+      c._gh=hd&&hd.children[i]||null;if(c._gh)c._gh.classList.add("gtl-hov");
+      tip.innerHTML=garTlTipHtml(c);tip.style.display="block";
+      var b=c.getBoundingClientRect(),w=tip.offsetWidth,ht=tip.offsetHeight;
+      var x=b.right+10;if(x+w>innerWidth-8)x=b.left-10-w;
+      var X=Math.max(8,x),Y=Math.max(8,Math.min(b.top+b.height/2-ht/2,innerHeight-ht-8));
+      tip.style.left=X+"px";tip.style.top=Y+"px";
+      var tb=tip.getBoundingClientRect(); // ancestral com transform/filter desloca o "fixed": corrige pela diferença medida
+      if(Math.abs(tb.left-X)>1||Math.abs(tb.top-Y)>1){tip.style.left=(2*X-tb.left)+"px";tip.style.top=(2*Y-tb.top)+"px";}
+    };
+    el.onmouseleave=off;
+    var oc=el.onclick;el.onclick=function(ev){off();return oc.call(this,ev);};
   }
   function usoOpenEdit(id){
     var e=vtrUsoLog.find(function(x){return x.id===id;});
