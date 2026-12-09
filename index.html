@@ -222,6 +222,49 @@ tr.row-info{background:color-mix(in srgb,var(--c-blue) 8%,transparent)}
 .nv-savebtn{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
 .nv-savebtn:disabled{background:var(--c-100);color:var(--text3);border-color:var(--border)}
 .nv-cancelbtn{color:var(--ink-red)}
+/* ── MICONDEF (COMOPNAVINST 41-01) ── */
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;margin-bottom:22px}
+.mc-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-xs);display:flex;flex-direction:column;gap:8px;min-width:0}
+.mc-card.bad{border-color:var(--c-red)}
+.mc-card.warn{border-color:var(--c-amber)}
+.mc-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mc-nm{font-weight:700;font-size:var(--fs-ui);flex:1;min-width:0}
+.mc-ch{font-family:var(--mono);font-size:var(--fs-label);font-weight:800;letter-spacing:.4px;padding:1px 7px;border-radius:99px;color:#fff;white-space:nowrap}
+.mc-meta{font-size:var(--fs-data);color:var(--text3);line-height:1.4}
+.mc-sec{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:600}
+.mc-al{display:flex;flex-direction:column;gap:4px}
+.mc-chip{font-size:var(--fs-data);line-height:1.4;border-radius:var(--r-md);padding:4px 8px}
+.mc-chip.bad{background:var(--c-red2);color:var(--ink-red);font-weight:600}
+.mc-chip.warn{background:var(--c-amber2);color:var(--ink-amber);font-weight:600}
+.mc-chip.info{background:var(--c-sky);color:var(--text2)}
+.mc-chip.ok{background:var(--c-teal2);color:var(--ink-teal)}
+.mc-rs{display:flex;flex-direction:column;gap:4px}
+.mc-r{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:var(--fs-data);line-height:1.4}
+.mc-r b{font-family:var(--mono);min-width:28px}
+.mc-n{flex:1 1 150px;min-width:0;color:var(--text2)}
+.mc-pz{color:var(--text3);flex:1 1 100%;padding-left:36px;margin-top:-2px}
+.mc-r.venc .mc-pz{color:var(--ink-red);font-weight:700}
+.mc-r.prox .mc-pz{color:var(--ink-amber);font-weight:700}
+.mc-log{border-top:1px solid var(--border);padding-top:6px}
+.mc-log summary{cursor:pointer;font-size:var(--fs-sm);font-weight:600;color:var(--text2)}
+.mc-msg{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;padding:4px 2px;border-bottom:1px dashed var(--border);cursor:pointer;font-size:var(--fs-data)}
+.mc-msg:hover{background:var(--c-50)}
+.mc-dt{font-family:var(--mono);white-space:nowrap}
+.mc-txt{flex:1 1 120px;min-width:0;color:var(--text2)}
+.mc-msg.off{opacity:.55}
+.mc-msg.off .mc-txt{text-decoration:line-through}
+.mc-op{position:relative;display:flex;flex-wrap:wrap;gap:7px;border:1px solid var(--border);border-radius:var(--r-md);padding:10px 30px 8px 10px;margin-bottom:8px;background:var(--surface)}
+.mc-op .fld{flex:1 1 120px;min-width:0}
+.mc-op .fld.w2{flex:2 1 220px}
+.mc-op .fld.w6{flex:1 1 100%}
+.mc-op [data-f]{display:none}
+.mc-op[data-t="I"] [data-f~="I"],.mc-op[data-t="A"] [data-f~="A"],.mc-op[data-t="R"] [data-f~="R"],.mc-op[data-t="P"] [data-f~="P"],.mc-op[data-t="E"] [data-f~="E"]{display:flex}
+.mo-del{position:absolute;top:6px;right:6px;background:none;border:none;color:var(--text3);cursor:pointer;font-size:var(--fs-sm);padding:1px 5px;border-radius:3px}
+.mo-del:hover{background:var(--c-red2);color:var(--ink-red)}
+.mc-opv{border:1px solid var(--border);border-radius:var(--r-md);padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px}
+.mc-opv-h{font-size:var(--fs-sm)}
+.mc-cod{font-family:var(--mono)}
+.mc-opv-t{font-size:var(--fs-data);color:var(--text2);line-height:1.4}
 .nv-cancelbtn:hover:not(:disabled){background:var(--c-red2)}
 .nv-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow-x:auto;margin-bottom:14px}
 .nv-table{width:max-content;min-width:max(860px,100%);border-collapse:collapse;font-size:var(--fs-ui)}
@@ -1774,7 +1817,8 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="dt-section-head">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Condição de Eficiência dos Meios</h3><span class="last-edit" id="nv_table_lastedit"></span></div>
   <div class="nv-toolbar">
-  <button class="nv-editbtn blue" id="nv_condef_alt_btn">+ Inserir alteração</button>
+  <button class="nv-editbtn blue" id="nv_mic_reg_btn" title="Registra uma MICONDEF (DTG, CONDEF e operações do Anexo A) e atualiza a linha do meio, o histórico e a timeline">+ Registrar MICONDEF</button>
+  <button class="nv-editbtn" id="nv_condef_alt_btn" title="Alteração manual de CONDEF, sem mensagem">+ Inserir alteração</button>
   <button class="nv-editbtn" id="nv_condef_edit_btn">Editar períodos lançados</button>
   <button class="nv-editbtn" id="nv_table_edit">✎ Editar tabela</button>
   <span class="nv-edit-actions" id="nv_table_edit_actions" hidden="">
@@ -1785,10 +1829,10 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
   </div>
 </div>
 <div class="tl-legend-top" id="nv_legend">
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-red)"></span>"IM" — Impossibilitado de manobrar</span>
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:#d8b23a"></span>"IO" — Impossibilitado de operar</span>
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-blue)"></span>"P" — Pronto para operar</span>
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>"PO" — Operando com restrição</span>
+  <span class="tl-leg-item" title="Em PM, ou sem poder suspender por falha de sistemas e equipamentos, perda de redundância de sistema vital ou manutenção planejada. Previsão acima de 45 dias da ocorrência: entrar em PME (41-01, 5.1.3.1)."><span class="tl-leg-dot" style="background:var(--c-red)"></span>"IM" — Impossibilitado de manobrar</span>
+  <span class="tl-leg-item" title="Parâmetros de aprestamento comprometem todos os requisitos. Inclui experiência de máquinas e prova de mar, fase final de PM, deslocamento entre sedes para PM ou avaria, falta de pessoal que desqualifica as equipes e Fases I e II de adestramento (41-01, 5.1.2.1)."><span class="tl-leg-dot" style="background:#d8b23a"></span>"IO" — Incapacitado de operar</span>
+  <span class="tl-leg-item" title="Atende a todos os parâmetros de aprestamento e requisitos dos Anexos B ou D da Carta de Instrução, para a sua classe (41-01, 5.1.1.1)."><span class="tl-leg-dot" style="background:var(--c-blue)"></span>"P" — Pronto para operar</span>
+  <span class="tl-leg-item" title="Um ou mais parâmetros de aprestamento não atendidos, por redução da confiabilidade e da disponibilidade de sistemas e equipamentos, comprometendo um ou mais requisitos (41-01, 5.1.1.1)."><span class="tl-leg-dot" style="background:var(--c-teal)"></span>"PO" — Operando com restrições operativas</span>
 </div>
 <div class="nv-table-wrap">
   <table class="nv-table">
@@ -1800,6 +1844,8 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
     <tbody id="nv_tbody"></tbody>
   </table>
 </div>
+
+<div id="nv_mic_sec"></div>
 
 <div class="dt-section-head">
   <h3 class="dt-table-title">PPSS vinculados às Restrições CONDEF</h3>
@@ -6278,11 +6324,203 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
 })();
 
 /* ═══════════════════════════════════════════════════════════
+   MICONDEF — núcleo e códigos do Anexo B (COMOPNAVINST 41-01)
+   Funções puras (sem DOM nem rede). O artefato "Linha do tempo das MICONDEF" usa o mesmo núcleo.
+   ═══════════════════════════════════════════════════════════ */
+var MIC=(function(){
+  var MN=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"],DAY=86400000,TZ=-3*3600000;
+  var RANK={P:3,PO:2,IO:1,IM:0};
+  function p2(n){return(n<10?"0":"")+n;}
+  function dayNum(iso){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||"");return m?Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/DAY):null;}
+  function dayIso(n){if(n==null)return"";var d=new Date(n*DAY);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate());}
+  function localDay(ms){return Math.floor((ms+TZ)/DAY);}
+  function fmtBR(iso){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||"");return m?m[3]+"/"+m[2]+"/"+m[1]:"";}
+  function fmtMon(iso){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||"");return m?m[3]+"/"+MN[+m[2]-1]+"/"+m[1]:"";}
+  /* "dd/mm/aaaa" ou "dd/MMM/aaaa" → ISO ("" se inválida) */
+  function brToIso(s){
+    var t=String(s||"").trim(),m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t),mo;
+    if(m)mo=+m[2];
+    else{m=/^(\d{1,2})\/([A-Za-z]{3})\/(\d{4})$/.exec(t);if(!m)return"";mo=MN.indexOf(m[2].toUpperCase())+1;if(mo<1)return"";}
+    var dd=+m[1],iso=m[3]+"-"+p2(mo)+"-"+p2(dd),n=dayNum(iso);
+    return n!=null&&dayIso(n)===iso?iso:"";
+  }
+  /* "P031423Z/JUL/2026" (aceita "P-031423Z/JUL/2026", espaços) → {prec,ts,dtg} ou null */
+  function dtgParse(s){
+    var m=/^\s*([A-Za-z])\s*-?\s*(\d\d)(\d\d)(\d\d)\s*Z\s*\/?\s*([A-Za-z]{3})\s*\/?\s*(\d{4})\s*$/.exec(s||"");
+    if(!m)return null;
+    var mo=MN.indexOf(m[5].toUpperCase());if(mo<0)return null;
+    var dd=+m[2],hh=+m[3],mi=+m[4];if(dd<1||hh>23||mi>59)return null;
+    var ts=Date.UTC(+m[6],mo,dd,hh,mi);if(new Date(ts).getUTCDate()!==dd)return null;
+    return{prec:m[1].toUpperCase(),ts:ts,dtg:m[1].toUpperCase()+m[2]+m[3]+m[4]+"Z/"+m[5].toUpperCase()+"/"+m[6]};
+  }
+  function diaUtilAntes(iso){var n=dayNum(iso);if(n==null)return"";do{n--;var w=new Date(n*DAY).getUTCDay();}while(w===0||w===6);return dayIso(n);}
+  function codeOf(line){var m=/^\s*(\d{3})\b/.exec(line||"");return m?m[1]:"";}
+  function splitLines(s){return String(s||"").split("\n").map(function(x){return x.trim();}).filter(function(x){return x!=="";});}
+  function msOf(m){return Date.parse(m.ts);}
+  function byTs(a,b){var x=msOf(a)-msOf(b);return x||(a.dtg<b.dtg?-1:a.dtg>b.dtg?1:0);}
+  var F=["onde","af","ini","quem","prev","d","restr","rmc","just","itens"];
+  function merge(x,o,m,ts){
+    F.forEach(function(k){if(o[k]!==undefined&&o[k]!=="")x[k]=o[k];});
+    x.last=ts;x.hist.push({ts:ts,dtg:m.dtg,o:o.o,prev:o.prev||"",just:o.just||""});
+  }
+  function evPm(pm,hist,o,m,ts){
+    var st={ts:ts,dtg:m.dtg,prev:o.prev||"",d:o.d||""};
+    if(o.k==="pm-ini"){return{tipo:o.pm||"PM",cod:o.cod||"",local:o.local||"",ini:o.ini||"",prev:o.prev||"",orig:o.prev||"",n:0,steps:[st],fim:"",fimTs:null,atrasoDias:null};}
+    if(o.k==="pm-prev"){
+      if(!pm)pm={tipo:o.pm||"PM",cod:o.cod||"",local:"",ini:"",prev:"",orig:"",n:0,steps:[],fim:"",fimTs:null,atrasoDias:null,antes:true};
+      if(o.prev)pm.prev=o.prev;pm.n++;pm.steps.push(st);return pm;
+    }
+    if(o.k==="pm-fim"&&pm){
+      pm.fim=dayIso(localDay(ts));pm.fimTs=ts;pm.steps.push(st);
+      pm.atrasoDias=o.atrasoDias!=null?o.atrasoDias:(pm.orig?Math.max(0,dayNum(pm.fim)-dayNum(pm.orig)):null);
+      hist.push(pm);return null;
+    }
+    return pm;
+  }
+  function cloneOpen(open){var r={};Object.keys(open).forEach(function(k){var x=open[k];r[k]={prev:x.prev,ini:x.ini,n:x.n};});return r;}
+  /* conformidade da mensagem com o Anexo A e a 41-01 — flags {k,sev:"bad"|"warn"|"info",c?,t} */
+  function flagsFor(m,before,stBefore){
+    var f=[],ld=localDay(msOf(m)),ops=m.ops||[];
+    if(m.prec==="R")f.push({k:"prec",sev:"warn",t:"Precedência Rotina; o modelo do Anexo A é Preferencial."});
+    ops.forEach(function(o){
+      var c=o.c,b=before[c];
+      if(o.o==="I"){
+        if(!o.restr)f.push({k:"restr",sev:"warn",c:c,t:c+": inclusão sem restrição operativa (o Anexo A trata como a informação mais importante)."});
+        if(!o.ini)f.push({k:"ini",sev:"warn",c:c,t:c+": sem data da ocorrência."});
+        if(!o.prev)f.push({k:"semprev",sev:"warn",c:c,t:c+": sem previsão de prontificação."});
+      }
+      if(o.o==="A"&&!o.just)f.push({k:"just",sev:"bad",c:c,t:c+": alteração sem justificativa (obrigatória na postergação)."});
+      if((o.o==="A"||o.o==="I"||o.o==="P")&&b&&b.prev){
+        var late=ld-dayNum(b.prev);
+        if(late>=0)f.push({k:"dia",sev:"warn",c:c,t:c+": atualização "+(late===0?"enviada no próprio dia do prazo":"enviada "+late+" d após o prazo")+" ("+fmtBR(b.prev)+"); o Anexo A pede até o último dia útil anterior."});
+      }
+      if(o.o==="R"&&b&&b.prev){
+        var l2=ld-dayNum(b.prev);
+        if(l2>0)f.push({k:"dia",sev:"info",c:c,t:c+": retirada "+l2+" d após o prazo ("+fmtBR(b.prev)+")."});
+      }
+      if((o.o==="I"||o.o==="A"||o.o==="P")&&!o.rmc&&/RMC|sobressalente/i.test((o.just||"")+" "+(o.d||"")))
+        f.push({k:"rmc",sev:"info",c:c,t:c+": cita RMC ou falta de sobressalente sem informar o nº da RMC."});
+      if(m.condef==="IM"&&(o.o==="I"||o.o==="A")&&o.prev){
+        var ini=o.ini||(b&&b.ini);
+        if(ini){var dd=dayNum(o.prev)-dayNum(ini);if(dd>45)f.push({k:"45",sev:"bad",c:c,t:c+": previsão "+dd+" dias após a ocorrência; acima de 45 dias a 41-01 (5.1.3.1) manda entrar em PME."});}
+      }
+      if(o.o==="E"&&o.k==="pm-fim"&&m.condef!=="IO")f.push({k:"pmio",sev:"warn",t:"Término de PM informado como "+(m.condef||"—")+"; o Anexo A manda informar IO, com as pendências."});
+    });
+    return f;
+  }
+  /* Reproduz as mensagens EFETIVAS de um meio em ordem de ts. */
+  function replay(msgs){
+    var list=(msgs||[]).filter(function(m){return m.efetiva!==false;}).slice().sort(byTs);
+    var open={},closed=[],periods=[],steps=[],st=null,pm=null,pmHist=[];
+    list.forEach(function(m){
+      var ts=msOf(m),before=cloneOpen(open),stBefore=st;
+      var flags=flagsFor(m,before,stBefore);
+      (m.ops||[]).forEach(function(o){
+        var c=o.c,x=open[c];
+        if(o.o==="I"||o.o==="P"){
+          if(!x)x=open[c]={c:c,n:0,first:ts,antes:false,hist:[]};
+          merge(x,o,m,ts);
+        }else if(o.o==="A"){
+          if(!x)x=open[c]={c:c,n:0,first:ts,antes:true,hist:[]};
+          var old=x.prev;merge(x,o,m,ts);
+          if(o.prev&&(!old||dayNum(o.prev)>dayNum(old)))x.n++;
+        }else if(o.o==="R"){
+          if(x){closed.push({c:c,from:x.first,to:ts,dtg:m.dtg,ini:x.ini,prev:x.prev,n:x.n,antes:x.antes});delete open[c];}
+          else closed.push({c:c,from:ts,to:ts,dtg:m.dtg,antes:true,n:0});
+        }else if(o.o==="E"){pm=evPm(pm,pmHist,o,m,ts);}
+      });
+      var muda=null;
+      if(m.condef&&m.condef!==st){muda={de:st,para:m.condef};periods.push({st:m.condef,from:ts,to:null,dtg:m.dtg,msg:m,de:st});st=m.condef;}
+      steps.push({m:m,before:before,stBefore:stBefore,flags:flags,muda:muda,after:cloneOpen(open)});
+    });
+    return{steps:steps,open:open,closed:closed,periods:periods,st:st,pm:pm,pmHist:pmHist,
+      last:list.length?list[list.length-1]:null,since:periods.length?periods[periods.length-1].from:null,n:list.length};
+  }
+  /* alertas do estado atual; now em ms */
+  function alerts(R,now){
+    var out=[],today=localDay(now);
+    Object.keys(R.open).sort().forEach(function(c){
+      var x=R.open[c],pv=x.prev?dayNum(x.prev):null;
+      if(pv==null)out.push({k:"semprev",sev:"warn",c:c,t:c+": sem previsão de prontificação."});
+      else{
+        var dif=pv-today;
+        if(dif<0)out.push({k:"venc",sev:"bad",c:c,t:c+": prazo vencido há "+(-dif)+(dif===-1?" dia":" dias")+" ("+fmtBR(x.prev)+") e nenhuma MICONDEF o atualizou."});
+        else if(dif<=7)out.push({k:"prox",sev:"warn",c:c,t:c+": prazo "+(dif===0?"hoje":"em "+dif+(dif===1?" dia":" dias"))+" ("+fmtBR(x.prev)+"); atualização até "+fmtBR(diaUtilAntes(x.prev))+", último dia útil anterior."});
+      }
+      if(x.n>=2)out.push({k:"post",sev:"info",c:c,t:c+": postergada "+x.n+" vezes."});
+      if(R.st==="IM"&&x.ini&&x.prev){var dd=dayNum(x.prev)-dayNum(x.ini);if(dd>45)out.push({k:"45",sev:"bad",c:c,t:c+": previsão "+dd+" dias após a ocorrência (acima de 45): PME (41-01, 5.1.3.1)."});}
+    });
+    if(R.pm&&R.pm.prev&&dayNum(R.pm.prev)<today)out.push({k:"pmvenc",sev:"bad",t:(R.pm.tipo||"PM")+": previsão de término vencida ("+fmtBR(R.pm.prev)+")."});
+    return out;
+  }
+  function resumo(m){
+    var g={I:[],P:[],A:[],R:[]},ev=[];
+    (m.ops||[]).forEach(function(o){
+      if(o.o==="E"){ev.push(o.k==="pm-ini"?"Início "+(o.pm||"PM"):o.k==="pm-prev"?"Nova previsão do "+(o.pm||"PM"):o.k==="pm-fim"?"Término "+(o.pm?"do "+o.pm:"de PM"):o.k==="exp"?"Exp. de máquinas":(o.d||"Evento").split(". ")[0].replace(/\.$/,""));}
+      else if(g[o.o]&&g[o.o].indexOf(o.c)<0)g[o.o].push(o.c);
+    });
+    var p=ev.slice();
+    if(g.I.length)p.push("Incluir "+g.I.join(", "));
+    if(g.P.length)p.push("Pendências "+g.P.join(", "));
+    if(g.A.length)p.push("Alterar "+g.A.join(", "));
+    if(g.R.length)p.push("Retirar "+g.R.join(", "));
+    return p.join(" · ");
+  }
+  /* Efeito de uma MICONDEF na linha da tabela CONDEF: Condef, Msg, Restrição/Previsão (uma linha por código,
+     pareadas por posição) e histórico (stHist = série de status por dia; condefHist = lançamentos).
+     opt.now (ISO), opt.midnight(iso dia) → ISO do início do dia local. Devolve o lançamento criado. */
+  function applyToShip(ship,m,opt){
+    opt=opt||{};
+    var rl=splitLines(ship.restricao),pl=splitLines(ship.previsao),rows=[];
+    rl.forEach(function(l,i){if(l!=="—")rows.push({c:l,p:pl[i]||"",code:codeOf(l)});});
+    function find(code){for(var i=0;i<rows.length;i++)if(rows[i].code&&rows[i].code===code)return i;return-1;}
+    function setRow(code,prev){var p=prev?fmtBR(prev):"",i=find(code);if(i>=0){if(p)rows[i].p=p;}else rows.push({c:code,p:p,code:code});}
+    function delRow(code){var i;while((i=find(code))>=0)rows.splice(i,1);}
+    var maxPrev="";
+    (m.ops||[]).forEach(function(o){
+      if(o.o==="I"||o.o==="P"||o.o==="A"){if(o.c){setRow(o.c,o.prev);if(o.prev&&o.prev>maxPrev)maxPrev=o.prev;}}
+      else if(o.o==="R"){delRow(o.c);}
+      else if(o.o==="E"&&o.cod){
+        if(o.k==="pm-ini"||o.k==="pm-prev"){setRow(o.cod,o.prev);if(o.prev&&o.prev>maxPrev)maxPrev=o.prev;}
+        else if(o.k==="pm-fim")delRow(o.cod);
+      }
+    });
+    var before={condef:ship.condef||"",msg:ship.msg||""};
+    ship.restricao=rows.length?rows.map(function(r){return r.c;}).join("\n"):"—";
+    ship.previsao=rows.length?rows.map(function(r){return r.p||"—";}).join("\n"):"—";
+    if(m.condef)ship.condef=m.condef;
+    ship.msg=m.dtg;
+    var vig=dayIso(localDay(msOf(m))),mid=opt.midnight?opt.midnight(vig):vig+"T03:00:00.000Z";
+    var changed=!!m.condef&&m.condef!==before.condef;
+    ship.condefHist=ship.condefHist||[];ship.stHist=ship.stHist||[];
+    var entry={id:opt.entryId||("cdh_"+m.id),ts:opt.now||new Date().toISOString(),vigencia:vig,fim:"",
+      condefAntes:before.condef,condefDepois:ship.condef||"",mudaCondef:changed,condicaoAnterior:"",condicaoFinal:"",
+      msgAntes:before.msg,msgDepois:m.dtg,restricaoAdicionada:resumo(m)||"—",prazo:maxPrev,obs:"",retroativo:false,micId:m.id};
+    ship.condefHist.push(entry);
+    var h=ship.stHist,lastSt=h.length?h.slice().sort(function(a,b){return Date.parse(a.ts)-Date.parse(b.ts);})[h.length-1].st:"";
+    if(m.condef&&(changed||lastSt!==m.condef))h.push({st:m.condef,ts:mid,srcId:entry.id});
+    h.sort(function(a,b){return Date.parse(a.ts)-Date.parse(b.ts);});
+    return entry;
+  }
+  /* ponto-a-ponto da série de status (degraus): lista de {ts,st,de,tipo:"elev"|"deg"|"ini"} */
+  function steps(periods){
+    return periods.map(function(p){
+      var tipo=!p.de?"ini":(RANK[p.st]>RANK[p.de]?"elev":"deg");
+      return{ts:p.from,st:p.st,de:p.de,tipo:tipo,dtg:p.dtg};
+    });
+  }
+  return{MN:MN,DAY:DAY,RANK:RANK,dayNum:dayNum,dayIso:dayIso,localDay:localDay,fmtBR:fmtBR,fmtMon:fmtMon,brToIso:brToIso,dtgParse:dtgParse,
+    diaUtilAntes:diaUtilAntes,codeOf:codeOf,splitLines:splitLines,replay:replay,alerts:alerts,resumo:resumo,applyToShip:applyToShip,steps:steps,flagsFor:flagsFor};
+})();
+/* Anexo B — códigos das deficiências dos Meios Navais (séries 000 a 900), um por linha: "NNN NOME". */
+var MIC_COD=(function(){var o={};"001 PESSOAL\n002 HABITABILIDADE\n003 GÊNEROS\n004 COMBUSTÍVEIS, LUBRIFICANTES E GRAXAS\n005 MUNIÇÃO\n006 SOBRESSALENTES\n007 MATÉRIAS PRIMAS PARA REPARO POR BORDO\n008 ADESTRAMENTO\n100 NAVIO EM PM (CUMPRIMENTO DO SMP)\n101 NAVIO EM PMG (PERÍODO DE MANUTENÇÃO GERAL)\n102 NAVIO EM PDR (PERÍODO DE DOCAGEM DE ROTINA)\n103 NAVIO EM PDE (PERÍODO DE DOCAGEM EXTRAORDINÁRIO)\n104 NAVIO EM PME (PERÍODO DE MANUTENÇÃO EXTRAORDINÁRIO)\n105 NAVIO EM PMM (PERÍODO DE MODERNIZAÇÃO DE MEIOS)\n106 NAVIO EM PCM (PERÍODO DE CONVERSÃO DE MEIOS)\n107 NAVIO EM PMA (PERÍODO DE MANUTENÇÃO ATRACADO)\n108 NAVIO EM PMI (PERÍODO DE MANUTENÇÃO INTERMEDIÁRIO)\n109 SUBMARINO EM PRS (PERÍODO DE REVALIDAÇÃO PARA SUBMARINOS)\n110 NAVIO EM EXPERIÊNCIA DE MÁQUINAS\n111 NAVIO EM ALINHAMENTO DE SENSORES\n120 CAPACIDADE DE REPAROS POR BORDO/EQUIPAMENTOS DE OFICINA\n130 EQUIPAMENTOS DE MANUTENÇÃO/TESTES\n140 ROTINAS DE MANUTENÇÃO PLANEJADA\n200 MOTOR DE COMBUSTÃO PRINCIPAL (MCP) E COMPONENTES (não discriminados abaixo)\n201 SISTEMA DE COMBUSTÍVEL DO MCP\n202 SISTEMA DE ÓLEO LUBRIFICANTE DO MCP\n203 SISTEMA DE ÁGUA DOCE DO MCP\n204 SISTEMA DE ÁGUA SALGADA DO MCP\n205 SISTEMA DE PARTIDA DO MCP\n206 SISTEMA DE DESCARGA DO MCP\n207 BOMBA DE RESFRIAMENTO DO MCP\n208 BOMBA INJETORA DO MCP\n209 BOMBA DE ÓLEO LUBRIFICANTE DO MCP\n210 EIXO DE MANIVELAS DO MCP\n211 REGULADOR DE VELOCIDADE DO MCP\n212 TURBO CARREGADOR DO MCP\n213 ACOPLAMENTO FLEXÍVEL DO MCP\n214 SISTEMA DE ESNORQUEL - Submarinos\n215 MOTOR ELÉTRICO PRINCIPAL (MEP) E SEUS COMPONENTES - Submarinos\n216 BATERIAS PRINCIPAIS - Submarinos\n220 CALDEIRA E COMPONENTES (não discriminados abaixo)\n221 SISTEMA DE VAPOR\n222 SUPERAQUECEDOR\n223 TURBO VENTILADOR\n224 BOMBAS DE EXTRAÇÃO DE CONDENSADO\n225 BOMBA DE CIRCULAÇÃO DO CONDENSADOR PRINCIPAL\n226 SISTEMA DE CONDENSADO\n227 SISTEMA DE ALIMENTAÇÃO\n228 SISTEMA DE ÓLEO COMBUSTÍVEL\n229 CONDENSADOR\n240 TURBINAS PRINCIPAIS A VAPOR E COMPONENTES (não discriminados abaixo)\n241 TURBINA A GÁS\n242 COMPONENTES MECÂNICOS DA TURBINA A GÁS\n243 SISTEMAS DE COMBUSTÍVEL DA TURBINA A GÁS\n244 SISTEMA DE ÓLEO LUBRIFICANTE DA TURBINA A GÁS\n245 SISTEMA DE ADMISSÃO DE AR DA TURBINA A GÁS\n246 SISTEMA DE DESCARGA DA TURBINA A GÁS\n260 LINHA DE EIXO E COMPONENTES (não discriminados abaixo)\n261 EIXO PROPULSOR\n262 MANCAL DA LINHA DE EIXO\n263 MANCAL DE SUSTENTAÇÃO\n264 MANCAL DE ESCORA\n265 HÉLICE\n266 HÉLICE PASSO CONTROLÁVEL\n267 BOW THURSTER\n268 COMANDO MORSE/TELÉGRAFO DE MÁQUINAS\n269 CONSOLE DE CONTROLE DA PROPULSÃO\n270 EMBREAGEM DA TURBINA A GÁS\n271 EMBREAGEM DO MCP\n272 ENGRENAGEM REDUTORA\n273 SISTEMA DE AR DE CONTROLE\n274 SISTEMA DE CONTROLE DA PROPULSÃO\n275 SISTEMA DE CATRACA\n276 REVERSORA\n277 QUADRO DE ALARMES\n280 SISTEMA DE GOVERNO E COMPONENTES (não discriminados abaixo)\n281 SISTEMA DE POSICIONAMENTO DINÂMICO\n282 SISTEMA DE MASCARAMENTO DE CAVITAÇÃO\n283 LEME VERTICAL\n284 LEMES HORIZONTAIS\n285 ESTABILIZADORES\n286 MÁQUINA DO LEME\n287 PILOTO AUTOMÁTICO\n288 REDE HIDRÁULICA DO SISTEMA DE GOVERNO\n289 MOTOR DE POPA (PORTÁTIL)\n301 AMPOLA DE AR COMPRIMIDO\n302 BOMBA DE TRANSFERÊNCIA DE COMBUSTÍVEL\n303 BOMBA DE TRANSFERÊNCIA DE LUBRIFICANTE\n304 BOMBA DE AGUADA\n305 BOMBA DE INCÊNDIO E SALVAMENTO\n306 BOMBA DE ESGOTO E LASTRO\n307 BOMBA DE SANITÁRIO\n308 BOMBA DE ESGOTO\n309 COMPRESSOR DE BAIXA\n310 COMPRESSOR DE ALTA\n311 COMPRESSOR DE MÉDIA\n312 COMPRESSOR DE REFRIGERAÇÃO\n313 CONTEINER FRIGORIFICADO\n314 FOGÃO\n315 FRIGORÍFICA\n316 GRUPO DESTILATÓRIO\n317 GRUPO DESSALINIZADOR DE OSMOSE REVERSA (GOR)\n318 HIDRÓFORO DE AGUA DOCE\n319 HIDRÓFORO DE SANITÁRIO\n320 PURIFICADOR DE ÓLEO\n321 REDE DE COMBUSTÍVEL\n322 REDE DE TRANSFERÊNCIA DE COMBUSTÍVEL\n323 REDE DE ÓLEO LUBRIFICANTE\n324 REDE DE ÁGUA SALGADA\n325 REDE DE COMPENSAÇÃO/TRIMAGEM\n326 REDE DE ÁGUA DOCE\n327 REDE DE CONDENSADO\n328 REDE DE ÁGUA DE RESERVA\n329 REDE DE ÁGUA DESTILADA\n330 REDE SANITÁRIA\n331 REDE DE ESGOTO/LASTRO\n332 SISTEMA DE COMBUSTÍVEL DE AVIAÇÃO\n333 SISTEMA DE REABASTECIMENTO EM VOO\n334 SISTEMA HIDRÁULICO PRINCIPAL\n335 SISTEMA DE AR COMPRIMIDO\n336 SISTEMA DE VAPOR AUXILIAR\n337 SISTEMA HIDRÁULICO SECUNDÁRIO\n338 SISTEMA/PAINÉIS DE MONITORAGEM E ALARMES\n339 SISTEMA DE AGUADA\n340 SISTEMA DE DESINFECÇÃO DE AGUADA\n341 SISTEMA DE AR CONDICIONADO\n342 SISTEMA DE AR COMPRIMIDO DE BAIXA PRESSÃO\n343 SISTEMA DE AR COMPRIMIDO DE ALTA PRESSÃO\n344 SISTEMA DE AR DE PARTIDA\n345 SISTEMA DE PARTIDA AUXILIAR\n346 SISTEMA DE PIROMETRIA\n347 SISTEMA DE ALARME\n348 SISTEMA DE TRATAMENTO DE ÁGUA\n349 SISTEMA DE VENTILAÇÃO E EXTRAÇÃO\n350 SISTEMA DE SEPARADOR DE ÁGUA/ÓLEO\n351 TANQUE DE COMBUSTÍVEL\n352 TANQUE DE ÓLEO LUBRIFICANTE\n353 UNIDADE DE TRATAMENTO DE ÁGUAS SERVIDAS\n370 ACOPLAMENTO DO DIESEL-GERADOR\n371 ALTERNADORES\n372 BATERIA ELÉTRICA\n373 CONVERSORES\n374 DETECTORES/ELIMINADORES DE HIDROGÊNIO\n375 DIESEL-GERADOR DE EMERGÊNCIA\n376 GERADOR DO GMG\n377 GERADOR DO DIESEL-GERADOR\n378 GERADOR ELÉTRICO PRINCIPAL (GEP)\n379 GRUPO MOTOR-GERADOR DE 400 HZ\n380 GRUPO MOTOR-GERADOR DE 60 HZ\n381 GRUPO MOTOR (ELÉTRICO)-GERADOR (GMG) (Itens não discriminados)\n382 MOTOR DO GMG\n383 MOTOR DE COMBUSTÃO AUXILIAR (MCA) E COMPONENTES (não discriminados)\n384 QUADRO ELÉTRICO (QDP)\n385 REGULADOR DE VOLTAGEM DO GMG\n386 REDE DE DISTRIBUIÇÃO\n387 REGULADORES DE VOLTAGEM\n388 RETIFICADORES\n389 SISTEMA DE RESFRIAMENTO DE BATERIA\n390 SISTEMA DE AGITAÇÃO DO ELETRÓLITO\n391 TURBO-GERADOR\n401 RADAR DE BUSCA DE SUPERFÍCIE\n402 RADAR DE BUSCA AÉREA\n403 RADAR DE BUSCA COMBINADA\n404 RADAR DE NAVEGAÇÃO\n405 RADAR DE DIREÇÃO DE TIRO/MÍSSEIS\n406 RADAR TRIDIMENSIONAL\n408 MASTRO RADAR\n410 EQUIPAMENTO MAGE\n411 EQUIPAMENTO MAE\n412 EQUIPAMENTO MPE\n413 MASTRO MAGE\n414 REPETIDORA RADAR\n415 REPETIDORA ARPA\n416 RECEPTOR RRB\n417 UNIDADE DE AQUISIÇÃO DE ALVOS (TAU)\n418 CONSOLE TÁTICO (CONSTAT)\n419 ENLACE AUTOMÁTICO DE DADOS (EAD)\n420 UNIDADE DE GRAVAÇÃO E ANÁLISE DE DADOS (UGAD)\n421 UNIDADE DE GRAVAÇÃO E ANÁLISE DE VÍDEO (UGAV)\n422 UNIDADE DE DISTRIBUIÇÃO DE SINAIS DO NAVIO (UDSN)\n423 EQUIPAMENTO DE DISTRIBUIÇÃO DE VÍDEO (EDTV)\n424 EQUIPAMENTO DE DISTRIBUIÇÃO DE SINAIS RADAR (EDSR)\n425 GERADOR DE RUÍDOS / DESPISTADOR\n426 EQUIPAMENTO PARA MEDIR A VELOCIDADE DO SOM NA ÁGUA\n427 ECOBATÍMETRO\n428 ECOBATÍMETROS AUXILIARES\n429 EQUIPAMENTOS DE NAVEGAÇÃO ASTRONÔMICA\n430 RADIOGONIÔMETRO\n431 EQUIPAMENTO DE NAVEGAÇÃO DE MÉDIA FREQUÊNCIA\n432 EQUIPAMENTOS DE NAVEGAÇÃO SATÉLITE\n433 EQUIPAMENTOS DE NAVEGAÇÃO INERCIAL\n434 EQUIPAMENTO DE NAVEGAÇÃO DE PRECISÃO\n435 EQUIPAMENTO DE NAVEGAÇÃO AÉREA (AUX. RÁDIO)\n436 EQUIPAMENTOS DE LEVANTAMENTOS HIDROGRÁFICOS\n437 EQUIPAMENTOS DE LEVANTAMENTOS OCEANOGRÁFICOS\n438 MESA DE PLOTAGEM\n439 AGULHA GIROSCÓPICA\n440 AGULHA MAGNÉTICA\n441 HODÔMETRO\n442 ANEMÔMETRO\n443 BARÔMETRO\n444 RECEPTOR DADOS METEOROLÓGICOS\n445 REPETIDORA DA AGULHA GIROSCÓPICA\n446 REPETIDORA DA AGULHA MAGNÉTICA\n447 SISTEMA DE DESMAGNETIZAÇÃO (DEGAUSSING)\n448 SISTEMA DE INT/RSP (IFF)\n449 EQUIPAMENTO DE VARREDURA MECÂNICA\n450 EQUIPAMENTO DE VARREDURA MAGNÉTICA\n451 SONAR DE BUSCA\n452 SONAR DE ATAQUE\n453 EQUIPAMENTO DE VARREDURA ACÚSTICA\n454 SONARES AUXILIARES\n455 AGULHA GIROSCÓPICA (INERCIAL)\n456 SONAR DE PROFUNDIDADE VARIÁVEL\n457 SONAR REBOCADO\n460 PERISCÓPIO DE ATAQUE\n461 PERISCÓPIO DE OBSERVAÇÃO\n462 EXTRATOR DE ALVOS RADAR\n463 GERADOR DE ALVOS RADAR (GAR)\n501 CANHÃO\n502 METRALHADORA\n503 LANÇADORES ARMAS A/S DE CURTO ALCANCE\n504 LANÇADORES ARMAS A/S DE MÉDIO ALCANCE\n505 LANÇADORES ARMAS A/S DE LONGO ALCANCE\n506 SISTEMA DE LANÇAMENTO DE TORPEDOS (SUB)\n507 SISTEMA DE DIREÇÃO DE TIRO/MÍSSEIS/TORPEDOS\n508 ALÇA ÓTICA/OPTRÔNICA\n509 SISTEMA DE TRANSFERÊNCIA DE DADOS\n510 LANÇADORES DE MÍSSEIS\n511 ARMAMENTO PORTÁTIL\n512 AERONAVE ORGÂNICA\n513 SISTEMA DE CONTROLE DE ARMAS (CCA)\n514 SISTEMA DE LANÇAMENTO DE DESPISTADORES DE MÍSSEIS (SLDM)\n515 DISPOSITIVO DE LANÇAMENTO DE MINAS SUBMARINAS\n516 SISTEMAS DE CARREGAMENTO/MUNICIAMENTO\n601 TRANSMISSOR HF\n602 TRANSMISSOR HF EMERGÊNCIA\n603 TRANSMISSOR UHF\n604 TRANSMISSOR VHF-AM\n605 TRANSMISSOR VHF-FM\n606 MODEM\n607 MODEM TRANSMISSOR DADOS EM HF\n608 CONVERSOR DE DADOS\n616 TRANSCEPTOR HF\n617 TRANSCEPTOR UHF\n618 TRANSCEPTOR VHF-AM\n619 TRANSCEPTOR VHF-FM\n620 TRANSCEPTOR DE EMERGÊNCIA\n630 ANTENAS SHF\n631 ANTENAS HF\n632 ANTENAS UHF\n633 ANTENAS VHF\n634 ANTENAS LF/VLF\n635 MASTRO DE COMUNICAÇÕES (SUB)\n640 QUADRO DE AMARRAÇÃO\n641 ACOPLADORES DE ANTENAS\n642 FONOCLAMA\n643 CIRCUITO AUTO-EXCITADO\n644 CIRCUITO MC\n650 TELETIPO\n651 HOLOFOTE\n652 ESCOTE\n653 SISTEMA GMDSS (GLOBAL MARITIME DISTRESS SAFETING SYSTEM)\n654 SISTEMA GMDSS/EPIRB\n655 EQUIPAMENTO DE COMUNICAÇÃO PELO MÉTODO ÓTICO\n656 EQUIPAMENTO DE COMUNICAÇÃO POR SATÉLITE\n657 EQUIPAMENTO DE FONIA SUBMARINA\n658 SISTEMA DIGITAL DE COMUNICAÇÕES INTERIORES\n659 SISTEMA AUTOMÁTICO DE IDENTIFICAÇÃO (AIS)\n701 EMBARCAÇÃO ORGÂNICA\n702 BALSA SALVA-VIDAS\n703 COLETE SALVA-VIDAS\n704 EQUIPAGEM DE SALVATAGEM\n705 BÓIAS MARCADORAS C/TRANSMISSOR (SB)\n706 EQUIPAMENTO DE SOCORRO, SALVAMENTO E REBOQUE\n707 MOTOR DIESEL DA MÁQUINA DE REBOQUE\n708 MÁQUINA DE REBOQUE\n709 TAMBOR DA MÁQUINA DE REBOQUE\n710 CONVERSOR DA MÁQUINA DE REBOQUE\n711 CABO DE REBOQUE\n712 CÂMARA DE RECOMPRESSÃO\n713 SINO DE SALVAMENTO\n714 BALEEIRA HIPERBÁRICA\n715 SISTEMA DE DESCONTAMINAÇÃO NBQ\n716 REDES DE ABANDONO\n801 ACESSÓRIOS ESTANQUES (portas, portas de vista, elipses, golas, escotilhas, escotilhões, vigias etc.)\n802 CHAPEAMENTO DE CASCO (OBRAS VIVAS)\n803 SISTEMA DE PROTEÇÃO CATÓDICA\n804 TANQUES DE LASTRO (SISTEMA DE LASTRO )\n805 ELEMENTOS ESTRUTURAIS (CAVERNAS/LONGARINAS/VAUS/ETC)\n806 SUPERESTRUTURA, COSTADO, CHAPEAMENTO DE CONVÉS E TANQUES, ANTEPARAS ETC.)\n807 RAMPA, PORTA DE PROA OU POPA - NDCC/NDD/EDCG\n811 APITO / SEREIA\n812 APARELHO DE PARADA\n813 AMARRA OU SIMILAR\n814 FERRO\n815 ESPIAS\n816 MÁQUINA DE SUSPENDER\n817 CABRESTANTE\n818 BOTE\n819 ACESSÓRIOS DO CONVÉS\n820 PAU-DE-CARGA\n821 TURCO\n822 MATERIAL DE MERGULHO\n823 BÓIAS DEMARCADORAS DE NAVEGAÇÃO\n824 CATAPULTA DE AERONAVES\n825 ESPELHO DE POUSO\n826 APARELHO DE PARADA\n827 EQUIPAMENTO DE CARGA\n828 GUINDASTE\n829 ARCO DE POPA, PROA OU LATERAL, ROLLER ASSEMBLY, MATERIAL PARA CARGA PESADA, LEVE E TOM\n901 MATERIAL DE CAV (NÃO ESPECIFICADO)\n902 EQUIPAMENTO DE PROTEÇÃO INDIVIDUAL (roupa, luvas e botas para penetração; roupa para CBINC; roupa para abandono, luvas e botas para CBINC; roupa, luvas e botas para proteção NBQ; roupas luvas e botas para descontaminação)\n903 SISTEMA FIXO DE DETECÇÃO DE RADIAÇÃO, SISTEMAS PORTÁTEIS E DETETORES INDIVIDUAIS\n904 SISTEMA DE DESCONTAMINAÇÃO (NBQ) E SEUS COMPONENTES\n910 EQUIPAMENTO DE COMBATE A INCÊNDIO\n911 SISTEMA DE BORRIFO DE PAIOL DE MUNIÇÃO, MÍSSEIS E ARMAS A/S\n912 SISTEMA DE BORRIFO (para lançadores, paióis de tinta, dutos, etc.)\n913 SISTEMA FIXO DE CO2\n914 SISTEMA DE FIXO DE ESPUMA, INCLUINDO SARILHOS\n915 SISTEMA FIXO DE HALON\n916 CANHÃO D`ÁGUA\n917 SISTEMA DE DETECÇÃO INCÊNDIO E/OU ALAGAMENTO\n918 SISTEMA DETETOR DE FUMAÇA\n919 BOMBA PORTÁTIL PARA CBINC\n920 BOMBA DE INCÊNDIO PARA CBINC (NÃO PORTÁTIL)\n921 BOMBA ELÉTRICA SUBMERSÍVEL\n922 EXTINTOR PORTÁTIL\n923 MANGUEIRA OU MANGOTE\n924 APLICADOR\n925 GERADOR PORTÁTIL\n926 ESGUICHO\n927 CAPACETE\n928 MÁSCARA PARA CBINC\n930 EQUIPAMENTO DE COMBATE A ALAGAMENTO\n931 BOMBA DE ESGOTO\n932 EDUTOR PORTÁTIL".split("\n").forEach(function(l){var m=/^(\d{3}) (.+)$/.exec(l);if(m)o[m[1]]=m[2];});return o;})();
+
+/* ═══════════════════════════════════════════════════════════
    ABA: NAVIOS — tabela CONDEF + cartões
    ═══════════════════════════════════════════════════════════ */
 /* ── MÓDULO: CONTROLE DE NAVIOS/EMBARCAÇÕES ── */
 (function(){
-  var NAVIOS_KEY="aa_navios_ships_v1",NAVIOS_CARDS_KEY="aa_navios_cards_v1",NAVIOS_COLS_KEY="aa_navios_cols_v1";
+  var NAVIOS_KEY="aa_navios_ships_v1",NAVIOS_CARDS_KEY="aa_navios_cards_v1",NAVIOS_COLS_KEY="aa_navios_cols_v1",NAVIOS_MIC_KEY="aa_navios_micondef_v1";
   var NAVIOS_FIXED=[
     {key:"tipo",title:"Tipo"},{key:"indicativo",title:"Indicativo Costado"},{key:"nome",title:"Nome"},
     {key:"msg",title:"Msg"},{key:"condef",title:"Condef",type:"select"},{key:"restricao",title:"Restrição",multiline:true},
@@ -6297,6 +6535,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   var NAV_YEAR_MIN=2026;
   var navYear=(function(){try{var v=+localStorage.getItem(NAV_YEAR_KEY);return v>=NAV_YEAR_MIN?v:new Date().getFullYear();}catch(e){return new Date().getFullYear();}})();
   var navCols=navColsDefault();
+  var navMic={v:1,fonte:"",msgs:[]}; // MICONDEF lidas do SIGAD ou registradas aqui (aa_navios_micondef_v1)
   // Trava de edição: null (livre) | "table" | "card:<id>" — impede editar tabela e cartões ao mesmo tempo
   var navTableEditing=false,navTableDirty=false,navTableSnapshot=null,navColsSnapshot=null;
   var navCardSt={editingId:null,dirty:false,snapshot:null};
@@ -6314,6 +6553,10 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     if(c==null){try{c=JSON.parse(localStorage.getItem(NAVIOS_CARDS_KEY));}catch(e){}}
     navCards=(c&&c.length)?c:[];
     navCards.forEach(function(cd){cd.items=(cd.items||[]).map(function(it){return it.vals?it:{k:it.k,vals:[it.v!==undefined?it.v:""]};});});
+    var mc=null;
+    try{mc=await gtj(NAVIOS_MIC_KEY);}catch(e){}
+    if(mc==null){try{mc=JSON.parse(localStorage.getItem(NAVIOS_MIC_KEY));}catch(e){}}
+    navMic=(mc&&Array.isArray(mc.msgs))?mc:{v:1,fonte:"",msgs:[]};
     try{nc=await gtj(NAVIOS_COLS_KEY);}catch(e){}
     if(nc==null){try{nc=JSON.parse(localStorage.getItem(NAVIOS_COLS_KEY));}catch(e){}}
     navCols=migrateCols(nc,NAVIOS_FIXED,navShips);
@@ -6338,7 +6581,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         .forEach(function(e){if(clockBad())return;navApplyAlt(sh,e);seeded=true;});
     });
     if(seeded)pushKV("navPush",NAVIOS_KEY,navShips);
-    navSaveShips();navSaveCards();navSaveCols();
+    navSaveShips();navSaveCards();navSaveCols();navSaveMic();
   }
   function navSaveShips(){try{localStorage.setItem(NAVIOS_KEY,JSON.stringify(navShips));}catch(e){}}
   function navSaveCols(){try{localStorage.setItem(NAVIOS_COLS_KEY,JSON.stringify(navCols));}catch(e){}}
@@ -6347,7 +6590,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   /* ── Melhorias de operador: alerta de prazo, dias no status, link PPSS, timeline, operacionalidade ── */
   var NAV_AUTOBG={warn:"rgba(233,150,53,.40)",over:"rgba(168,85,75,.34)"};
   var NAV_ST_COLORS={IM:"#c8473a",IO:"#e8b81c",P:"#3f6cae",PO:"#3aa864"};
-  var NAV_ST_LABELS={IM:"IM — Impossibilitado de manobrar",IO:"IO — Impossibilitado de operar",P:"P — Pronto",PO:"PO — Operando com restrição"};
+  var NAV_ST_LABELS={IM:"IM — Impossibilitado de manobrar",IO:"IO — Incapacitado de operar",P:"P — Pronto para operar",PO:"PO — Operando com restrições operativas"};
   function navPrevAlert(n){
     var ds=navSplitLines(n.previsao).map(function(l){return parseBRDate(l);}).filter(Boolean);
     if(!ds.length)return"";
@@ -6355,6 +6598,17 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     if(diff<0)return"over";
     if(diff<=7)return"warn";
     return"";
+  }
+  // Prazo de cada restrição (linha da Previsão pareada com a da Restrição): código, dias até o prazo e situação.
+  function navPrevLines(n){
+    var rl=navSplitLines(n.restricao),out=[];
+    navSplitLines(n.previsao).forEach(function(l,i){
+      var dt=parseBRDate(l);
+      if(!dt)return;
+      var diff=Math.round((dt-TODAY)/86400000);
+      out.push({code:MIC.codeOf(rl[i]||"")||String(rl[i]||"prazo").slice(0,14),dt:dt,diff:diff,st:diff<0?"over":(diff<=7?"warn":"")});
+    });
+    return out;
   }
   function navTrackStatusChanges(before){
     var bmap={};(before||[]).forEach(function(s){bmap[s.id]=s;});
@@ -6437,18 +6691,20 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         sel.parentNode.appendChild(pd);
       });
       var ptd=document.querySelector('#nv_tbody td[data-id="'+s.id+'"][data-key="previsao"]');
-      var al=navPrevAlert(s);
-      if(ptd&&al){
-        var h=document.createElement("div");h.className="nv-stdays";
-        h.style.color=al==="over"?"var(--ink-red)":"var(--ink-amber)";
-        h.textContent=al==="over"?"⚠ prazo vencido":"⚠ vence em ≤ 7 dias";
+      if(ptd)navPrevLines(s).filter(function(l){return l.st;}).slice(0,4).forEach(function(l){
+        var h=document.createElement("div"),ub=MIC.diaUtilAntes(dstr(l.dt));
+        h.className="nv-stdays";
+        h.style.color=l.st==="over"?"var(--ink-red)":"var(--ink-amber)";
+        h.textContent=l.st==="over"?"⚠ "+l.code+": vencido há "+navMicDias(-l.diff)
+          :"⚠ "+l.code+": "+(l.diff===0?"vence hoje":"vence em "+navMicDias(l.diff))+(ub>=dstr(TODAY)?" — atualizar até "+MIC.fmtBR(ub).slice(0,5):" — o último dia útil para atualizar ("+MIC.fmtBR(ub).slice(0,5)+") já passou");
         ptd.appendChild(h);
-      }
+      });
       var rtd=document.querySelector('#nv_tbody td[data-id="'+s.id+'"][data-key="restricao"]');
       if(rtd){
         rtd.classList.add("nv-restr-link");
         var lines=navSplitLines(s.restricao);
-        rtd.title=lines.length>1?"Clique para vincular uma das restrições a um PPSS":"Clique para vincular esta restrição a um PPSS";
+        var nomes=lines.map(function(l){var c=MIC.codeOf(l);return c&&MIC_COD[c]?c+" — "+MIC_COD[c]:"";}).filter(Boolean).join("\n");
+        rtd.title=(lines.length>1?"Clique para vincular uma das restrições a um PPSS":"Clique para vincular esta restrição a um PPSS")+(nomes?"\n"+nomes:"");
         var links=navLinksByLine(s);
         lines.forEach(function(ln,i){
           var pid=links[i]&&links[i].pid;
@@ -6560,6 +6816,326 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     touchLastEdit("navios_table");
     toast(pid?"🔗 Restrição vinculada ao PPSS":"Vínculo removido","ok");
     renderNavios();
+  }
+  /* ═══ MICONDEF por mensagem — COMOPNAVINST 41-01 (Anexos A e B) ═══════════════════════════════════
+     A unidade de registro é a MENSAGEM, com as suas operações (Incluir, Alterar, Retirar, Pendência, Evento de PM).
+     As mensagens ficam em aa_navios_micondef_v1; a linha do meio (Condef, Msg, Restrição, Previsão), o histórico
+     (condefHist) e a timeline (stHist) saem delas por MIC.applyToShip. Alertas: MIC.alerts (prazo vencido ou a ≤ 7 dias,
+     último dia útil anterior ao prazo, IM com previsão acima de 45 dias, previsão de PM vencida). */
+  var NAV_ST_DEF={
+    P:"Atende a todos os parâmetros de aprestamento e requisitos dos Anexos B ou D da Carta de Instrução, para a sua classe (41-01, 5.1.1.1).",
+    PO:"Um ou mais parâmetros de aprestamento não atendidos, por redução da confiabilidade e da disponibilidade de sistemas e equipamentos, comprometendo um ou mais requisitos (41-01, 5.1.1.1).",
+    IO:"Parâmetros de aprestamento comprometem todos os requisitos. Inclui: experiência de máquinas, prova ou teste de mar; fase final de PM (ciclo de alinhamento); deslocamento entre sedes para PM ou avaria; falta de pessoal que desqualifica as equipes; Fases I e II de adestramento (41-01, 5.1.2.1).",
+    IM:"Em PM, ou sem poder suspender por falha de sistemas e equipamentos, perda de redundância de sistema vital ou manutenção planejada. Previsão acima de 45 dias da ocorrência: entrar em PME (41-01, 5.1.3.1)."
+  };
+  function navSaveMic(){try{localStorage.setItem(NAVIOS_MIC_KEY,JSON.stringify(navMic));}catch(e){}}
+  function navMicMsgs(id){return navMic.msgs.filter(function(m){return m.navId===id;});}
+  function navMicById(id){return navMic.msgs.find(function(m){return m.id===id;})||null;}
+  function navMicMidnight(iso){return new Date(iso+"T00:00:00").toISOString();}
+  function navMicSnap(s){return{condef:s.condef||"",msg:s.msg||"",restricao:s.restricao||"",previsao:s.previsao||""};}
+  function navMicChip(st){
+    return '<span class="mc-ch" style="background:'+(NAV_ST_COLORS[st]||"#8a8a82")+(st==="IO"?";color:#3d3000":"")+'">'+esc(st||"—")+'</span>';
+  }
+  function navMicDias(n){return n+(n===1?" dia":" dias");}
+  var NAV_MIC_ICO={bad:"✖",warn:"⚠",info:"ℹ",ok:"✓"};
+  // Confere a tabela com o que as mensagens registradas dizem (edição manual da tabela depois da última MICONDEF).
+  function navMicChecks(s,R){
+    var out=[];
+    if(R.st&&s.condef&&R.st!==s.condef)out.push({sev:"warn",t:"A tabela mostra "+s.condef+", mas a última MICONDEF ("+(R.last?R.last.dtg:"—")+") informa "+R.st+"."});
+    var tab={},msg={};
+    MIC.splitLines(s.restricao).forEach(function(l){var c=MIC.codeOf(l);if(c)tab[c]=1;});
+    Object.keys(R.open).forEach(function(c){msg[c]=1;});
+    if(R.pm&&R.pm.cod)msg[R.pm.cod]=1;
+    var so=Object.keys(tab).filter(function(c){return !msg[c];}).sort(),sm=Object.keys(msg).filter(function(c){return !tab[c];}).sort();
+    if(so.length||sm.length)out.push({sev:"info",t:"Restrições da tabela e das MICONDEF diferem"+(so.length?" — só na tabela: "+so.join(", "):"")+(sm.length?" — só nas mensagens: "+sm.join(", "):"")+"."});
+    return out;
+  }
+  function navMicCardHtml(s,now){
+    var ms=navMicMsgs(s.id),R=MIC.replay(ms),today=MIC.localDay(now);
+    var al=MIC.alerts(R,now).concat(navMicChecks(s,R));
+    var sev=al.some(function(a){return a.sev==="bad";})?"bad":(al.some(function(a){return a.sev==="warn";})?"warn":"");
+    var st=R.st||s.condef||"",last=R.last;
+    var since=R.since?today-MIC.localDay(R.since):null;
+    var ago=last?today-MIC.localDay(Date.parse(last.ts)):null;
+    var head='<div class="mc-hd"><span class="mc-nm">'+esc(s.nome||"—")+'</span>'+navMicChip(st)+(since!==null?'<span class="mc-meta">há '+navMicDias(since)+'</span>':'')+'</div>';
+    var meta='<div class="mc-meta">Última MICONDEF: <b>'+esc(last?last.dtg:"—")+'</b>'+(ago!==null?' ('+(ago===0?"hoje":"há "+navMicDias(ago))+')':'')+' · '+R.n+(R.n===1?' efetiva':' efetivas')+(ms.length>R.n?' · '+(ms.length-R.n)+(ms.length-R.n===1?' não efetiva':' não efetivas'):'')+'</div>';
+    var alH=al.length?al.map(function(a){return '<div class="mc-chip '+a.sev+'">'+NAV_MIC_ICO[a.sev]+" "+esc(a.t)+'</div>';}).join(""):'<div class="mc-chip ok">✓ Sem alertas.</div>';
+    var codes=Object.keys(R.open).sort(function(a,b){
+      var x=R.open[a].prev||"9999",y=R.open[b].prev||"9999";
+      return x<y?-1:(x>y?1:(a<b?-1:1));
+    });
+    var rs=codes.map(function(c){
+      var x=R.open[c],dif=x.prev?MIC.dayNum(x.prev)-today:null;
+      var cls=dif!==null&&dif<0?" venc":(dif!==null&&dif<=7?" prox":"");
+      var aberta=today-MIC.dayNum(x.ini||MIC.dayIso(MIC.localDay(x.first)));
+      var pz=x.prev?("prev. "+MIC.fmtBR(x.prev)+(dif<0?" · venc. há "+navMicDias(-dif):(dif===0?" · hoje":" · em "+navMicDias(dif)))):"sem previsão";
+      return '<div class="mc-r'+cls+'"><b>'+esc(c)+'</b><span class="mc-n">'+esc(MIC_COD[c]||"código fora do Anexo B")+(x.onde?' <i>('+esc(x.onde)+')</i>':'')+'</span>'+
+        '<span class="mc-pz">'+pz+' · aberta há '+navMicDias(aberta)+(x.n>=2?' · '+x.n+'× postergada':'')+'</span></div>';
+    }).join("");
+    var pm=R.pm?('<div class="mc-sec">Período de manutenção</div><div class="mc-r"><b>'+esc(R.pm.cod||"PM")+'</b><span class="mc-n">'+esc(R.pm.tipo||"PM")+(R.pm.local?' · '+esc(R.pm.local):'')+'</span>'+
+      '<span class="mc-pz">'+(R.pm.ini?'início '+MIC.fmtBR(R.pm.ini)+' · ':'')+(R.pm.prev?'prev. '+MIC.fmtBR(R.pm.prev):'sem previsão')+(R.pm.n?' · '+R.pm.n+'× postergado':'')+'</span></div>'):'';
+    var stepBy={};
+    R.steps.forEach(function(x){stepBy[x.m.id]=x;});
+    var rows=ms.slice().sort(function(a,b){return Date.parse(b.ts)-Date.parse(a.ts);}).map(function(m){
+      var x=stepBy[m.id],fl=x?x.flags.filter(function(f){return f.sev!=="info";}).length:0;
+      var de=x&&x.muda&&x.muda.de?'<span class="mc-meta">'+esc(x.muda.de)+' →</span>':'';
+      return '<div class="mc-msg'+(m.efetiva===false?" off":"")+'" data-mid="'+esc(m.id)+'"><span class="mc-dt">'+esc(m.dtg)+'</span>'+de+navMicChip(m.condef)+
+        '<span class="mc-txt">'+esc(MIC.resumo(m)||m.assunto||"—")+(m.efetiva===false?" (não efetiva)":"")+'</span>'+(fl?'<span class="mc-meta" title="Pontos de atenção em relação ao Anexo A">⚑'+fl+'</span>':'')+'</div>';
+    }).join("");
+    return '<div class="mc-card'+(sev?" "+sev:"")+'">'+head+meta+'<div class="mc-al">'+alH+'</div>'+
+      (codes.length?'<div class="mc-sec">Restrições abertas ('+codes.length+')</div><div class="mc-rs">'+rs+'</div>':'<div class="mc-meta">Nenhuma restrição aberta.</div>')+pm+
+      '<details class="mc-log"><summary>Mensagens ('+ms.length+')</summary>'+rows+'</details></div>';
+  }
+  function navRenderMic(){
+    var el=document.getElementById("nv_mic_sec");
+    if(!el)return;
+    var now=Date.now(),com=[],sem=[];
+    navShips.forEach(function(s){(navMicMsgs(s.id).length?com:sem).push(s);});
+    el.innerHTML=
+      '<div class="dt-section-head"><div class="dt-title-wrap"><h3 class="dt-table-title">MICONDEF dos Meios</h3></div></div>'+
+      '<div class="dt-note">Mensagens de CONDEF (SIGAD) lidas pela COMOPNAVINST 41-01, Anexos A e B. A previsão deve ser atualizada até o último dia útil anterior ao prazo; IM com previsão acima de 45 dias da ocorrência pede PME. Clique numa mensagem para ver as operações e a conformidade.</div>'+
+      (com.length?'<div class="mc-grid">'+com.map(function(s){return navMicCardHtml(s,now);}).join("")+'</div>':'<div class="dt-note">Nenhuma MICONDEF registrada ainda. Use “+ Registrar MICONDEF”.</div>')+
+      (sem.length&&com.length?'<div class="dt-note" style="margin-top:-12px;margin-bottom:18px">Sem MICONDEF registrada: '+sem.map(function(s){return esc(s.nome||"—");}).join(", ")+'.</div>':'');
+    el.querySelectorAll(".mc-msg").forEach(function(r){r.onclick=function(){navMicOpenMsg(r.dataset.mid);};});
+  }
+  // Pode excluir: só o que foi registrado por aqui. Mensagem lida do SIGAD fica; registro "de ponta" só se a tabela não mudou depois.
+  function navMicCanDelete(m,s){
+    if(m.origem!=="app"||!s)return false;
+    if(m.retro)return true;
+    if(!m.snap)return false;
+    var eff=navMicMsgs(s.id).filter(function(x){return x.efetiva!==false;}).sort(function(a,b){return Date.parse(a.ts)-Date.parse(b.ts);});
+    if(!eff.length||eff[eff.length-1].id!==m.id)return false;
+    var a=m.snap.after,c=navMicSnap(s);
+    return a.condef===c.condef&&a.msg===c.msg&&a.restricao===c.restricao&&a.previsao===c.previsao;
+  }
+  function navMicOpenMsg(id){
+    var m=navMicById(id);
+    if(!m){toast("MICONDEF não encontrada — os dados foram atualizados.","err");return;}
+    var s=navFindShip(m.navId),R=MIC.replay(navMicMsgs(m.navId)),stp=null;
+    R.steps.forEach(function(x){if(x.m.id===m.id)stp=x;});
+    var fl=stp?stp.flags:MIC.flagsFor(m,{},null);
+    var K={"pm-ini":"Início de PM","pm-prev":"Nova previsão de PM","pm-fim":"Término de PM",exp:"Experiência de máquinas",outro:"Evento"},T={I:"Incluir",A:"Alterar",R:"Retirar",P:"Pendência"};
+    var rows=(m.ops||[]).map(function(o){
+      var ev=o.o==="E",c=ev?(o.cod||""):(o.c||""),tipo=ev?(K[o.k]||"Evento"):(T[o.o]||o.o);
+      var l1=[o.onde?"Onde: "+o.onde+(o.af?" ("+o.af+")":""):"",o.pm?"PM: "+o.pm:"",o.local?"Local: "+o.local:"",o.ini?(ev?"Início: ":"Ocorrência: ")+MIC.fmtBR(o.ini):"",o.prev?"Previsão: "+MIC.fmtBR(o.prev):"",o.quem?"Responsável: "+o.quem:"",o.rmc?"RMC: "+o.rmc:""].filter(Boolean).join(" · ");
+      var det=[o.d||"",o.just?"Justificativa: "+o.just:"",o.restr?"Restrição operativa: "+o.restr:""].filter(Boolean);
+      return '<div class="mc-opv"><div class="mc-opv-h"><b>'+esc(tipo)+'</b>'+(c?' · <b class="mc-cod">'+esc(c)+'</b> <span class="mc-n">'+esc(MIC_COD[c]||"")+'</span>':'')+'</div>'+
+        (l1?'<div class="mc-meta">'+esc(l1)+'</div>':'')+det.map(function(t){return '<div class="mc-opv-t">'+esc(t)+'</div>';}).join("")+'</div>';
+    }).join("");
+    var notas=[];
+    if(m.efetiva===false)notas.push("Mensagem não efetiva"+(m.canceladaPor?" — cancelada pela "+m.canceladaPor:"")+": fica no histórico, mas não conta para o estado do meio.");
+    if(m.cancela)notas.push("Cancela a mensagem "+m.cancela+".");
+    if(m.reenvioDe)notas.push("Reenvio da mensagem "+m.reenvioDe+".");
+    if(m.retransmissao)notas.push("Marca de tráfego: "+(m.retransmissao===true?"retransmissão":m.retransmissao)+".");
+    if(m.qsp)notas.push("Marca de tráfego: QSP.");
+    var bg=ensureModal("nvMicMsgBg","MICONDEF "+m.dtg+" — "+(s?s.nome:"—"));
+    var can=navMicCanDelete(m,s);
+    var body=bg.querySelector(".mbody");
+    body.innerHTML=
+      '<div class="mc-meta" style="margin-bottom:8px">Precedência '+(m.prec==="P"?"Preferencial":(m.prec==="R"?"Rotina":esc(m.prec||"—")))+' · CONDEF informada: '+navMicChip(m.condef)+
+        (stp&&stp.muda&&stp.muda.de?' (antes: '+navMicChip(stp.muda.de)+')':'')+' · '+esc(m.assunto||"")+' · origem: '+esc(m.origem||"—")+(m.retro?' · registrada fora de ordem (não alterou a tabela)':'')+'</div>'+
+      (notas.length?'<div class="mc-chip info" style="margin-bottom:8px">'+notas.map(esc).join("<br>")+'</div>':'')+
+      '<div class="mc-sec" style="margin-bottom:6px">Operações ('+(m.ops||[]).length+')</div>'+
+      (rows||'<div class="mc-meta">Sem operações na mensagem.</div>')+
+      '<div class="mc-sec" style="margin:12px 0 6px">Conformidade com o Anexo A</div><div class="mc-al">'+
+        (fl.length?fl.map(function(f){return '<div class="mc-chip '+f.sev+'">'+NAV_MIC_ICO[f.sev]+" "+esc(f.t)+'</div>';}).join(""):'<div class="mc-chip ok">✓ Sem pontos de atenção em relação ao Anexo A.</div>')+'</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px">'+
+        (can?'<button class="brestore danger" id="nvmm_del">Excluir este registro</button>':(m.origem==="app"?'<span class="mc-meta">Não dá para excluir: há mensagem mais recente ou a tabela foi editada depois.</span>':'<span></span>'))+
+        '<button class="bcancel" id="nvmm_close">Fechar</button></div>';
+    document.getElementById("nvmm_close").onclick=function(){bg.classList.remove("open");};
+    if(can)document.getElementById("nvmm_del").onclick=function(){navMicDelete(m,bg);};
+    bg.classList.add("open");
+  }
+  async function navMicDelete(m,bg){
+    var s=navFindShip(m.navId);
+    if(!s||!navMicCanDelete(m,s)){toast("Não é possível excluir este registro agora.","err");return;}
+    if(!confirm("Excluir a MICONDEF "+m.dtg+" de "+(s.nome||"—")+"?"+(m.snap?" A tabela volta ao estado de antes dela.":"")))return;
+    if(m.snap){
+      var bef={restricao:s.restricao||"",ppssLinks:JSON.parse(JSON.stringify(s.ppssLinks||{}))},b=m.snap.before,eid=m.snap.entry;
+      s.condef=b.condef;s.msg=b.msg;s.restricao=b.restricao;s.previsao=b.previsao;
+      navFollowLinks(s,bef);
+      s.condefHist=(s.condefHist||[]).filter(function(h){return h.id!==eid;});
+      s.stHist=(s.stHist||[]).filter(function(h){return h.srcId!==eid;});
+    }
+    navMic.msgs=navMic.msgs.filter(function(x){return x.id!==m.id;});
+    navSaveShips();navSaveMic();
+    await pushKV("navPush",NAVIOS_MIC_KEY,navMic);
+    if(m.snap)await pushKV("navPush",NAVIOS_KEY,navShips);
+    dropUndo();
+    auditPushOne("navios_table",s.id,"MICONDEF "+m.dtg+" excluída");
+    touchLastEdit("navios_table");
+    bg.classList.remove("open");
+    toast("🗑 MICONDEF excluída","ok");
+    renderNavios();renderNaviosCards();
+  }
+  /* ── Formulário "Registrar MICONDEF" ─────────────────────────────────────────────────────────── */
+  var NAV_MIC_OPT=[["I","Incluir"],["A","Alterar"],["R","Retirar"],["P","Pendência (término de PM)"],["E","Evento de PM / experiência de máquinas"]];
+  var NAV_MIC_EV=[["pm-ini","Início de PM"],["pm-prev","Nova previsão de PM"],["pm-fim","Término de PM"],["exp","Experiência de máquinas / prova de mar"],["outro","Outro evento"]];
+  function navMicFld(f,label,inner,cls){return '<div class="fld'+(cls?" "+cls:"")+'" data-f="'+f+'"><label>'+label+'</label>'+inner+'</div>';}
+  function navMicSel(opts,cls,v){return '<select class="'+cls+'">'+opts.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===v?" selected":"")+'>'+x[1]+'</option>';}).join("")+'</select>';}
+  function navMicOpHtml(t){
+    t=t||"I";
+    return '<div class="mc-op" data-t="'+t+'">'+
+      '<button type="button" class="mo-del" title="Remover esta operação">✕</button>'+
+      '<div class="fld w2"><label>Operação</label>'+navMicSel(NAV_MIC_OPT,"mo-o",t)+'</div>'+
+      navMicFld("E","Evento",navMicSel(NAV_MIC_EV,"mo-k","pm-ini"),"w2")+
+      navMicFld("I A R P","Código *",'<input class="mo-c" maxlength="3" inputmode="numeric" placeholder="383" autocomplete="off">')+
+      navMicFld("E","PM (tipo)",'<input class="mo-pm" placeholder="PDR" autocomplete="off">')+
+      navMicFld("E","Código da PM",'<input class="mo-cod" maxlength="3" inputmode="numeric" placeholder="102" autocomplete="off">')+
+      navMicFld("I P E","Ocorrência / início",'<input type="date" class="mo-ini">')+
+      navMicFld("I A P E","Previsão",'<input type="date" class="mo-prev">')+
+      navMicFld("I A P","Onde",'<input class="mo-onde" placeholder="Ex.: MCA-3" autocomplete="off">')+
+      navMicFld("E","Local",'<input class="mo-loc" autocomplete="off">')+
+      '<div class="mc-meta mo-nm" style="flex:1 1 100%"></div>'+
+      navMicFld("I P E","Descrição",'<input class="mo-d" autocomplete="off">',"w6")+
+      navMicFld("A","Justificativa *",'<input class="mo-just" placeholder="Obrigatória na postergação" autocomplete="off">',"w6")+
+      navMicFld("I P","Restrição operativa",'<input class="mo-restr" placeholder="Ex.: sem condições de suspender com um MCA" autocomplete="off">',"w6")+
+      navMicFld("I A P","RMC",'<input class="mo-rmc" placeholder="Nº da RMC, se houver" autocomplete="off">')+
+    '</div>';
+  }
+  function navMicReadOps(box){
+    var ops=[];
+    box.querySelectorAll(".mc-op").forEach(function(r){
+      var t=r.getAttribute("data-t"),o={o:t};
+      function g(c){var e=r.querySelector("."+c);return e?(e.value||"").trim():"";}
+      function put(k,c){var v=g(c);if(v)o[k]=v;}
+      if(t==="E"){o.k=g("mo-k")||"outro";put("pm","mo-pm");put("cod","mo-cod");put("local","mo-loc");put("ini","mo-ini");put("prev","mo-prev");put("d","mo-d");}
+      else{
+        put("c","mo-c");put("prev","mo-prev");
+        if(t==="I"||t==="P"){put("ini","mo-ini");put("onde","mo-onde");put("d","mo-d");put("restr","mo-restr");put("rmc","mo-rmc");}
+        else if(t==="A"){put("onde","mo-onde");put("just","mo-just");put("rmc","mo-rmc");}
+        if(Object.keys(o).length<=1)return;
+      }
+      ops.push(o);
+    });
+    return ops;
+  }
+  function navMicAssunto(m){
+    var cs=[];
+    m.ops.forEach(function(o){var c=o.c||o.cod;if(c&&cs.indexOf(c)<0)cs.push(c);});
+    return "MICONDEF"+(m.condef?" "+m.condef:"")+(cs.length?", "+cs.join(", "):"");
+  }
+  function navMicDraft(root){
+    var ship=navFindShip(root.querySelector("#nvmc_nav").value),p=MIC.dtgParse(root.querySelector("#nvmc_dtg").value);
+    var m={id:"preview",navId:ship?ship.id:"",dtg:p?p.dtg:"",ts:p?new Date(p.ts).toISOString():"",prec:p?p.prec:"",
+      condef:root.querySelector("#nvmc_condef").value,assunto:"",ops:navMicReadOps(root.querySelector("#nvmc_ops")),efetiva:true,origem:"app"};
+    m.assunto=navMicAssunto(m);
+    return{m:m,p:p,ship:ship};
+  }
+  function navMicNewId(s,m){
+    var base="mc_"+String(s.nome||s.id).replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,6)+"_"+m.dtg.replace(/\//g,"-"),id=base,n=2;
+    while(navMicById(id))id=base+"_"+(n++);
+    return id;
+  }
+  // Prévia: conformidade com o Anexo A e como a tabela vai ficar, antes de gravar.
+  function navMicPreview(root){
+    var box=root.querySelector("#nvmc_prev"),d=navMicDraft(root),ship=d.ship;
+    if(!ship||!d.p){box.innerHTML='<div class="mc-meta">Informe o meio e o DTG para conferir a mensagem com o Anexo A e ver como a tabela vai ficar.</div>';return;}
+    var tsMs=d.p.ts,eff=navMicMsgs(ship.id).filter(function(x){return x.efetiva!==false;});
+    var past=eff.filter(function(x){return Date.parse(x.ts)<tsMs;}),R0=MIC.replay(past);
+    var fl=MIC.flagsFor(d.m,R0.open,R0.st);
+    d.m.ops.forEach(function(o){
+      if(o.o==="E"||!/^\d{3}$/.test(o.c||""))return;
+      if(!MIC_COD[o.c])fl.push({sev:"warn",t:o.c+": código fora do Anexo B (Meios Navais)."});
+      if((o.o==="R"||o.o==="A")&&!R0.open[o.c])fl.push({sev:"info",t:o.c+": "+(o.o==="R"?"retirada":"alteração")+" de restrição que não consta aberta nas mensagens registradas."});
+    });
+    var R1=MIC.replay(past.concat([d.m])),ab=Object.keys(R1.open).sort();
+    if(d.m.condef==="P"&&ab.length)fl.push({sev:"warn",t:"CONDEF P com restrição aberta ("+ab.join(", ")+"): P é o meio que atende a todos os parâmetros de aprestamento."});
+    if(d.m.condef==="PO"&&!ab.length&&!R1.pm)fl.push({sev:"info",t:"CONDEF PO sem restrição aberta: PO decorre de parâmetro de aprestamento não atendido."});
+    if(d.m.condef==="IM"&&!ab.length&&!R1.pm)fl.push({sev:"info",t:"CONDEF IM sem restrição aberta nem PM em curso."});
+    var retro=eff.some(function(x){return Date.parse(x.ts)>tsMs;}),sim;
+    if(retro)sim='<div class="mc-chip info">ℹ Mensagem anterior à última MICONDEF registrada deste meio: entra no histórico, mas não altera a tabela.</div>';
+    else{
+      var c=JSON.parse(JSON.stringify(ship));
+      MIC.applyToShip(c,d.m,{now:nowISO(),midnight:navMicMidnight});
+      sim='<div class="mc-meta"><b>Fica na tabela:</b> CONDEF '+esc(c.condef||"—")+' · MSG '+esc(c.msg||"—")+'<br>Restrição: '+esc(c.restricao.split("\n").join(" | "))+'<br>Previsão: '+esc(c.previsao.split("\n").join(" | "))+'</div>';
+    }
+    box.innerHTML=sim+(fl.length?'<div class="mc-sec" style="margin:10px 0 6px">Conformidade com o Anexo A</div><div class="mc-al">'+fl.map(function(f){return '<div class="mc-chip '+f.sev+'">'+NAV_MIC_ICO[f.sev]+" "+esc(f.t)+'</div>';}).join("")+'</div>':'<div class="mc-chip ok" style="margin-top:8px">✓ Sem pontos de atenção em relação ao Anexo A.</div>');
+  }
+  function navMicOpenForm(shipId){
+    if(navTableEditing){toast("Conclua a edição da tabela antes de registrar uma MICONDEF.","info");return;}
+    if(!navShips.length){toast("Nenhuma embarcação cadastrada.","info");return;}
+    var bg=ensureModal("nvMicFormBg","Registrar MICONDEF"),body=bg.querySelector(".mbody");
+    var first=shipId&&navFindShip(shipId)?shipId:navShips[0].id;
+    body.innerHTML='<div id="nvmc_root">'+
+      '<div class="mgrid">'+
+        '<div class="fld"><label>Meio *</label><select id="nvmc_nav">'+navShips.map(function(s){return '<option value="'+s.id+'"'+(s.id===first?" selected":"")+'>'+esc(s.nome||"—")+'</option>';}).join("")+'</select></div>'+
+        '<div class="fld"><label>DTG da mensagem *</label><input id="nvmc_dtg" placeholder="P091423Z/DEZ/2026" autocomplete="off"></div>'+
+        '<div class="fld"><label>CONDEF informada *</label><select id="nvmc_condef"><option value="">—</option>'+["P","PO","IO","IM"].map(function(k){return '<option value="'+k+'">'+esc(NAV_ST_LABELS[k])+'</option>';}).join("")+'</select></div>'+
+        '<div class="fld"><label>Na tabela agora</label><input id="nvmc_cur" readonly></div>'+
+      '</div>'+
+      '<div class="mc-sec" style="margin:14px 0 6px">Operações (Anexo A)</div>'+
+      '<div id="nvmc_ops">'+navMicOpHtml("I")+'</div>'+
+      '<button type="button" class="nv-editbtn" id="nvmc_addop">+ Operação</button>'+
+      '<div id="nvmc_prev" style="margin-top:12px"></div>'+
+      '<div id="nvmc_err" class="ferias-msg warn" style="display:none;margin-top:10px"></div>'+
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="bcancel" id="nvmc_cancel">Cancelar</button><button class="bsave" id="nvmc_save">Registrar</button></div>'+
+    '</div>';
+    var root=body.firstChild,ops=root.querySelector("#nvmc_ops");
+    function sync(){
+      var s=navFindShip(root.querySelector("#nvmc_nav").value);
+      root.querySelector("#nvmc_cur").value=s?((s.condef||"—")+" · "+(s.msg||"sem MSG")):"";
+      ops.querySelectorAll(".mc-op").forEach(function(r){
+        var t=r.getAttribute("data-t"),c=((r.querySelector(t==="E"?".mo-cod":".mo-c")||{}).value||"").trim();
+        r.querySelector(".mo-nm").textContent=c.length===3?(MIC_COD[c]?c+" — "+MIC_COD[c]:"Código "+c+" não consta do Anexo B (Meios Navais)."):"";
+      });
+      root.querySelector("#nvmc_err").style.display="none";
+      navMicPreview(root);
+    }
+    root.addEventListener("input",sync);
+    root.addEventListener("change",function(e){
+      var o=e.target.closest&&e.target.closest(".mo-o");
+      if(o)o.closest(".mc-op").setAttribute("data-t",o.value);
+      sync();
+    });
+    root.querySelector("#nvmc_addop").onclick=function(){ops.insertAdjacentHTML("beforeend",navMicOpHtml("I"));sync();};
+    ops.addEventListener("click",function(e){
+      var d=e.target.closest&&e.target.closest(".mo-del");
+      if(!d)return;
+      var r=d.closest(".mc-op");
+      if(ops.querySelectorAll(".mc-op").length>1)r.remove();
+      else r.querySelectorAll("input").forEach(function(i){i.value="";});
+      sync();
+    });
+    root.querySelector("#nvmc_cancel").onclick=function(){bg.classList.remove("open");};
+    root.querySelector("#nvmc_save").onclick=function(){navMicSave(root,bg);};
+    sync();
+    bg.classList.add("open");
+  }
+  async function navMicSave(root,bg){
+    var d=navMicDraft(root),m=d.m,ship=d.ship,errEl=root.querySelector("#nvmc_err");
+    function bad(t){errEl.textContent=t;errEl.style.display="block";}
+    if(!ship){bad("Selecione o meio.");return;}
+    if(!d.p){bad("DTG inválido. Use o formato do SIGAD, por exemplo P091423Z/DEZ/2026.");return;}
+    if(d.p.ts>Date.now()+36*3600000){bad("O DTG está no futuro — confira dia, mês e ano.");return;}
+    if(!m.condef){bad("Informe a CONDEF da mensagem.");return;}
+    if(navMicMsgs(ship.id).some(function(x){return x.dtg===m.dtg;})){bad("A MICONDEF "+m.dtg+" já está registrada para este meio.");return;}
+    for(var i=0;i<m.ops.length;i++){
+      var o=m.ops[i];
+      if(o.o==="E"){if(o.cod&&!/^\d{3}$/.test(o.cod)){bad("Operação "+(i+1)+": o código da PM tem 3 dígitos.");return;}continue;}
+      if(!/^\d{3}$/.test(o.c||"")){bad("Operação "+(i+1)+": informe o código com 3 dígitos (Anexo B).");return;}
+    }
+    if(!m.ops.length&&m.condef===(ship.condef||"")){bad("Informe ao menos uma operação ou uma CONDEF diferente da que está na tabela.");return;}
+    var tsMs=d.p.ts,retro=navMicMsgs(ship.id).some(function(x){return x.efetiva!==false&&Date.parse(x.ts)>tsMs;});
+    if(retro&&!confirm("Esta mensagem é anterior à última MICONDEF registrada deste meio. Ela entra no histórico, mas a tabela não será alterada. Continuar?"))return;
+    m.id=navMicNewId(ship,m);
+    if(retro)m.retro=true;
+    else{
+      var bef={restricao:ship.restricao||"",ppssLinks:JSON.parse(JSON.stringify(ship.ppssLinks||{}))},antes=navMicSnap(ship);
+      var entry=MIC.applyToShip(ship,m,{now:nowISO(),midnight:navMicMidnight});
+      navFollowLinks(ship,bef);
+      m.snap={before:antes,after:navMicSnap(ship),entry:entry.id};
+    }
+    navMic.msgs.push(m);
+    navSaveMic();navSaveShips();
+    await pushKV("navPush",NAVIOS_MIC_KEY,navMic);
+    if(!retro)await pushKV("navPush",NAVIOS_KEY,navShips);
+    dropUndo();
+    auditPushOne("navios_table",ship.id,"MICONDEF "+m.dtg+" registrada ("+(MIC.resumo(m)||m.assunto)+")"+(retro?" — fora de ordem, tabela intacta":""));
+    touchLastEdit("navios_table");
+    bg.classList.remove("open");
+    toast(retro?"📜 MICONDEF registrada no histórico (tabela intacta)":"✓ MICONDEF registrada e aplicada à tabela","ok");
+    renderNavios();renderNaviosCards();
   }
   /* ── Inserir alteração de CONDEF sem precisar editar a tabela: seleciona o navio, preenche
      a alteração (MSG e Prazo obrigatórios) e registra em histórico (ship.condefHist). Se a data
@@ -7056,7 +7632,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     var el=document.getElementById("nv_tl_sec");
     if(!el)return;
     var y=navYear,totalMs=new Date(y+1,0,1)-new Date(y,0,1);
-    var legend='<div class="nv-tl-legend">'+Object.keys(NAV_ST_COLORS).map(function(k){return'<span><span class="nv-tl-dot" style="background:'+NAV_ST_COLORS[k]+'"></span>'+NAV_ST_LABELS[k]+'</span>';}).join("")+'<span><span class="nv-tl-dot" style="background:#c9c9c2"></span>Sem registro</span></div>';
+    var legend='<div class="nv-tl-legend">'+Object.keys(NAV_ST_COLORS).map(function(k){return'<span title="'+esc(NAV_ST_DEF[k]||"")+'"><span class="nv-tl-dot" style="background:'+NAV_ST_COLORS[k]+'"></span>'+NAV_ST_LABELS[k]+'</span>';}).join("")+'<span><span class="nv-tl-dot" style="background:#c9c9c2"></span>Sem registro</span></div>';
     var months='<div class="nv-tl-months">'+MONTHS.map(function(m){return"<span>"+m+"</span>";}).join("")+'</div>';
     var rows=navShips.map(function(s){
       var segs=navSegsForYear(s);
@@ -7067,8 +7643,8 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         // Última CONDEF lançada (período em curso no ano atual): brilho em movimento, como barra de carregamento.
         var live=(y===CUR_YEAR&&gi===segs.length-1&&g.st!==null);
         if(live)lbl+=" — CONDEF atual (em curso)";
-        var clickable=g.st!==null&&navEntryForSeg(s,g);
-        if(clickable)lbl+=" · clique para editar";
+        var ent=g.st!==null?navEntryForSeg(s,g):null,clickable=!!ent;
+        if(clickable)lbl+=ent.micId?" · clique para ver a MICONDEF":" · clique para editar";
         return '<div class="nv-tl-seg'+(live?" nv-tl-live":"")+(clickable?" nv-tl-clickable":"")+'" data-ship="'+s.id+'" data-srcid="'+(g.srcId||"")+'" style="width:'+w+'%;background:'+c+'" title="'+esc(lbl)+'"></div>';
       }).join("");
       return '<div class="nv-tl-row"><div class="nv-tl-name" title="'+esc(s.nome||"")+'">'+esc(s.nome||"—")+'</div><div class="nv-tl-strip">'+strip+'</div></div>';
@@ -7088,7 +7664,8 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         var ship=navFindShip(seg.dataset.ship);
         if(!ship)return;
         var entry=navEntryForSeg(ship,{srcId:seg.dataset.srcid||null});
-        if(entry)navOpenAltForm(ship,entry);
+        if(entry&&entry.micId)navMicOpenMsg(entry.micId);
+        else if(entry)navOpenAltForm(ship,entry);
       };
     });
   }
@@ -7125,7 +7702,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   }
   
   // Ordem/cores dos buckets de situação (compartilhada consolidado + por navio).
-  var OPER_PIE_ORDER=[["P","var(--c-blue)","Pronto (P)"],["PO","var(--c-teal)","Operando com restrição (PO)"],["IO","var(--c-amber)","Impossibilitado de Operar (IO)"],["IM","var(--c-red)","Impossibilitado de Manobrar (IM)"],["unk","var(--c-500)","Sem registro"]];
+  var OPER_PIE_ORDER=[["P","var(--c-blue)","Pronto para operar (P)"],["PO","var(--c-teal)","Operando com restrições operativas (PO)"],["IO","var(--c-amber)","Incapacitado de Operar (IO)"],["IM","var(--c-red)","Impossibilitado de Manobrar (IM)"],["unk","var(--c-500)","Sem registro"]];
   function operPieAcc(ships){
     var acc={P:0,PO:0,IO:0,IM:0,unk:0};
     ships.forEach(function(s){
@@ -7220,6 +7797,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     if(editing)bindRowDragGeneric(tb,function(){return navShips;},renderNavios,function(){navTableDirty=true;});
     if(!editing)navPaintExtras();
     renderNaviosPpssLinkTable();
+    navRenderMic();
     navRenderComissoes();
     navRenderTimeline();
     navRenderOperReport();
@@ -7919,6 +8497,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       else navOpenPpssPicker(ship,0);
     });
     document.getElementById("nv_condef_alt_btn").onclick=navOpenAltShipPicker;
+    document.getElementById("nv_mic_reg_btn").onclick=function(){navMicOpenForm();};
     document.getElementById("nv_condef_edit_btn").onclick=navOpenEditShipPicker;
     document.getElementById("nv_ppsslink_open_btn").onclick=navOpenPpssLinkShipPicker;
     navBindComissaoTable();
