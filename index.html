@@ -511,7 +511,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:12px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
-#gar_kpis.kpis{grid-template-columns:repeat(3,1fr)}
+#gar_kpis.kpis{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){#gar_kpis.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:13px 13px 11px;position:relative;overflow:hidden;cursor:pointer;box-shadow:var(--sh-xs)}
 .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kpi-c)}
 .kpi:hover{box-shadow:0 0 0 2px var(--c-blue) inset}
@@ -1285,6 +1286,46 @@ tr[draggable="true"] td{background:var(--c-sky)!important}
 .fleet-led:hover{transform:scale(1.35)}
 .fleet-led:active{transform:scale(1.08)}
 
+/* ── Garagem: ações no cartão, alertas e ficha da viatura ── */
+.gar-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.gar-act{font:inherit;font-size:var(--fs-label);font-weight:700;letter-spacing:.3px;padding:5px 10px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
+.gar-act:hover{border-color:var(--c-blue);color:var(--ink-blue)}
+.gar-act.pri{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.gar-act.pri:hover{filter:brightness(1.07);color:#fff}
+.gar-state{font-size:var(--fs-data);font-weight:700;margin-top:5px;line-height:1.35}
+.gar-sub{font-size:var(--fs-data);color:var(--text3);margin-top:5px;line-height:1.5}
+.gar-miniseg{display:inline-flex;border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.gar-miniseg button{font:inherit;font-size:var(--fs-label);font-weight:800;letter-spacing:.3px;padding:5px 9px;border:none;background:var(--surface);color:var(--text3);cursor:pointer}
+.gar-miniseg button+button{border-left:1.5px solid var(--border)}
+.gar-miniseg button:hover{color:var(--ink-blue);background:var(--c-sky)}
+.gar-miniseg button.on,.gar-miniseg button.on:hover{background:var(--sg-c);color:#fff}
+.gar-alerts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gar-alerts[hidden]{display:none}
+.gar-alert{font:inherit;font-size:var(--fs-data);font-weight:600;padding:4px 10px;border-radius:99px;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--al-c) 45%,transparent);background:color-mix(in srgb,var(--al-c) 10%,var(--surface));color:color-mix(in srgb,var(--al-c) 72%,var(--text))}
+.gar-alert:hover{box-shadow:0 0 0 2px var(--c-blue) inset}
+#garFichaBg .modal{max-width:940px}
+#garRepBg .modal{max-width:1180px}
+.gar-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.gar-box{border:1px solid var(--border);border-radius:var(--r-lg);padding:12px;margin-bottom:10px;min-width:0}
+.gar-box>h4{margin:0 0 8px;font-size:var(--fs-label);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3)}
+.gar-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){.gar-cols{grid-template-columns:1fr}}
+.gar-seg{display:flex;gap:6px}
+.gar-seg button{flex:1;font:inherit;font-size:var(--fs-sm);font-weight:800;padding:9px 8px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
+.gar-seg button:hover{border-color:var(--c-blue);color:var(--ink-blue)}
+.gar-seg button.on,.gar-seg button.on:hover{background:var(--sg-c);border-color:var(--sg-c);color:#fff}
+.gar-form{background:var(--c-50);border:1.5px solid var(--c-blue);border-radius:var(--r-lg);padding:12px;margin-bottom:12px}
+.gar-form>h4{margin:0 0 10px;font-size:var(--fs-sm);font-weight:700;color:var(--text)}
+.gar-form .fld input,.gar-form .fld select,.gar-form .fld textarea{background:var(--surface)}
+.gar-chk{display:flex;gap:7px;align-items:center;font-size:var(--fs-sm);color:var(--text2);cursor:pointer}
+.gar-item{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:7px}
+.gar-item>div:first-child{flex:1;min-width:0}
+.gar-item b{font-size:var(--fs-sm);color:var(--text)}
+.gar-item small{display:block;font-size:var(--fs-data);color:var(--text2);line-height:1.45;margin-top:2px}
+.gar-kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:var(--fs-sm)}
+.gar-kv>span{color:var(--text3);flex:none}
+.gar-kv>b{text-align:right;min-width:0}
+
 /* ── D. Menu lateral: grupos, divisores e indicador ativo ── */
 .appnav{padding:14px 0;gap:6px}
 .nav-sep{width:42px;height:1px;background:rgba(255,255,255,.14);margin:5px 0;flex-shrink:0}
@@ -1981,13 +2022,19 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="nv-toolbar">
   <button class="nv-editbtn blue" id="gar_cal_add">+ Inserir uso da viatura</button>
   <button class="nv-editbtn" id="gar_cal_edit">✎ Editar lançamentos</button>
+  <button class="nv-editbtn" id="gar_btn_manut">🛠 Manutenções</button>
+  <button class="nv-editbtn" id="gar_btn_abast">⛽ Abastecimentos</button>
+  <button class="nv-editbtn" id="gar_btn_cond">👤 Condutores</button>
+  <button class="nv-editbtn" id="gar_btn_nova">+ Nova viatura</button>
 </div>
 <div class="kpis" id="gar_kpis"></div>
+<div class="gar-alerts" id="gar_alerts" hidden=""></div>
 
 <div class="tl-legend-top">
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-blue)"></span>"P" — Pronta para operar</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>"PO" — Operando com restrição</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-red)"></span>"IM" — Impossibilitada de manobrar</span>
+  <span class="tl-leg-item" style="font-style:italic">Clique em P / PO / IM no cartão para trocar a situação; no cartão, para abrir a ficha da viatura</span>
 </div>
 
 <div class="flt-bar">
@@ -2236,8 +2283,8 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <!-- registro de uso da viatura (Garagem) -->
 <div class="mbg" id="usoBg"><div class="modal"><div class="mh"><h3>+ Uso da viatura</h3><button class="mx" id="uso_close">✕</button></div>
   <div class="mbody" style="padding:16px 18px">
+    <datalist id="gar_cond_dl"></datalist>
     <div class="fld full"><label>Ação</label><select id="uso_acao">
-      <option value="tornar_disponivel">Tornar Disponível</option>
       <option value="previsao">Registrar previsão de uso</option>
       <option value="em_uso" selected="">Em uso</option>
     </select></div>
@@ -3345,24 +3392,37 @@ function eff(t){var e=ovEdit[t.id]||{};var o=Object.assign({},t);Object.keys(e).
 function allBase(){return MT.concat(MO).concat(userTasks);}
 function mk(t,key,dl,ex){var o=Object.assign({},t);o.key=key;o.deadline=dl||null;if(ex)Object.assign(o,ex);return o;}
 function isRecurring(t){return t.kind==="MENSAL"||t.kind==="SEMANAL"||t.kind==="ANUAL"||t.kind==="DIVERSO"||t.kind==="ESPORADICA";}
-// pick(Y,M): true se a ocorrência daquele ano/mês entra; ANUAL é avaliado como dezembro.
+// Posição cronológica (AAAAMMDD aproximado) de uma ocorrência pela sua chave. MENSAL = mês,
+// SEMANAL = mês + nº da semana, ANUAL = fim do ano, DIVERSO/ESPORÁDICA = a data da lista.
+function instPos(kind,key,dates){
+  var p=String(key||"").split("|");
+  if(kind==="MENSAL")return(+p[1])*10000+(+p[2])*100;
+  if(kind==="SEMANAL")return(+p[1])*10000+(+p[2])*100+(+String(p[3]||"w0").slice(1))+1;
+  if(kind==="ANUAL")return(+p[1])*10000+1299;
+  if(kind==="DIVERSO"||kind==="ESPORADICA"){var dt=(dates||[])[+p[2]];return dt?dt.y*10000+dt.m*100+dt.d:null;}
+  return null;
+}
+// Chaves da série cuja posição satisfaz pick(pos). Datas/tipo vêm da série efetiva (eff) se a
+// instância de referência não as trouxer (fallback dos botões quando findI não acha a linha).
 function keysWhere(inst,pick){
-  var id=inst.id,kind=inst.kind,keys=[],seen={};
-  function add(k){if(!seen[k]){seen[k]=1;keys.push(k);}}
-  if(inst.key)add(inst.key);
+  var id=inst.id,kind=inst.kind,dates=inst.dates,keys=[],seen={};
+  if(!kind||((kind==="DIVERSO"||kind==="ESPORADICA")&&!(dates&&dates.length))){var bs=allBase().find(function(x){return String(x.id)===String(id);});if(bs){var te=eff(bs);kind=kind||te.kind;dates=te.dates||[];}}
+  function add(k,pos){if(!seen[k]&&pos!==null&&pick(pos)){seen[k]=1;keys.push(k);}}
+  if(inst.key){seen[inst.key]=1;keys.push(inst.key);}
   activeYears.forEach(function(Y){
-    if(kind==="MENSAL"){for(var M=1;M<=12;M++)if(pick(Y,M))add(id+"|"+Y+"|"+M);}
-    else if(kind==="SEMANAL"){for(var M=1;M<=12;M++)if(pick(Y,M))for(var w=0;w<5;w++)add(id+"|"+Y+"|"+M+"|w"+w);}
-    else if(kind==="ANUAL"){if(pick(Y,12))add(id+"|"+Y);}
-    else if(kind==="DIVERSO"||kind==="ESPORADICA"){
-      var prefix=kind==="DIVERSO"?"o":"esp";
-      (inst.dates||[]).forEach(function(dt,i){if(pick(dt.y,dt.m))add(prefix+"|"+id+"|"+i);});
-    }
+    if(kind==="MENSAL"){for(var M=1;M<=12;M++){var k=id+"|"+Y+"|"+M;add(k,instPos(kind,k));}}
+    else if(kind==="SEMANAL"){for(var M=1;M<=12;M++)for(var w=0;w<5;w++){var k=id+"|"+Y+"|"+M+"|w"+w;add(k,instPos(kind,k));}}
+    else if(kind==="ANUAL"){var k=id+"|"+Y;add(k,instPos(kind,k));}
   });
+  if(kind==="DIVERSO"||kind==="ESPORADICA"){var pf=(kind==="DIVERSO"?"o":"esp")+"|"+id+"|";(dates||[]).forEach(function(dt,i){add(pf+i,dt.y*10000+dt.m*100+dt.d);});}
   return keys;
 }
-function futureKeys(inst){return keysWhere(inst,function(Y,M){return Y>curYear||(Y===curYear&&M>=curMonth);});}
-function pastKeys(inst){return keysWhere(inst,function(Y,M){return Y<curYear||(Y===curYear&&M<curMonth);});}
+// "Esta e as futuras"/"esta e as passadas": relativas à OCORRÊNCIA escolhida (antes: ao mês em
+// tela — no semanal pegava as semanas anteriores do mesmo mês; na visão anual de diversos, o mês errado).
+function refPos(inst,dates){var r=inst.key?instPos(inst.kind,inst.key,inst.dates&&inst.dates.length?inst.dates:dates):null;return r;}
+function futureKeys(inst){var r=refPos(inst,serieDates(inst));if(r===null)r=curYear*10000+curMonth*100;return keysWhere(inst,function(pos){return pos>=r;});}
+function pastKeys(inst){var r=refPos(inst,serieDates(inst));if(r===null)r=curYear*10000+curMonth*100-1;return keysWhere(inst,function(pos){return pos<=r;});}
+function serieDates(inst){if(inst.dates&&inst.dates.length)return inst.dates;var bs=allBase().find(function(x){return String(x.id)===String(inst.id);});return bs?(eff(bs).dates||[]):[];}
 function allKeys(inst){
   var id=inst.id,kind=inst.kind,keys=[];
   activeYears.forEach(function(Y){
@@ -3390,6 +3450,22 @@ function instBaseDeadline(t,key){
 // tipos, inclusive SEMANAL (antes o semanal era barrado de propósito).
 function applyInstEd(inst){var e=ovInstEdit[inst.key]||{};if(Object.keys(e).length){var origDl=inst.deadline;Object.assign(inst,e);if(inst.deadline&&!(inst.deadline instanceof Date)){var pd=new Date(inst.deadline);inst.deadline=isNaN(pd.getTime())?origDl:pd;}}return inst;}
 function hasInstEd(inst){return!!(ovInstEdit[inst.key]&&Object.keys(ovInstEdit[inst.key]).length);}
+// Ocorrência com data própria (ovInstEdit[key].deadline) pertence ao mês/ano da NOVA data:
+// some do período natural e aparece no da data movida (lista, timeline, relatório anual).
+function movedDl(key){var e=ovInstEdit[key];if(!e||!e.deadline)return null;var d=new Date(e.deadline);return isNaN(d.getTime())?null:d;}
+function movedInsts(tasks,test){
+  var byId={},out=[];tasks.forEach(function(t){byId[String(t.id)]=t;});
+  Object.keys(ovInstEdit).forEach(function(k){
+    var dl=movedDl(k);if(!dl)return;
+    var p=k.split("|"),pre=p[0]==="o"||p[0]==="esp",t=byId[pre?p[1]:p[0]];if(!t)return;
+    var okFmt=t.kind==="MENSAL"?(!pre&&p.length===3):t.kind==="SEMANAL"?(!pre&&p.length===4):t.kind==="ANUAL"?(!pre&&p.length===2):(t.kind==="DIVERSO"?p[0]==="o":t.kind==="ESPORADICA"?p[0]==="esp":false)&&p.length===3;
+    if(!okFmt)return;
+    var nat=instBaseDeadline(t,k);if(!nat)return;
+    if(!test(dl,nat))return;
+    out.push(applyInstEd(mk(t,k,nat,t.kind==="SEMANAL"?{wIdx:+p[3].slice(1)}:null)));
+  });
+  return out;
+}
 function buildInst(){
   var Y=curYear,M=curMonth,tasks=allBase().map(eff);var inst=[];
   if(recFilter==="ANUAL"){tasks.filter(function(t){return t.kind==="ANUAL";}).forEach(function(t){inst.push(applyInstEd(mk(t,t.id+"|"+Y,new Date(Y,t.month-1,t.day))));});return inst;}
@@ -3402,7 +3478,9 @@ function buildInst(){
     else if(t.kind==="ANUAL"&&t.month===M)inst.push(applyInstEd(mk(t,t.id+"|"+Y,new Date(Y,t.month-1,t.day))));
     else if(t.kind==="DIVERSO"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"o|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}else if(t.kind==="ESPORADICA"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"esp|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}
   });
-  return inst;
+  var inYM=function(d){return d.getFullYear()===Y&&d.getMonth()+1===M;};
+  inst=inst.filter(function(i){var d=movedDl(i.key);return!d||inYM(d);});
+  return inst.concat(movedInsts(tasks.filter(function(t){return recFilter==="ALL"||t.kind===recFilter;}),function(d,nat){return inYM(d)&&!inYM(nat);}));
 }
 function statusOf(i){return ovStatus[i.key]!==undefined?ovStatus[i.key]:null;}
 function nupOf(i){return ovNup[i.key]||"";}
@@ -5016,6 +5094,7 @@ function buildInstRange(dateFrom,dateTo){
       if(key&&deadline&&!seen[key]){seen[key]=1;var mk4=applyInstEd(mk(t,key,deadline));if(mk4.deadline&&mk4.deadline>=dateFrom&&mk4.deadline<=dateTo)inst.push(mk4);}
     });
   });
+  movedInsts(tasks,function(d){return d>=dateFrom&&d<=dateTo;}).forEach(function(i){if(!seen[i.key]){seen[i.key]=1;inst.push(i);}});
   return inst;
 }
 
@@ -5312,45 +5391,8 @@ function bindEv(){
   document.querySelectorAll(".trow").forEach(function(r){r.onclick=function(e){if(e.target.closest(".editb")||e.target.closest(".delb")||e.target.closest(".task-dh"))return;var k=r.dataset.key;if(openPanels.has(k))openPanels.delete(k);else openPanels.add(k);var el=document.getElementById(did(k));if(el)el.classList.toggle("open");};});
   document.querySelectorAll(".editb").forEach(function(b){b.onclick=function(e){e.stopPropagation();var id=b.dataset.edit,key=b.dataset.editkey;var base=allBase().find(function(x){return String(x.id)===String(id);});if(base&&isRecurring(base)){
     var cb4=function(){openModal(id,key,"past");};
-    confirmRec("edição",key,function(){openModal(id,key,"one");},function(){openModal(id,key,"future");},function(){openModal(id,null,"all");},cb4);}else{openModal(id);}};});
-  document.querySelectorAll(".delb").forEach(function(b){b.onclick=async function(e){e.stopPropagation();var key=b.dataset.delkey,id=b.dataset.delid;var inst=findI(key);var base=allBase().find(function(x){return String(x.id)===String(id);});
-    /* Cb1: somente esta ocorrência */
-    var cb1=async function(){
-      if(isUsr({id:id})&&!(base&&isRecurring(base))){var prev=[...userTasks];userTasks=userTasks.filter(function(x){return x.id!==id;});await svs(K.us,userTasks);pushUndo("Excluir",async function(){userTasks=prev;await svs(K.us,userTasks);});}
-      else{ovStatus[key]="EXCLUIDA";await svs(K.st,ovStatus);pushUndo("Excluir",async function(){delete ovStatus[key];await svs(K.st,ovStatus);});}
-      toast("Excluída","info");renderAll();
-    };
-    /* Cb2: esta e as futuras */
-    var cb2=async function(){
-      var fk=futureKeys(inst||{id:id,kind:base?base.kind:"MENSAL"});
-      var prev=Object.assign({},ovStatus);
-      fk.forEach(function(k){ovStatus[k]="EXCLUIDA";});
-      await svs(K.st,ovStatus);
-      pushUndo("Excluir recorrentes",async function(){ovStatus=prev;await svs(K.st,ovStatus);});
-      toast("Ocorrências futuras excluídas","info");renderAll();
-    };
-    /* Cb3: todas as ocorrências */
-    var cb3=async function(){
-      if(isUsr({id:id})){var prev=[...userTasks];userTasks=userTasks.filter(function(x){return x.id!==id;});await svs(K.us,userTasks);pushUndo("Excluir todas",async function(){userTasks=prev;await svs(K.us,userTasks);});}
-      else{
-        var allK=allKeys(base||{id:id,kind:"MENSAL"});
-        var prevSt=Object.assign({},ovStatus);
-        allK.forEach(function(k){ovStatus[k]="EXCLUIDA";});
-        var pe=ovEdit[id];delete ovEdit[id];await svs(K.ed,ovEdit);await svs(K.st,ovStatus);
-        pushUndo("Excluir todas",async function(){ovStatus=prevSt;if(pe)ovEdit[id]=pe;await svs(K.ed,ovEdit);await svs(K.st,ovStatus);});
-      }
-      toast("Todas as ocorrências excluídas","info");renderAll();
-    };
-    var cb4past=async function(){
-      var inst2=findI(key)||{id:id,key:key,kind:base.kind,dates:eff(base).dates||[]};
-      var pk=pastKeys(inst2);var prev=Object.assign({},ovStatus);
-      pk.forEach(function(k){ovStatus[k]="EXCLUIDA";});
-      await svs(K.st,ovStatus);pushUndo("Excluir passadas",async function(){ovStatus=prev;await svs(K.st,ovStatus);});
-      toast("Esta e as passadas excluídas","info");renderAll();
-    };
-    if(base&&isRecurring(base)){confirmRec("exclusão",key,cb1,cb2,cb3,cb4past);}
-    else{confirmDel('Excluir "'+(inst?inst.tarefa:id).substring(0,60)+'"?',cb1);}
-  };});
+    confirmRec("edição",key,function(){openModal(id,key,"one");},function(){openModal(id,key,"future");},function(){openModal(id,key,"all");},cb4);}else{openModal(id);}};});
+  document.querySelectorAll(".delb").forEach(function(b){b.onclick=function(e){e.stopPropagation();pedirExclusao(b.dataset.delid,b.dataset.delkey,null);};});
   document.querySelectorAll(".histbtn").forEach(function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.hist;if(histOpen.has(k))histOpen.delete(k);else histOpen.add(k);var el=document.getElementById("h"+did(k));if(el)el.classList.toggle("open");b.firstChild.nodeValue=(histOpen.has(k)?"▲":"▼")+b.firstChild.nodeValue.slice(1);};});
   document.querySelectorAll(".nupinput").forEach(function(inp){inp.onclick=function(e){e.stopPropagation();};inp.onchange=async function(e){var k=e.target.dataset.key,val=e.target.value.trim(),i=findI(k);if(!i)return;var was=isDone(i),prev=ovNup[k];if(val)ovNup[k]=val;else delete ovNup[k];if(!val&&ovStatus[k]==="CONCLUIDO"){delete ovStatus[k];await svs(K.st,ovStatus);}await svs(K.np,ovNup);logH("i",k,val?"NUP registrado":"NUP removido",val);syncDone(findI(k),was);if(val&&isDone(findI(k))){var dhISO=parseDH(val);if(dhISO){ovDone[k]=dhISO;await svs(K.dn,ovDone);}}pushUndo("NUP",async function(){if(prev)ovNup[k]=prev;else delete ovNup[k];await svs(K.np,ovNup);});renderAll();};});
   document.querySelectorAll(".subsid-ab").forEach(function(b){b.onclick=async function(e){e.stopPropagation();var k=b.dataset.key,inp=b.previousElementSibling,val=inp.value.trim();if(!val)return;var prev=JSON.parse(JSON.stringify(ovSubsids));if(!ovSubsids[k])ovSubsids[k]=[];ovSubsids[k].push({name:val,done:false});await svs(K.sb,ovSubsids);logH("i",k,"Subsídio",val);pushUndo("Subsídio",async function(){ovSubsids=prev;await svs(K.sb,ovSubsids);});inp.value="";openPanels.add(k);renderAll();};});
@@ -5670,13 +5712,15 @@ document.getElementById("m_save").onclick=async function(){
     if(!base){toast("⚠ Esta tarefa foi excluída por outra pessoa.","err");document.getElementById("mbg").classList.remove("open");return;}
     var b=eff(base),now=eInstKey&&eScope!=="all"?Object.assign({},b,ovInstEdit[eInstKey]||{}):b;
     if(!isUsr(base))Object.keys(o).forEach(function(f){if(JSON.stringify(o[f])===JSON.stringify(eForm0[f])&&JSON.stringify(now[f])!==JSON.stringify(eEff0[f]))o[f]=now[f]!==undefined?now[f]:{assunto:"—",resp:"—",destino:"—",ref:"—",atraves:"",msg:""}[f];});
-    if(isUsr(base)){Object.keys(o).forEach(function(f){if(JSON.stringify(o[f])!==JSON.stringify(eForm0[f]))base[f]=o[f];});await svs(K.us,userTasks);}else if((eScope==="one"||eScope==="past"||eScope==="future")&&eInstKey){var bt=Object.assign({},b,ovInstEdit[eInstKey]||{});var ei={};var diffI=function(k,bv){if(o[k]!==bv)ei[k]=o[k];};diffI("tarefa",bt.tarefa);diffI("cat",bt.cat);diffI("divisao",bt.divisao);diffI("assunto",bt.assunto||"—");diffI("resp",bt.resp||"—");diffI("destino",bt.destino||"—");diffI("atraves",bt.atraves||"");diffI("ref",bt.ref||"");diffI("msg",bt.msg||"");
+    var perInstSave=(eScope==="one"||eScope==="past"||eScope==="future")&&!!eInstKey;
+    if(isUsr(base)&&!perInstSave){var prevUT=JSON.parse(JSON.stringify(base)),oldDatesU=JSON.parse(JSON.stringify(b.dates||[]));Object.keys(o).forEach(function(f){if(JSON.stringify(o[f])!==JSON.stringify(eForm0[f]))base[f]=o[f];});await svs(K.us,userTasks);var undoRmU=(o.kind===b.kind)?await remapDatasKeys(base.id,o.kind,oldDatesU,base.dates):null;pushUndo("Editar",async function(){var ix=userTasks.findIndex(function(x){return x.id===prevUT.id;});if(ix>=0)userTasks[ix]=prevUT;await svs(K.us,userTasks);if(undoRmU)await undoRmU();});}else if(perInstSave){var bt=Object.assign({},b,ovInstEdit[eInstKey]||{});var ei={};var diffI=function(k,bv){if(o[k]!==bv)ei[k]=o[k];};diffI("tarefa",bt.tarefa);diffI("cat",bt.cat);diffI("divisao",bt.divisao);diffI("assunto",bt.assunto||"—");diffI("resp",bt.resp||"—");diffI("destino",bt.destino||"—");diffI("atraves",bt.atraves||"");diffI("ref",bt.ref||"");diffI("msg",bt.msg||"");
     // "Somente esta": data própria da ocorrência (deadline override, hora local). Só aqui —
     // aplicar uma data concreta a várias ocorrências (passadas/futuras) não faria sentido.
     if(eScope==="one"){var nd=document.getElementById("e_inst_date").value;if(nd&&nd!==eInstDateOrig)ei.deadline=nd+"T00:00:00";}
+    if(eScope==="future"&&Object.keys(ei).length)ei._fut=1; // addYear copia p/ o ano novo
     var baseInst={id:eId,key:eInstKey,kind:b.kind,dates:b.dates||[]};
     var keysToEdit=eScope==="past"?pastKeys(findI(eInstKey)||baseInst):eScope==="future"?futureKeys(findI(eInstKey)||baseInst):[eInstKey];
-    var prevIE={};keysToEdit.forEach(function(k){prevIE[k]=ovInstEdit[k];if(Object.keys(ei).length)ovInstEdit[k]=Object.assign({},ovInstEdit[k]||{},ei);});await svs(K.ie,ovInstEdit);pushUndo("Editar ocorrência(s)",async function(){keysToEdit.forEach(function(k){if(prevIE[k]&&Object.keys(prevIE[k]).length)ovInstEdit[k]=prevIE[k];else delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);});}else{var e={};var raw=base;var diff=function(k,bv){if(o[k]!==bv)e[k]=o[k];};diff("tarefa",raw.tarefa);diff("cat",raw.cat);diff("kind",raw.kind);diff("divisao",raw.divisao);diff("assunto",raw.assunto||"—");diff("resp",raw.resp||"—");diff("destino",raw.destino||"—");diff("atraves",raw.atraves||"");diff("ref",raw.ref||"");diff("msg",raw.msg||"");if(o.repeteAnual!==raw.repeteAnual)e.repeteAnual=o.repeteAnual;if(o.kind==="MENSAL"&&JSON.stringify(o.dayrule)!==JSON.stringify(raw.dayrule))e.dayrule=o.dayrule;if(o.kind==="SEMANAL"&&o.weekday!==raw.weekday)e.weekday=o.weekday;if(o.kind==="ANUAL"&&(o.month!==raw.month||o.day!==raw.day)){e.month=o.month;e.day=o.day;}if((o.kind==="DIVERSO"||o.kind==="ESPORADICA")&&JSON.stringify(o.dates)!==JSON.stringify(raw.dates))e.dates=o.dates;if(o.subsidioUnits&&JSON.stringify(o.subsidioUnits)!==JSON.stringify(raw.subsidioUnits||SUBUNITS))e.subsidioUnits=o.subsidioUnits;if(Object.keys(e).length||o.cat!==b.cat)e.cat=o.cat;if(Object.keys(e).length){var pe=Object.assign({},ovEdit[eId]);ovEdit[eId]=e;pushUndo("Editar",async function(){if(Object.keys(pe).length)ovEdit[eId]=pe;else delete ovEdit[eId];await svs(K.ed,ovEdit);});}else delete ovEdit[eId];await svs(K.ed,ovEdit);}toast("✓ Atualizada","ok");}
+    var prevIE={};keysToEdit.forEach(function(k){prevIE[k]=ovInstEdit[k];if(Object.keys(ei).length)ovInstEdit[k]=Object.assign({},ovInstEdit[k]||{},ei);});await svs(K.ie,ovInstEdit);pushUndo("Editar ocorrência(s)",async function(){keysToEdit.forEach(function(k){if(prevIE[k]&&Object.keys(prevIE[k]).length)ovInstEdit[k]=prevIE[k];else delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);});}else{var e={};var raw=base;var diff=function(k,bv){if(o[k]!==bv)e[k]=o[k];};diff("tarefa",raw.tarefa);diff("cat",raw.cat);diff("kind",raw.kind);diff("divisao",raw.divisao);diff("assunto",raw.assunto||"—");diff("resp",raw.resp||"—");diff("destino",raw.destino||"—");diff("atraves",raw.atraves||"");diff("ref",raw.ref||"");diff("msg",raw.msg||"");if(o.repeteAnual!==raw.repeteAnual)e.repeteAnual=o.repeteAnual;if(o.kind==="MENSAL"&&JSON.stringify(o.dayrule)!==JSON.stringify(raw.dayrule))e.dayrule=o.dayrule;if(o.kind==="SEMANAL"&&o.weekday!==raw.weekday)e.weekday=o.weekday;if(o.kind==="ANUAL"&&(o.month!==raw.month||o.day!==raw.day)){e.month=o.month;e.day=o.day;}if((o.kind==="DIVERSO"||o.kind==="ESPORADICA")&&JSON.stringify(o.dates)!==JSON.stringify(raw.dates))e.dates=o.dates;if(o.subsidioUnits&&JSON.stringify(o.subsidioUnits)!==JSON.stringify(raw.subsidioUnits||SUBUNITS))e.subsidioUnits=o.subsidioUnits;if(Object.keys(e).length||o.cat!==b.cat)e.cat=o.cat;var fimS=(ovEdit[eId]||{}).fimSerie;if(fimS)e.fimSerie=fimS;var pe=Object.assign({},ovEdit[eId]);if(Object.keys(e).length)ovEdit[eId]=e;else delete ovEdit[eId];await svs(K.ed,ovEdit);var undoRm=(o.kind===b.kind)?await remapDatasKeys(eId,o.kind,b.dates,eff(base).dates):null;var peId=eId;pushUndo("Editar",async function(){if(Object.keys(pe).length)ovEdit[peId]=pe;else delete ovEdit[peId];await svs(K.ed,ovEdit);if(undoRm)await undoRm();});}toast("✓ Atualizada","ok");}
   // Concluir ocorrências passadas se solicitado
   var cpChkEl=document.getElementById("e_concluir_passadas");
   if(cpChkEl&&cpChkEl.checked){
@@ -5692,35 +5736,49 @@ document.getElementById("m_save").onclick=async function(){
   focusedKey=null;closeM("mbg");renderAll();
 };
 document.getElementById("m_del").onclick=function(){
-  var base=allBase().find(function(x){return String(x.id)===String(eId);});if(!base)return;
-  var curKey=eInstKey||(eId+"|"+curYear+"|"+curMonth);
-  var cb1=async function(){
-    if(isUsr(base)&&!isRecurring(base)){var prev=[...userTasks];userTasks=userTasks.filter(function(x){return x.id!==eId;});await svs(K.us,userTasks);pushUndo("Excluir",async function(){userTasks=prev;await svs(K.us,userTasks);});}
-    else{ovStatus[curKey]="EXCLUIDA";await svs(K.st,ovStatus);pushUndo("Excluir",async function(){delete ovStatus[curKey];await svs(K.st,ovStatus);});}
-    focusedKey=null;closeM("mbg");toast("Excluída","info");renderAll();
-  };
-  var cb2=async function(){
-    var curInst=findI(curKey);var fk=futureKeys(curInst||{id:eId,kind:base.kind});var prev=Object.assign({},ovStatus);
-    fk.forEach(function(k){ovStatus[k]="EXCLUIDA";});
-    await svs(K.st,ovStatus);pushUndo("Excluir recorrentes",async function(){ovStatus=prev;await svs(K.st,ovStatus);});
-    focusedKey=null;closeM("mbg");toast("Ocorrências futuras excluídas","info");renderAll();
-  };
-  var cb3=async function(){
-    if(isUsr(base)){var prev=[...userTasks];userTasks=userTasks.filter(function(x){return x.id!==eId;});await svs(K.us,userTasks);pushUndo("Excluir todas",async function(){userTasks=prev;await svs(K.us,userTasks);});}
-    else{var ak=allKeys(base);var prevSt=Object.assign({},ovStatus);ak.forEach(function(k){ovStatus[k]="EXCLUIDA";});var pe=ovEdit[eId],pid=eId;delete ovEdit[eId];await svs(K.ed,ovEdit);await svs(K.st,ovStatus);pushUndo("Excluir todas",async function(){ovStatus=prevSt;if(pe)ovEdit[pid]=pe;await svs(K.ed,ovEdit);await svs(K.st,ovStatus);});}
-    focusedKey=null;closeM("mbg");toast("Todas as ocorrências excluídas","info");renderAll();
-  };
-  var cb4past2=async function(){
-    var curInst2=findI(curKey)||{id:eId,key:curKey,kind:base.kind,dates:eff(base).dates||[]};
-    var pk2=pastKeys(curInst2);var prevSt2=Object.assign({},ovStatus);
-    pk2.forEach(function(k){ovStatus[k]="EXCLUIDA";});
-    await svs(K.st,ovStatus);pushUndo("Excluir passadas",async function(){ovStatus=prevSt2;await svs(K.st,ovStatus);});
-    focusedKey=null;closeM("mbg");toast("Esta e as passadas excluídas","info");renderAll();
-  };
-  if(isRecurring(base)){confirmRec("exclusão",curKey,cb1,cb2,cb3,cb4past2);}
-  else{confirmDel('Excluir "'+base.tarefa.substring(0,60)+'"?',cb1);}
+  if(!allBase().some(function(x){return String(x.id)===String(eId);}))return;
+  pedirExclusao(eId,eInstKey||(eId+"|"+curYear+"|"+curMonth),function(){focusedKey=null;closeM("mbg");});
 };
-document.getElementById("m_restore").onclick=async function(){if(cMode){setForm({tarefa:"",cat:"DIVISAO",kind:"MENSAL",divisao:cfg.divisoes[0]||"",assunto:"",resp:"",destino:"",atraves:"",ref:"",msg:"",dayrule:{t:"dom",n:5},month:curMonth,day:15,dates:[{y:curYear,m:curMonth,d:15}],weekday:5});return;}var base=allBase().find(function(x){return String(x.id)===String(eId);});if(isUsr(base))return;if((eScope==="one"||eScope==="past"||eScope==="future")&&eInstKey){var baseInstR={id:eId,key:eInstKey,kind:base.kind,dates:eff(base).dates||[]};var rkeys=eScope==="past"?pastKeys(findI(eInstKey)||baseInstR):eScope==="future"?futureKeys(findI(eInstKey)||baseInstR):[eInstKey];var prevMap={};rkeys.forEach(function(k){prevMap[k]=ovInstEdit[k];delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);pushUndo("Restaurar ocorrência(s)",async function(){rkeys.forEach(function(k){if(prevMap[k])ovInstEdit[k]=prevMap[k];else delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);});toast("Ocorrência(s) restaurada(s)","info");closeM("mbg");renderAll();}else{var prev=ovEdit[eId];delete ovEdit[eId];await svs(K.ed,ovEdit);if(prev)pushUndo("Restaurar",async function(){ovEdit[eId]=prev;await svs(K.ed,ovEdit);});toast("Restaurado","info");closeM("mbg");renderAll();}};
+/* ── EXCLUSÃO (lixeira da linha e botão Excluir do modal — antes eram 2 cópias divergentes) ── */
+function pedirExclusao(id,key,antes){
+  var base=allBase().find(function(x){return String(x.id)===String(id);});if(!base)return;
+  var go=function(sc){return async function(){if(antes)antes();await excluirOcorr(id,key,sc);};};
+  if(isRecurring(eff(base))){confirmRec("exclusão",key,go("one"),go("future"),go("all"),go("past"));}
+  else{var i=findI(key);confirmDel('Excluir "'+((i?i.tarefa:eff(base).tarefa)||id).substring(0,60)+'"?',go("one"));}
+}
+// Fim da série ("fimSerie" = AAAA-MM-DD da 1ª ocorrência excluída; "0000-01-01" = todas).
+// As marcas EXCLUIDA só cobrem os anos já ativos; é o fimSerie que impede a virada de ano
+// (addYear) de recriar a série ou clonar as datas de diversos. Nunca estende um fim já posto.
+async function setFimSerie(base,fim){
+  var u=isUsr(base),cur=u?base.fimSerie:(ovEdit[base.id]||{}).fimSerie;
+  if(cur&&cur<=fim)return null;
+  if(u){base.fimSerie=fim;await svs(K.us,userTasks);}
+  else{ovEdit[base.id]=Object.assign({},ovEdit[base.id]||{},{fimSerie:fim});await svs(K.ed,ovEdit);}
+  return async function(){
+    if(u){var t=userTasks.find(function(x){return x.id===base.id;});if(t){if(cur)t.fimSerie=cur;else delete t.fimSerie;}await svs(K.us,userTasks);}
+    else if(ovEdit[base.id]){if(cur)ovEdit[base.id].fimSerie=cur;else{delete ovEdit[base.id].fimSerie;if(!Object.keys(ovEdit[base.id]).length)delete ovEdit[base.id];}await svs(K.ed,ovEdit);}
+  };
+}
+async function excluirOcorr(id,key,scope){
+  var base=allBase().find(function(x){return String(x.id)===String(id);});
+  if(!base){toast("⚠ Esta tarefa foi excluída por outra pessoa.","err");renderAll();return;}
+  var t=eff(base);
+  // tarefa criada pelo usuário: "todas" (ou excluir uma não recorrente) remove o registro
+  if(isUsr(base)&&(scope==="all"||!isRecurring(t))){
+    var prevU=[...userTasks];userTasks=userTasks.filter(function(x){return x.id!==id;});await svs(K.us,userTasks);
+    pushUndo("Excluir",async function(){userTasks=prevU;await svs(K.us,userTasks);});
+    toast(scope==="all"?"Todas as ocorrências excluídas":"Excluída","info");renderAll();return;
+  }
+  var ref=findI(key)||{id:id,key:key,kind:t.kind,dates:t.dates||[]};
+  var keys=scope==="future"?futureKeys(ref):scope==="past"?pastKeys(ref):scope==="all"?allKeys(t):[key];
+  var prevSt={};keys.forEach(function(k){prevSt[k]=ovStatus[k];ovStatus[k]="EXCLUIDA";});
+  await svs(K.st,ovStatus);
+  var undoFim=null;
+  if(scope==="future"||scope==="all"){var dl=scope==="all"?null:instBaseDeadline(t,key);undoFim=await setFimSerie(base,scope==="all"?"0000-01-01":(dl?dstr(dl):curYear+"-"+String(curMonth).padStart(2,"0")+"-01"));}
+  pushUndo({one:"Excluir",future:"Excluir recorrentes",past:"Excluir passadas",all:"Excluir todas"}[scope],async function(){keys.forEach(function(k){if(prevSt[k]===undefined)delete ovStatus[k];else ovStatus[k]=prevSt[k];});await svs(K.st,ovStatus);if(undoFim)await undoFim();});
+  toast({one:"Excluída",future:"Esta e as futuras excluídas",past:"Esta e as passadas excluídas",all:"Todas as ocorrências excluídas"}[scope],"info");renderAll();
+}
+document.getElementById("m_restore").onclick=async function(){if(cMode){setForm({tarefa:"",cat:"DIVISAO",kind:"MENSAL",divisao:cfg.divisoes[0]||"",assunto:"",resp:"",destino:"",atraves:"",ref:"",msg:"",dayrule:{t:"dom",n:5},month:curMonth,day:15,dates:[{y:curYear,m:curMonth,d:15}],weekday:5});return;}var base=allBase().find(function(x){return String(x.id)===String(eId);});if(isUsr(base))return;if((eScope==="one"||eScope==="past"||eScope==="future")&&eInstKey){var baseInstR={id:eId,key:eInstKey,kind:base.kind,dates:eff(base).dates||[]};var rkeys=eScope==="past"?pastKeys(findI(eInstKey)||baseInstR):eScope==="future"?futureKeys(findI(eInstKey)||baseInstR):[eInstKey];var prevMap={};rkeys.forEach(function(k){prevMap[k]=ovInstEdit[k];delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);pushUndo("Restaurar ocorrência(s)",async function(){rkeys.forEach(function(k){if(prevMap[k])ovInstEdit[k]=prevMap[k];else delete ovInstEdit[k];});await svs(K.ie,ovInstEdit);});toast("Ocorrência(s) restaurada(s)","info");closeM("mbg");renderAll();}else{var prev=ovEdit[eId];delete ovEdit[eId];if(prev&&prev.fimSerie)ovEdit[eId]={fimSerie:prev.fimSerie};await svs(K.ed,ovEdit);if(prev)pushUndo("Restaurar",async function(){ovEdit[eId]=prev;await svs(K.ed,ovEdit);});toast("Restaurado","info");closeM("mbg");renderAll();}};
 
 /* ═══════════════════════════════════════════════════════════
    CONFIG FIXA — cabeçalhos das abas (TABS) e ícone, valores constantes no código
@@ -5859,6 +5917,31 @@ async function concluirPassadas(t){
   return changed;
 }
 
+/* ── DIVERSO/ESPORÁDICA: chaves por ÍNDICE da data ("o|id|i") ──
+   Ao editar a lista de datas, os dados de cada ocorrência (status/exclusão, NUP, conclusão, edição
+   própria, subtarefas, subsídios, navios, ordem, histórico) passam a seguir a DATA. Antes, remover
+   uma data deslocava tudo para a ocorrência seguinte. Datas removidas perdem seus dados (o desfazer
+   restaura). Data alterada sem par exato herda pelo mesmo índice. Devolve a função de desfazer. */
+async function remapDatasKeys(id,kind,oldD,newD){
+  if(kind!=="DIVERSO"&&kind!=="ESPORADICA")return null;
+  oldD=oldD||[];newD=newD||[];
+  var ds=function(d){return d.y+"-"+d.m+"-"+d.d;},map={},used={};
+  oldD.forEach(function(d,i){for(var j=0;j<newD.length;j++)if(!used[j]&&ds(newD[j])===ds(d)){map[i]=j;used[j]=1;return;}});
+  oldD.forEach(function(d,i){if(map[i]===undefined&&i<newD.length&&!used[i]){map[i]=i;used[i]=1;}});
+  if(oldD.every(function(d,i){return map[i]===i;}))return null;
+  var pf=(kind==="DIVERSO"?"o":"esp")+"|"+id+"|";
+  var re=new RegExp("(^|:)"+pf.replace(/[|]/g,"\\|")+"(\\d+)(?=$|:)");
+  var ST=[{k:K.st,g:function(){return ovStatus;},s:function(v){ovStatus=v;}},{k:K.np,g:function(){return ovNup;},s:function(v){ovNup=v;}},
+    {k:K.dn,g:function(){return ovDone;},s:function(v){ovDone=v;}},{k:K.ie,g:function(){return ovInstEdit;},s:function(v){ovInstEdit=v;}},
+    {k:K.sub,g:function(){return ovSubtasks;},s:function(v){ovSubtasks=v;}},{k:K.sb,g:function(){return ovSubsids;},s:function(v){ovSubsids=v;}},
+    {k:K.tsh,g:function(){return ovTaskShips;},s:function(v){ovTaskShips=v;}},{k:K.ord,g:function(){return ovOrder;},s:function(v){ovOrder=v;}},
+    {k:K.sh,g:function(){return ovShips;},s:function(v){ovShips=v;}},{k:K.hi,g:function(){return ovHist;},s:function(v){ovHist=v;}}];
+  var prev={},touched=[];
+  ST.forEach(function(st){var o=st.g()||{},n={},ch=false;Object.keys(o).forEach(function(k){var m=k.match(re);if(!m){n[k]=o[k];return;}var j=map[+m[2]];if(j!==+m[2])ch=true;if(j!==undefined)n[k.replace(re,m[1]+pf+j)]=o[k];});if(ch){prev[st.k]=o;st.s(n);touched.push(st);}});
+  for(var i=0;i<touched.length;i++)await svs(touched[i].k,touched[i].g());
+  return touched.length?async function(){for(var i=0;i<touched.length;i++){touched[i].s(prev[touched[i].k]);await svs(touched[i].k,prev[touched[i].k]);}}:null;
+}
+
 /* ── EXCLUIR MESES PASSADOS AO CRIAR TAREFA NOVA ── */
 // Ao criar userTask MENSAL/SEMANAL/ANUAL no meio do ano,
 // os meses anteriores ao de criação devem aparecer como EXCLUIDA (não existiam)
@@ -5867,6 +5950,8 @@ async function excluirMesesAnteriores(t){
   var ts=parseInt(String(t.id).replace(/^u/,""))||Date.now();
   var criacao=new Date(ts);
   var CrY=criacao.getFullYear(),CrM=criacao.getMonth()+1;
+  // criada vendo um mês anterior (ex.: lançar a de junho em dezembro): vale a partir do mês em tela
+  if(recFilter==="ALL"&&curYear*100+curMonth<CrY*100+CrM){CrY=curYear;CrM=curMonth;}
   var changed=false;
 
   if(t.kind==="MENSAL"){
@@ -5907,7 +5992,7 @@ async function excluirMesesAnteriores(t){
 
 async function addYear(Y){
   activeYears.push(Y);activeYears.sort(function(a,b){return a-b;});curYear=Y;
-  var changed=false;
+  var changed=false,ieChanged=false;
   var newStatus=Object.assign({},ovStatus);
 
   allBase().forEach(function(t){
@@ -5915,6 +6000,8 @@ async function addYear(Y){
     var isBase=!isUsr(t);
     // repeteAnual: base tasks default true, userTasks usam o campo
     var shouldRepeat=te.repeteAnual!==undefined?te.repeteAnual:isBase;
+    // série encerrada ("esta e as futuras"/"todas" excluídas) antes do ano novo: não renasce
+    if(te.fimSerie&&te.fimSerie<=Y+"-01-01")shouldRepeat=false;
 
     if(te.kind==="MENSAL"||te.kind==="SEMANAL"||te.kind==="ANUAL"){
       if(!shouldRepeat){
@@ -5924,7 +6011,14 @@ async function addYear(Y){
         else if(te.kind==="ANUAL"){newStatus[te.id+"|"+Y]="EXCLUIDA";}
         changed=true;
       }
-      // se shouldRepeat=true, buildInst já gera automaticamente — nada a fazer
+      // se shouldRepeat=true, buildInst já gera automaticamente; só herda a edição "esta e as futuras"
+      // feita na última ocorrência do ano anterior (marca _fut), sem a data própria
+      else{
+        var lk=null;if(te.kind==="MENSAL")lk=te.id+"|"+(Y-1)+"|12";else if(te.kind==="ANUAL")lk=te.id+"|"+(Y-1);else for(var w=4;w>=0&&!lk;w--)if(ovInstEdit[te.id+"|"+(Y-1)+"|12|w"+w])lk=te.id+"|"+(Y-1)+"|12|w"+w;
+        var src=lk&&ovInstEdit[lk];
+        if(src&&src._fut){var cp=Object.assign({},src);delete cp.deadline;var nk=te.kind==="ANUAL"?[te.id+"|"+Y]:[];if(te.kind!=="ANUAL")for(var M=1;M<=12;M++){if(te.kind==="MENSAL")nk.push(te.id+"|"+Y+"|"+M);else for(var w2=0;w2<5;w2++)nk.push(te.id+"|"+Y+"|"+M+"|w"+w2);}
+          nk.forEach(function(k){ovInstEdit[k]=Object.assign({},cp,ovInstEdit[k]||{});});ieChanged=true;}
+      }
     } else if(te.kind==="DIVERSO"||te.kind==="ESPORADICA"){
       if(te.kind==="ESPORADICA")return; // esporádica nunca replica (datas pontuais)
       if(!shouldRepeat)return; // diverso sem flag de repetição também não replica
@@ -5936,6 +6030,9 @@ async function addYear(Y){
       if(!prevDates.length)return;
       var newDates=prevDates.map(function(d){return{y:Y,m:d.m,d:d.d};});
       var allDates=(te.dates||[]).concat(newDates);
+      // a data clonada herda a edição "esta e as futuras" (_fut) da data de origem
+      var pfx=(te.kind==="DIVERSO"?"o":"esp")+"|"+te.id+"|",n0=(te.dates||[]).length,c=0;
+      (te.dates||[]).forEach(function(d,j){if(d.y!==Y-1)return;var s0=ovInstEdit[pfx+j];if(s0&&s0._fut){var cp=Object.assign({},s0);delete cp.deadline;ovInstEdit[pfx+(n0+c)]=cp;ieChanged=true;}c++;});
       if(isUsr(t)){var ut=userTasks.find(function(u){return u.id===t.id;});if(ut){ut.dates=allDates;changed=true;}}
       else{ovEdit[t.id]=Object.assign({},ovEdit[t.id]||{},{dates:allDates});changed=true;}
     }
@@ -5943,11 +6040,12 @@ async function addYear(Y){
 
   if(JSON.stringify(newStatus)!==JSON.stringify(ovStatus)){ovStatus=newStatus;await svs(K.st,ovStatus);}
   if(changed){await svs(K.us,userTasks);await svs(K.ed,ovEdit);}
+  if(ieChanged)await svs(K.ie,ovInstEdit);
   await svs(K.yrs,activeYears);renderAll();
 }
 
 /* ── RELATÓRIO ── */
-function allYrInst(Y){var tasks=allBase().map(eff);var pT=profile==="ALL"?tasks:tasks.filter(function(t){return t.divisao===profile;});var inst=[];for(var M=1;M<=12;M++){pT.forEach(function(t){if(t.kind==="MENSAL")inst.push(applyInstEd(mk(t,t.id+"|"+Y+"|"+M,ruleDate(t.dayrule,Y,M))));else if(t.kind==="SEMANAL"){var wd=t.weekday!==undefined?t.weekday:5;wkDates(wd,Y,M).forEach(function(dt,i){inst.push(applyInstEd(mk(t,t.id+"|"+Y+"|"+M+"|w"+i,dt,{wIdx:i})));});}else if(t.kind==="ANUAL"&&t.month===M)inst.push(applyInstEd(mk(t,t.id+"|"+Y,new Date(Y,t.month-1,t.day))));else if(t.kind==="DIVERSO"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"o|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}else if(t.kind==="ESPORADICA"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"esp|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}});}var seen={};return inst.filter(function(i){return seen[i.key]?false:(seen[i.key]=true);}).filter(function(i){return statusOf(i)!=="EXCLUIDA";});}
+function allYrInst(Y){var tasks=allBase().map(eff);var pT=profile==="ALL"?tasks:tasks.filter(function(t){return t.divisao===profile;});var inst=[];for(var M=1;M<=12;M++){pT.forEach(function(t){if(t.kind==="MENSAL")inst.push(applyInstEd(mk(t,t.id+"|"+Y+"|"+M,ruleDate(t.dayrule,Y,M))));else if(t.kind==="SEMANAL"){var wd=t.weekday!==undefined?t.weekday:5;wkDates(wd,Y,M).forEach(function(dt,i){inst.push(applyInstEd(mk(t,t.id+"|"+Y+"|"+M+"|w"+i,dt,{wIdx:i})));});}else if(t.kind==="ANUAL"&&t.month===M)inst.push(applyInstEd(mk(t,t.id+"|"+Y,new Date(Y,t.month-1,t.day))));else if(t.kind==="DIVERSO"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"o|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}else if(t.kind==="ESPORADICA"&&t.dates&&t.dates.length){t.dates.forEach(function(dt,i){if(dt.y===Y&&dt.m===M)inst.push(applyInstEd(mk(t,"esp|"+t.id+"|"+i,new Date(dt.y,dt.m-1,dt.d))));});}});}inst=inst.filter(function(i){var d=movedDl(i.key);return!d||d.getFullYear()===Y;}).concat(movedInsts(pT,function(d,nat){return d.getFullYear()===Y&&nat.getFullYear()!==Y;}));var seen={};return inst.filter(function(i){return seen[i.key]?false:(seen[i.key]=true);}).filter(function(i){return statusOf(i)!=="EXCLUIDA";});}
 function rDays(i){
   if(!i.deadline)return'<span class="rdays" style="color:#94a3b8">—</span>';
   var done=isDone(i),di=doneAt(i);
@@ -10055,6 +10153,28 @@ function openPpssKpiDrawer(navio,metric,tipo){
   var vtrEditing=false,vtrDirty=false,vtrSnapshot=null,vtrColsSnapshot=null;
   var garCardSt={editingId:null,dirty:false,snapshot:null};
   var garFlt={sit:"",kpi:"",q:""};
+  /* ── Controle de frota: histórico de situação, manutenções, abastecimentos e condutores. Chaves próprias,
+     criadas na primeira gravação; aa_vtr_v1 segue igual e só ganha os campos opcionais sitDesde/sitMotivo/sitPrev. ── */
+  var VTR_SIT_KEY="aa_vtr_sit_v1",VTR_MAN_KEY="aa_vtr_manut_v1",VTR_ABA_KEY="aa_vtr_abast_v1",VTR_COND_KEY="aa_vtr_cond_v1";
+  var vtrSitLog=[],vtrManut=[],vtrAbast=[],vtrCond=[],garPessoal=[];
+  var garFichaSt={vid:null,tab:"painel",form:null,histF:""};
+  var garAfterUso=null;
+  async function garLoadExtra(){
+    async function ld(k){var h=null;try{h=await gtj(k);}catch(e){}return Array.isArray(h)?h:[];}
+    vtrSitLog=await ld(VTR_SIT_KEY);vtrManut=await ld(VTR_MAN_KEY);vtrAbast=await ld(VTR_ABA_KEY);vtrCond=await ld(VTR_COND_KEY);
+    garPessoal=(await ld("aa_pessoal_v1")).map(function(x){return((x.posto||"")+" "+(x.nome||"")).trim();}).filter(Boolean);
+  }
+  function garSaveRows(){vtrSaveRows();return pushKV("garPush",VTR_KEY,vtrRows);}
+  function garSaveSit(){return pushKV("garPush",VTR_SIT_KEY,vtrSitLog);}
+  function garSaveMan(){return pushKV("garPush",VTR_MAN_KEY,vtrManut);}
+  function garSaveAba(){return pushKV("garPush",VTR_ABA_KEY,vtrAbast);}
+  function garSaveCond(){return pushKV("garPush",VTR_COND_KEY,vtrCond);}
+  function garHoje(){return dstr(new Date());}
+  function garIso(d,n){var p=d.split("-");return dstr(new Date(+p[0],+p[1]-1,+p[2]+(n||0)));}
+  function garDiff(a,b){var pa=a.split("-"),pb=b.split("-");return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000);}
+  function garRow(id){return vtrRows.find(function(x){return x.id===id;});}
+  function garNome(r){return r.modelo||r.placa||"Viatura";}
+  function garKmFmt(n){return(+n||0).toLocaleString("pt-BR");}
   async function garLoad(){
     var r=null,c=null,cd=null;
     try{r=await gtj(VTR_KEY);}catch(e){}
@@ -10072,7 +10192,6 @@ function openPpssKpiDrawer(navio,metric,tipo){
   function vtrSaveRows(){try{localStorage.setItem(VTR_KEY,JSON.stringify(vtrRows));}catch(e){}}
   function vtrSaveCols(){try{localStorage.setItem(VTR_COLS_KEY,JSON.stringify(vtrCols));}catch(e){}}
   function vtrSaveCards(){try{localStorage.setItem(VTR_CARDS_KEY,JSON.stringify(vtrCards));}catch(e){}}
-  function garIsLivre(r){return garEffUso(r).st!=="em_uso"&&garEffUso(r).st!=="im";}
   function garMatch(r){
     if(garFlt.sit&&r.sit!==garFlt.sit)return false;
     if(garFlt.kpi==="pronto"&&r.sit!=="P"&&r.sit!=="PO")return false;
@@ -10080,9 +10199,11 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(garFlt.kpi==="livre"&&garEffUso(r).st!=="disponivel")return false;
     if(garFlt.kpi==="prev"&&garEffUso(r).st!=="saida_prevista")return false;
     if(garFlt.kpi==="emuso"&&garEffUso(r).st!=="em_uso")return false;
+    if(garFlt.kpi==="manut"&&!garOsAbertas(r).length)return false;
+    if(garFlt.kpi==="alerta"&&!garAlerts(r).length)return false;
     if(garFlt.q){
       var q=garFlt.q.toLowerCase();
-      var hit=vtrCols.some(function(c){return String(r[c.key]||"").toLowerCase().indexOf(q)>=0;});
+      var hit=vtrCols.some(function(c){return String(r[c.key]||"").toLowerCase().indexOf(q)>=0;})||String(r.sitMotivo||"").toLowerCase().indexOf(q)>=0;
       if(!hit)return false;
     }
     return true;
@@ -10103,9 +10224,11 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var livre=frota.filter(function(r){return garEffUso(r).st==="disponivel";}).length;
     var prev=frota.filter(function(r){return garEffUso(r).st==="saida_prevista";}).length;
     var emuso=frota.filter(function(r){return garEffUso(r).st==="em_uso";}).length;
+    var manut=frota.filter(function(r){return garOsAbertas(r).length;}).length;
+    var alertas=frota.filter(function(r){return garAlerts(r).length;}).length;
     function kpi(k,cls,n,t){return '<div class="kpi '+cls+(garFlt.kpi===k&&k?" active":"")+'" data-k="'+k+'"><div class="kpi-n">'+n+'</div><div class="kpi-t">'+t+'</div></div>';}
-    el.innerHTML=kpi("","k-purple",tot,"Viaturas")+kpi("pronto","k-teal",pronto,"Prontas para operar")+kpi("imposs","k-red",imposs,"Impossibilitadas")+
-      kpi("livre","k-gold",livre,"Disponíveis")+kpi("prev","k-amber",prev,"Saída prevista")+kpi("emuso","k-red",emuso,"Em uso");
+    el.innerHTML=kpi("","k-purple",tot,"Viaturas")+kpi("pronto","k-teal",pronto,"Prontas (P + PO)")+kpi("imposs","k-red",imposs,"Impossibilitadas (IM)")+kpi("manut","k-amber",manut,"Em manutenção (OS aberta)")+
+      kpi("livre","k-teal",livre,"Disponíveis agora")+kpi("prev","k-amber",prev,"Saída prevista")+kpi("emuso","k-red",emuso,"Em uso agora")+kpi("alerta",alertas?"k-red":"k-teal",alertas,"Com alerta");
     el.querySelectorAll(".kpi[data-k]").forEach(function(b){
       b.onclick=function(){var k=b.dataset.k;garFlt.kpi=(garFlt.kpi===k?"":k);renderGaragem();};
     });
@@ -10136,7 +10259,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(editing)bindRowDragGeneric(tb,function(){return vtrRows;},renderGarTable,function(){vtrDirty=true;});
     else{
       tb.querySelectorAll("tr.clickable-row").forEach(function(tr){
-        tr.onclick=function(){var r=vtrRows.find(function(x){return x.id===tr.dataset.rid;});if(r)openDetailDrawer("vtr_tbl",r,vtrCols);};
+        tr.onclick=function(){garFicha(tr.dataset.rid);};
       });
       garPaintExtras();
     }
@@ -10161,6 +10284,59 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var km=garNum(r.km),prox=garNum(r.kmProxOleo);
     if(isNaN(km)||isNaN(prox))return null;
     return{faltam:prox-km};
+  }
+  /* ── Manutenções (ordens de serviço) e abastecimentos lançados por viatura ── */
+  var MAN_TIPO={preventiva:"Preventiva",corretiva:"Corretiva",revisao:"Revisão",oleo:"Troca de óleo",pneus:"Pneus",eletrica:"Elétrica",funilaria:"Funilaria / pintura",outro:"Outro"};
+  var MAN_ST={aberta:"Aberta",andamento:"Em andamento",concluida:"Concluída",cancelada:"Cancelada"};
+  function garManAberta(m){return m.status!=="concluida"&&m.status!=="cancelada";}
+  function garOsAbertas(r){return vtrManut.filter(function(m){return m.vid===r.id&&garManAberta(m);});}
+  function garManData(m){return m.dataFim||m.dataIni||"";}
+  function garManutGasto(vid,ok){return vtrManut.reduce(function(a,m){return a+((m.vid===vid&&m.status!=="cancelada"&&ok(garManData(m)))?(+m.custo||0):0);},0);}
+  function garAbastSum(vid,ok){var l=0,v=0;vtrAbast.forEach(function(a){if(a.vid===vid&&ok(a.data||"")){l+=+a.litros||0;v+=+a.valor||0;}});return{litros:l,valor:v};}
+  // Consumo médio: km rodados entre o primeiro e o último abastecimento ÷ litros postos depois do primeiro.
+  function garConsumo(vid,ok){
+    var f=vtrAbast.filter(function(a){return a.vid===vid&&a.km>0&&a.litros>0&&(!ok||ok(a.data||""));}).sort(function(a,b){return a.km-b.km;});
+    if(f.length<2)return null;
+    var l=0;for(var i=1;i<f.length;i++)l+=f[i].litros;
+    var d=f[f.length-1].km-f[0].km;
+    return(l>0&&d>0)?d/l:null;
+  }
+  function garAnoOk(y){return function(d){return d.slice(0,4)===String(y);};}
+  function garCondByNome(n){n=String(n||"").trim().toLowerCase();return n?vtrCond.find(function(c){return String(c.nome||"").trim().toLowerCase()===n;}):null;}
+  function garCondAlerts(){
+    var hoje=garHoje(),out=[];
+    vtrCond.forEach(function(c){
+      if(!c.cnhVenc)return;
+      var d=garDiff(hoje,c.cnhVenc);
+      if(d<0)out.push({lvl:"over",txt:"CNH de "+c.nome+" vencida há "+(-d)+"d"});
+      else if(d<=30)out.push({lvl:"warn",txt:"CNH de "+c.nome+(d===0?" vence hoje":" vence em "+d+"d")});
+    });
+    return out;
+  }
+  /* Tudo o que pede ação na viatura: documentos, óleo, previsão de retorno estourada e OS parada. */
+  function garAlerts(r){
+    var out=[],hoje=garHoje();
+    garDocAlerts(r).forEach(function(d){out.push({lvl:d.lvl,tab:"cadastro",txt:d.doc+(d.lvl==="over"?" vencido há "+(-d.dias)+"d":(d.dias===0?" vence hoje":" vence em "+d.dias+"d"))});});
+    var o=garOleoInfo(r);
+    if(o&&o.faltam<=500)out.push({lvl:o.faltam<=0?"over":"warn",tab:"manut",txt:o.faltam<=0?"Troca de óleo vencida há "+garKmFmt(-o.faltam)+" km":"Troca de óleo em "+garKmFmt(o.faltam)+" km"});
+    if(r.sit==="IM"&&r.sitPrev&&r.sitPrev<hoje)out.push({lvl:"over",tab:"painel",txt:"Previsão de retorno vencida ("+usoBR(r.sitPrev)+")"});
+    garOsAbertas(r).forEach(function(m){
+      if(m.prev&&m.prev<hoje)out.push({lvl:"over",tab:"manut",txt:"OS atrasada: "+(m.desc||MAN_TIPO[m.tipo]||"manutenção")});
+      else if(m.dataIni&&garDiff(m.dataIni,hoje)>30)out.push({lvl:"warn",tab:"manut",txt:"OS aberta há "+garDiff(m.dataIni,hoje)+"d"});
+    });
+    return out;
+  }
+  function garAlertCor(l){return l==="over"?"var(--c-red)":"var(--c-amber)";}
+  function renderGarAlerts(){
+    var el=document.getElementById("gar_alerts");if(!el)return;
+    var html="";
+    vtrRows.forEach(function(r){
+      if(r.existencia==="0")return;
+      garAlerts(r).forEach(function(a){html+='<button type="button" class="gar-alert" data-vid="'+r.id+'" data-tab="'+a.tab+'" style="--al-c:'+garAlertCor(a.lvl)+'">'+esc(r.placa||garNome(r))+' · '+esc(a.txt)+'</button>';});
+    });
+    garCondAlerts().forEach(function(a){html+='<button type="button" class="gar-alert" data-cond="1" style="--al-c:'+garAlertCor(a.lvl)+'">'+esc(a.txt)+'</button>';});
+    el.hidden=!html;el.innerHTML=html;
+    el.querySelectorAll(".gar-alert").forEach(function(b){b.onclick=function(){if(b.dataset.cond)garCondMenu();else garFicha(b.dataset.vid,b.dataset.tab);};});
   }
   function garPaintExtras(){
     var tb=document.getElementById("vtr_tbl_tbody");
@@ -10216,6 +10392,24 @@ function openPpssKpiDrawer(navio,metric,tipo){
     });
     if(changed)garSaveKm();
   }
+  // Leitura datada (retorno de uso, abastecimento, manutenção, correção manual): entra no dia do evento.
+  function garKmPut(vid,ds,v){
+    var p=ds.split("-"),t=new Date(+p[0],+p[1]-1,+p[2]).getTime();
+    var arr=vtrKmHist[vid]||(vtrKmHist[vid]=[]);
+    var same=arr.find(function(x){return x.t===t;});
+    if(same)same.v=v;else arr.push({t:t,v:v});
+    arr.sort(function(a,b){return a.t-b.t;});
+    if(arr.length>200)arr.splice(0,arr.length-200);
+    garSaveKm();
+  }
+  /* Odômetro só sobe por evento datado (força=true na correção manual, que pode baixar uma leitura errada). */
+  function garKmSet(r,ds,v,forca){
+    if(!(v>0))return false;
+    var cur=garNum(r.km);
+    garKmPut(r.id,ds,v);
+    if(forca||isNaN(cur)||v>cur){r.km=garKmFmt(v);return true;}
+    return false;
+  }
   function garMonthKm(r,y,m){
     var arr=vtrKmHist[r.id]||[];
     var inMonth=arr.filter(function(p){var d=new Date(p.t);return d.getFullYear()===y&&d.getMonth()===m;});
@@ -10242,25 +10436,105 @@ function openPpssKpiDrawer(navio,metric,tipo){
   // "Em uso" que ocupa a viatura no período de x (rancho fica de fora: garRanchoConflito trata dele)
   function usoChoca(e,x){
     if(e.cancel||e.id===x.id||e.vid!==x.vid||e.acao!=="em_uso"||e.motivo==="rotina"||!e.data)return false;
-    var xf=usoFim(x),ef=usoFim(e);
-    if(e.data>xf||ef<x.data)return false;
+    var xf=usoFim(x),ef=usoFim(e),efC=ef;
+    if(e.ret&&e.ret.data&&e.ret.data<=ef){efC=garIso(e.ret.data,-1);if(efC<e.data)return false;} // devolvida: o dia do retorno fica livre
+    if(e.data>xf||efC<x.data)return false;
     return !(e.data===ef&&x.data===xf&&e.data===x.data&&/tempo/.test(e.tempo||"")&&/tempo/.test(x.tempo||"")&&e.tempo!==x.tempo);
+  }
+  /* Fase do lançamento no dia: "em" (viatura fora), "prev" (ainda vai sair) ou "" (não ocupa / já voltou).
+     Retorno registrado encerra o uso; hoje, 1º tempo vale até 12h e 2º tempo a partir das 12h. */
+  var USO_TARDE_H=12;
+  function usoFase(e,ds){
+    if(!usoCovers(e,ds))return"";
+    if(e.ret&&e.ret.data&&e.ret.data<=ds)return"";
+    if(e.acao==="previsao")return"prev";
+    if(e.acao!=="em_uso")return"";
+    if(ds!==garHoje())return"em";
+    var tarde=new Date().getHours()>=USO_TARDE_H;
+    if(!(e.dataFim&&e.dataFim!==e.data)){
+      if(e.tempo==="1º tempo")return tarde?"":"em";
+      if(e.tempo==="2º tempo")return tarde?"em":"prev";
+      return"em";
+    }
+    return(ds===usoFim(e)&&e.devolucao==="1º tempo"&&tarde)?"":"em";
   }
   function garUsoAtivo(r,ds){
     var em=null,pv=null;
     vtrUsoLog.forEach(function(e){
       if(e.vid!==r.id)return;
-      if(usoCovers(e,ds)){if(e.acao==="em_uso")em=e;else if(e.acao==="previsao")pv=e;}
+      var f=usoFase(e,ds);
+      if(f==="em")em=e;else if(f==="prev"&&!pv)pv=e;
     });
     return{em:em,pv:pv};
   }
-  /* Estado efetivo do LED: IM trava vermelho; lançamentos do calendário no dia mandam; senão vale o status manual. */
+  /* Estado efetivo do LED: IM trava vermelho; senão mandam os lançamentos de uso que ocupam a viatura agora. */
   function garEffUso(r){
     if(r.sit==="IM")return{st:"im",cor:"#ff2626",lbl:"Impossibilitada (IM)"};
-    var a=garUsoAtivo(r,dstr(new Date()));
-    if(a.em)return{st:"em_uso",cor:VTR_USO_META.em_uso.cor,lbl:"Em uso — "+usoQuemE(a.em)};
-    if(a.pv)return{st:"saida_prevista",cor:VTR_USO_META.saida_prevista.cor,lbl:"Saída prevista — "+usoQuemE(a.pv)};
+    var a=garUsoAtivo(r,garHoje());
+    if(a.em)return{st:"em_uso",cor:VTR_USO_META.em_uso.cor,lbl:"Em uso — "+usoQuemE(a.em),e:a.em};
+    if(a.pv)return{st:"saida_prevista",cor:VTR_USO_META.saida_prevista.cor,lbl:"Saída prevista — "+usoQuemE(a.pv),e:a.pv};
     return{st:"disponivel",cor:VTR_USO_META.disponivel.cor,lbl:VTR_USO_META.disponivel.lbl};
+  }
+  /* ── Situação (P/PO/IM) com histórico datado: cada troca vira um registro {de,para,data,motivo,prev}.
+     Viatura sem registro (dado antigo) vale a situação atual em qualquer dia, como sempre foi. ── */
+  var SIT_LBL={P:"Pronta para operar",PO:"Operando com restrição",IM:"Impossibilitada de manobrar"};
+  function garSitHist(vid){return vtrSitLog.filter(function(e){return e.vid===vid;}).sort(function(a,b){return(a.data||"").localeCompare(b.data||"")||(a.ts||0)-(b.ts||0);});}
+  function garSitOn(r,ds,h){
+    if(ds>=garHoje())return r.sit||"";
+    h=h||garSitHist(r.id);
+    if(!h.length)return r.sit||"";
+    var cur=h[0].de||"";
+    for(var i=0;i<h.length;i++){if(h[i].data<=ds)cur=h[i].para;else break;}
+    return cur;
+  }
+  // No futuro a IM vale até a previsão de retorno (se houver e ainda não tiver passado).
+  function garImOn(r,ds,h){
+    var hoje=garHoje();
+    if(ds>hoje)return r.sit==="IM"&&!(r.sitPrev&&r.sitPrev>hoje&&ds>=r.sitPrev);
+    return garSitOn(r,ds,h)==="IM";
+  }
+  function garImRange(r,a,b){var h=garSitHist(r.id);for(var d=a;d<=b;d=garIso(d,1))if(garImOn(r,d,h))return d;return"";}
+  function garSitPush(vid,de,para,data,motivo,prev){vtrSitLog.push({id:genUid("vs"),vid:vid,de:de||"",para:para||"",data:data,motivo:motivo||"",prev:prev||"",ts:Date.now()});}
+  function garSetSit(r,nova,data,motivo,prev){
+    var de=r.sit||"",h=garSitHist(r.id),last=h[h.length-1];
+    if(nova===de&&last&&last.para===nova){last.data=data;last.motivo=motivo||"";last.prev=prev||"";} // mesma situação: corrige o registro vigente
+    else garSitPush(r.id,nova===de?"":de,nova,data,motivo,prev);
+    r.sit=nova;r.sitDesde=data;r.sitMotivo=motivo||"";r.sitPrev=nova==="IM"?(prev||""):"";
+  }
+  // Data mínima aceitável para a troca/correção: não pode cair antes do registro anterior.
+  function garSitMin(r,nova){
+    var h=garSitHist(r.id),last=h[h.length-1];
+    if(!last)return"";
+    if(nova===(r.sit||"")&&last.para===nova){var ant=h[h.length-2];return ant?ant.data:"";}
+    return last.data||"";
+  }
+  /* Desfazer/refazer da tabela completa: alinha o histórico à situação que voltou. Registro de hoje que foi
+     revertido sai; qualquer outra diferença vira um registro datado de hoje. Só roda por ação do operador —
+     na carga não grava nada (gravar ali disputaria a chave com o colega que acabou de mudar a situação). */
+  function garSitReconcile(){
+    var hoje=garHoje(),ch=false;
+    vtrRows.forEach(function(r){
+      var h=garSitHist(r.id),last=h[h.length-1],sit=r.sit||"";
+      if(!last||last.para===sit)return;
+      if(last.data===hoje&&(last.de||"")===sit)vtrSitLog=vtrSitLog.filter(function(e){return e!==last;});
+      else garSitPush(r.id,last.para,sit,hoje,"","");
+      ch=true;
+    });
+    if(ch)garSaveSit();
+    return ch;
+  }
+  // Salvar da tabela completa: a coluna SIT editada ali também entra no histórico.
+  function garSitFromTable(){
+    if(!vtrSnapshot){garSitReconcile();return;} // desfazer/refazer da tabela
+    var hoje=garHoje(),by={},ch=false;
+    vtrSnapshot.forEach(function(x){by[x.id]=x;});
+    vtrRows.forEach(function(r){
+      var antes=by[r.id]?(by[r.id].sit||""):"",sit=r.sit||"";
+      if(sit===antes)return;
+      garSitPush(r.id,antes,sit,hoje,"","");
+      r.sitDesde=hoje;r.sitMotivo="";r.sitPrev="";ch=true;
+    });
+    if(ch)garSaveSit();
   }
   function renderGarCal(keepTl){
     var el=document.getElementById("gar_cal");if(!el)return;
@@ -10356,7 +10630,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
       '<span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-red)"></span>Em uso / IM</span>'+
       '<span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-amber)"></span>Saída prevista</span>'+
       '<span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>Disponível</span>'+
-      '<span class="tl-leg-item" style="font-style:italic">Ano de '+y+' — os 12 meses; clique numa célula para inserir ou editar</span></div>';
+      '<span class="tl-leg-item" style="font-style:italic">Ano de '+y+' — os 12 meses; clique numa célula para inserir ou editar, e no nome para abrir a ficha</span></div>';
     html+='<div class="ferias-jump" id="gar_tl_jump">'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(mm){return '<button type="button" data-m="'+mm+'"'+(mm===garCalRef.m?' style="background:var(--header-bg);color:#fff;border-color:var(--header-bg)"':'')+'>'+MONTHS[mm]+'/'+String(y).slice(2)+'</button>';}).join('')+'</div>';
     html+='<div class="tl-wrap"><div class="tl-header"><div class="tl-label-col">Viatura</div><div class="tl-days">';
     days.forEach(function(dy){
@@ -10364,12 +10638,12 @@ function openPpssKpiDrawer(navio,metric,tipo){
     });
     html+='</div></div>';
     frota.forEach(function(r){
-      var im=r.sit==="IM",lg=byVid[r.id]||[];
+      var im=r.sit==="IM",lg=byVid[r.id]||[],hS=garSitHist(r.id);
       var nome=(r.modelo||r.placa||"—");
-      html+='<div class="tl-row"><div class="tl-name" style="position:sticky;left:0;z-index:2;background:var(--surface)" title="'+esc((r.modelo||"")+(r.placa?" — "+r.placa:"")+(im?" · IM":r.sit?" · "+r.sit:""))+'"><div class="tl-dot" style="background:'+(im?"var(--c-red)":r.sit==="PO"?"var(--c-teal)":"var(--c-blue)")+'"></div>'+esc(nome)+'</div><div class="tl-cells">';
+      html+='<div class="tl-row"><div class="tl-name" data-ficha="'+r.id+'" style="position:sticky;left:0;z-index:2;background:var(--surface)" title="'+esc((r.modelo||"")+(r.placa?" — "+r.placa:"")+(im?" · IM":r.sit?" · "+r.sit:""))+'"><div class="tl-dot" style="background:'+(im?"var(--c-red)":r.sit==="PO"?"var(--c-teal)":"var(--c-blue)")+'"></div>'+esc(nome)+'</div><div class="tl-cells">';
       days.forEach(function(dy){
-        var ent=null,cor="";
-        if(im)cor="var(--c-red)";
+        var ent=null,cor="",imD=garImOn(r,dy.ds,hS);
+        if(imD)cor="var(--c-red)";
         else{
           for(var i3=0;i3<lg.length;i3++){
             var e3=lg[i3];
@@ -10380,8 +10654,8 @@ function openPpssKpiDrawer(navio,metric,tipo){
           }
         }
         var isT=dy.ds===todayDs;
-        html+='<div class="tl-cell'+(isT?" today":"")+(dy.wk?" weekend":"")+(dy.ms?" month-start":"")+'" data-vid="'+r.id+'" data-ds="'+dy.ds+'"'+(ent?' data-uid="'+ent.id+'"':'')+(im?' data-im="1"':'')+' style="cursor:pointer;width:'+CW+'px;min-width:'+CW+'px;max-width:'+CW+'px;flex:none;height:27px" title="'+esc(nome+" · "+usoBR(dy.ds)+(im?" — IM (impossibilitada)":ent?" — "+(USO_ACAO_LBL[ent.acao]||"")+" · "+usoQuemE(ent):" — Disponível"))+'">'+
-          (cor?'<div style="position:absolute;inset:3px;border-radius:5px;background:'+cor+';opacity:'+(im?".45":".85")+'"></div>':'')+
+        html+='<div class="tl-cell'+(isT?" today":"")+(dy.wk?" weekend":"")+(dy.ms?" month-start":"")+'" data-vid="'+r.id+'" data-ds="'+dy.ds+'"'+(ent?' data-uid="'+ent.id+'"':'')+(imD?' data-im="1"':'')+' style="cursor:pointer;width:'+CW+'px;min-width:'+CW+'px;max-width:'+CW+'px;flex:none;height:27px" title="'+esc(nome+" · "+usoBR(dy.ds)+(imD?" — IM (impossibilitada)":ent?" — "+(USO_ACAO_LBL[ent.acao]||"")+" · "+usoQuemE(ent):" — Disponível"))+'">'+
+          (cor?'<div style="position:absolute;inset:3px;border-radius:5px;background:'+cor+';opacity:'+(imD?".45":".85")+'"></div>':'')+
           (isT?'<div class="tl-today-line"></div>':'')+'</div>';
       });
       html+='</div></div>';
@@ -10389,10 +10663,12 @@ function openPpssKpiDrawer(navio,metric,tipo){
     html+='</div>';
     el.innerHTML=html;
     el.onclick=function(ev){
+      var nm=ev.target.closest&&ev.target.closest(".tl-name[data-ficha]");
+      if(nm){garFicha(nm.dataset.ficha);return;}
       var c=ev.target.closest&&ev.target.closest(".tl-cell[data-vid]");
       if(!c)return;
       if(c.dataset.uid){usoOpenResumo(c.dataset.uid);return;}
-      if(c.dataset.im){toast("Viatura IM — não pode receber lançamento de uso.","info");return;}
+      if(c.dataset.im){garFicha(c.dataset.vid);return;} // IM no dia: a ficha mostra o motivo e permite mudar a situação
       openUsoModal({date:c.dataset.ds,vid:c.dataset.vid});
     };
     var jb=document.getElementById("gar_tl_jump");
@@ -10424,8 +10700,17 @@ function openPpssKpiDrawer(navio,metric,tipo){
       row("Período do dia",e.hora&&e.hora!==e.tempo?e.hora:"")+
       row("Motorista",e.motorista||"— preencher —")+
       row("Justificativa",e.justificativa)+
-      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="nv-editbtn" id="garres_edit">✎ Editar</button></div>';
+      row("Km na saída",e.kmSaida?garKmFmt(e.kmSaida)+" km":"")+
+      row("Retorno",e.ret?usoBR(e.ret.data)+(e.ret.km?" · "+garKmFmt(e.ret.km)+" km"+(e.kmSaida&&e.ret.km>=e.kmSaida?" ("+garKmFmt(e.ret.km-e.kmSaida)+" km rodados)":""):""):"")+
+      row("Obs. do retorno",e.ret&&e.ret.obs)+
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap">'+
+        (garRow(e.vid)&&e.acao==="previsao"?'<button class="nv-editbtn blue" id="garres_saida">▶ Confirmar saída</button>':'')+
+        (garRow(e.vid)&&e.acao==="em_uso"&&!e.ret&&e.data<=garHoje()?'<button class="nv-editbtn blue" id="garres_ret">↩ Registrar retorno</button>':'')+
+        '<button class="nv-editbtn" id="garres_edit">✎ Editar</button></div>';
     document.getElementById("garres_edit").onclick=function(){bg.classList.remove("open");openUsoModal({edit:e});};
+    var bS=document.getElementById("garres_saida"),bR=document.getElementById("garres_ret");
+    if(bS)bS.onclick=function(){bg.classList.remove("open");garFicha(e.vid,"painel",{type:"saida",id:e.id});};
+    if(bR)bR.onclick=function(){bg.classList.remove("open");garFicha(e.vid,"painel",{type:"ret",id:e.id});};
     bg.classList.add("open");
   }
   /* ── Rancho CeIMBe diário: lançamento automático (1º tempo, 10:00) sempre com a S10;
@@ -10439,7 +10724,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     });
     function ok(r){
       if(!r)return false;
-      if(r.sit==="IM")return false;
+      if(garImOn(r,ds))return false;
       return !vtrUsoLog.some(function(e){return e.vid===r.id&&e.acao==="em_uso"&&e.motivo!=="rotina"&&usoCovers(e,ds)&&e.tempo!=="2º tempo";});
     }
     if(ok(s10))return s10;
@@ -10525,6 +10810,8 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var years={};years[now.getFullYear()]=1;
     Object.keys(vtrKmHist).forEach(function(k){(vtrKmHist[k]||[]).forEach(function(p){years[new Date(p.t).getFullYear()]=1;});});
     vtrUsoLog.forEach(function(e){if(e.data)years[+e.data.split("-")[0]]=1;});
+    vtrManut.forEach(function(m){var d=garManData(m);if(d)years[+d.slice(0,4)]=1;});
+    vtrAbast.forEach(function(a){if(a.data)years[+a.data.slice(0,4)]=1;});
     var yearList=Object.keys(years).map(Number).sort(function(a,b){return b-a;});
     var selY=now.getFullYear(),selM={};selM[now.getMonth()]=1;
     function selMonths(){return Object.keys(selM).map(Number).sort(function(a,b){return a-b;});}
@@ -10533,29 +10820,37 @@ function openPpssKpiDrawer(navio,metric,tipo){
       if(ms.length===12)return"Ano de "+selY;
       return ms.map(function(m){return MONTHS[m];}).join(", ")+" de "+selY;
     }
+    function num(n,d){return(+n||0).toLocaleString("pt-BR",{maximumFractionDigits:d||0});}
     function render(){
-      var ms=selMonths();
+      var ms=selMonths(),hoje=garHoje(),dias=[];
+      // dias do período já transcorridos: base da disponibilidade (dias fora de IM ÷ dias do período)
+      ms.forEach(function(m){var dim=new Date(selY,m+1,0).getDate();for(var d=1;d<=dim;d++){var ds=selY+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");if(ds<=hoje)dias.push(ds);}});
+      function noPer(d){return d.slice(0,4)===String(selY)&&!!selM[+d.slice(5,7)-1];}
       var frota=vtrRows.filter(function(r){return r.existencia!=="0";});
       var rows=frota.map(function(r){
         var km=null;
         ms.forEach(function(m){var v=garMonthKm(r,selY,m);if(v!==null)km=(km||0)+v;});
         var usos=vtrUsoLog.filter(function(e){if(e.vid!==r.id||!e.data||e.cancel)return false;return ms.some(function(m){var pm=selY+"-"+String(m+1).padStart(2,"0");return e.data<=pm+"-31"&&usoFim(e)>=pm+"-01";});}).length;
-        return{placa:r.placa||"—",modelo:r.modelo||"—",kmAtual:r.km||"—",kmMes:km,usos:usos,manut:garManutTotal(r),comb:moneyVal(r.custoComb),docs:garDocAlerts(r)};
+        var hS=garSitHist(r.id),im=dias.filter(function(ds){return garImOn(r,ds,hS);}).length;
+        var ab=garAbastSum(r.id,noPer);
+        return{placa:r.placa||"—",modelo:r.modelo||"—",sit:r.sit||"—",kmAtual:r.km||"—",kmMes:km,usos:usos,diasIM:im,disp:dias.length?Math.round((1-im/dias.length)*100):null,
+          manutLanc:garManutGasto(r.id,noPer),litros:ab.litros,abast:ab.valor,kml:garConsumo(r.id,noPer),mapa:garCustoTotal(r),docs:garDocAlerts(r)};
       });
       var totKm=rows.reduce(function(a,x){return a+(x.kmMes||0);},0);
       var totUsos=rows.reduce(function(a,x){return a+x.usos;},0);
-      var totCusto=rows.reduce(function(a,x){return a+x.manut+x.comb;},0);
+      var totLanc=rows.reduce(function(a,x){return a+x.manutLanc+x.abast;},0);
+      var dispMed=(rows.length&&dias.length)?Math.round(rows.reduce(function(a,x){return a+x.disp;},0)/rows.length):null;
       function chip(m){return'<button class="dt-colbtn" data-mi="'+m+'" style="min-width:44px'+(selM[m]?';background:var(--header-bg);color:#fff;border-color:var(--header-bg)':'')+'">'+MONTHS[m]+'</button>';}
       body.innerHTML=
         '<div class="flt-bar" style="margin-bottom:8px"><select id="garrep_year" aria-label="Ano">'+yearList.map(function(yy){return'<option value="'+yy+'"'+(yy===selY?" selected":"")+'>'+yy+'</option>';}).join("")+'</select>'+
         '<button class="nv-editbtn" id="garrep_cur">Mês atual</button><button class="nv-editbtn" id="garrep_all">Ano completo</button></div>'+
         '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">'+[0,1,2,3,4,5,6,7,8,9,10,11].map(chip).join("")+'</div>'+
-        '<div style="font-size:var(--fs-data);color:var(--text2);margin-bottom:10px"><b>'+periodLbl()+'</b> · Km no período: <b>'+totKm.toLocaleString("pt-BR")+' km</b> · Usos/empréstimos: <b>'+totUsos+'</b> · Custo acumulado da frota (manut. + comb.): <b>'+fmtBRL(totCusto)+'</b></div>'+
-        '<div class="dt-note">Clique nos meses para somar períodos — km e usos ficam acumulados mês a mês. “Km no período” usa o histórico de leituras do odômetro; “Usos” conta os lançamentos do calendário. Manutenção e combustível são os acumulados atuais da tabela.</div>'+
-        '<div class="dt-table-wrap" style="margin-bottom:0;max-height:46vh;overflow-y:auto"><table class="dt-table"><thead><tr><th>Placa</th><th>Modelo</th><th>Odômetro</th><th>Km no período</th><th>Usos</th><th>Manutenção (R$)</th><th>Combustível (R$)</th><th>Docs</th></tr></thead><tbody>'+
+        '<div style="font-size:var(--fs-data);color:var(--text2);margin-bottom:10px"><b>'+periodLbl()+'</b> · Km no período: <b>'+totKm.toLocaleString("pt-BR")+' km</b> · Usos/empréstimos: <b>'+totUsos+'</b>'+(dispMed===null?'':' · Disponibilidade média: <b>'+dispMed+'%</b>')+' · Lançado no período (manut. + abast.): <b>'+fmtBRLFull(totLanc)+'</b></div>'+
+        '<div class="dt-note">Clique nos meses para somar períodos. “Km no período” vem das leituras do odômetro; “Usos” conta os lançamentos do calendário; “Dias IM” e “Disponib.” vêm do histórico de situação (viatura sem histórico conta a situação atual em todos os dias); manutenção e abastecimento são os lançados com data no período; “Custo mapa” é o acumulado da tabela (manutenções + combustível).</div>'+
+        '<div class="dt-table-wrap" style="margin-bottom:0;max-height:46vh;overflow:auto"><table class="dt-table"><thead><tr><th>Placa</th><th>Modelo</th><th>SIT</th><th>Odômetro</th><th>Km no período</th><th>Usos</th><th>Dias IM</th><th>Disponib.</th><th>Manut. lançada</th><th>Abast. (L)</th><th>Abast. (R$)</th><th>km/l</th><th>Custo mapa</th><th>Docs</th></tr></thead><tbody>'+
         rows.map(function(x){
           var docsTxt=x.docs.length?x.docs.map(function(dd){return dd.doc+(dd.lvl==="over"?" vencido":" ≤30d");}).join(", "):"ok";
-          return '<tr'+(x.docs.length?' class="row-warn"':'')+'><td>'+esc(x.placa)+'</td><td>'+esc(x.modelo)+'</td><td>'+esc(String(x.kmAtual))+'</td><td>'+(x.kmMes===null?"—":x.kmMes.toLocaleString("pt-BR")+" km")+'</td><td>'+x.usos+'</td><td>'+fmtBRL(x.manut)+'</td><td>'+fmtBRL(x.comb)+'</td><td>'+esc(docsTxt)+'</td></tr>';
+          return '<tr'+(x.docs.length?' class="row-warn"':'')+'><td>'+esc(x.placa)+'</td><td>'+esc(x.modelo)+'</td><td>'+esc(x.sit)+'</td><td>'+esc(String(x.kmAtual))+'</td><td>'+(x.kmMes===null?"—":x.kmMes.toLocaleString("pt-BR")+" km")+'</td><td>'+x.usos+'</td><td>'+x.diasIM+'</td><td>'+(x.disp===null?"—":x.disp+"%")+'</td><td>'+(x.manutLanc?fmtBRLFull(x.manutLanc):"—")+'</td><td>'+(x.litros?num(x.litros,1):"—")+'</td><td>'+(x.abast?fmtBRLFull(x.abast):"—")+'</td><td>'+(x.kml?num(x.kml,1):"—")+'</td><td>'+fmtBRL(x.mapa)+'</td><td>'+esc(docsTxt)+'</td></tr>';
         }).join("")+'</tbody></table></div>'+
         '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="nv-editbtn" id="garrep_csv">⬇ Exportar CSV</button></div>';
       document.getElementById("garrep_year").onchange=function(){selY=+this.value;render();};
@@ -10563,10 +10858,11 @@ function openPpssKpiDrawer(navio,metric,tipo){
       document.getElementById("garrep_all").onclick=function(){selM={};for(var i2=0;i2<12;i2++)selM[i2]=1;render();};
       body.querySelectorAll("[data-mi]").forEach(function(b){b.onclick=function(){var mi=+b.dataset.mi;if(selM[mi]){if(selMonths().length>1)delete selM[mi];}else selM[mi]=1;render();};});
       document.getElementById("garrep_csv").onclick=function(){
-        var csv="Período;"+periodLbl()+"\nPlaca;Modelo;Odômetro;Km no período;Usos;Manutenção (R$);Combustível (R$);Docs\n"+rows.map(function(x){
-          return[x.placa,x.modelo,x.kmAtual,(x.kmMes===null?"":x.kmMes),x.usos,Math.round(x.manut),Math.round(x.comb),(x.docs.length?x.docs.map(function(dd){return dd.doc+(dd.lvl==="over"?" vencido":" a vencer");}).join(", "):"ok")].join(";");
+        function dec(n,d){return n?(+n).toFixed(d).replace(".",","):"";}
+        var csv="Período;"+periodLbl()+"\nPlaca;Modelo;SIT;Odômetro;Km no período;Usos;Dias IM;Disponibilidade (%);Manutenção lançada (R$);Abastecimento (L);Abastecimento (R$);km/l;Custo mapa (R$);Docs\n"+rows.map(function(x){
+          return[x.placa,x.modelo,x.sit,x.kmAtual,(x.kmMes===null?"":x.kmMes),x.usos,x.diasIM,(x.disp===null?"":x.disp),dec(x.manutLanc,2),dec(x.litros,1),dec(x.abast,2),dec(x.kml,1),Math.round(x.mapa),(x.docs.length?x.docs.map(function(dd){return dd.doc+(dd.lvl==="over"?" vencido":" a vencer");}).join(", "):"ok")].join(";");
         }).join("\n");
-        trigDL("frota_"+selY+"_"+selMonths().map(function(m){return MONTHS[m].toLowerCase();}).join("-")+".csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+        trigDL("frota_"+selY+"_"+selMonths().map(function(m){return MONTHS[m].toLowerCase();}).join("-")+".csv","﻿"+csv,"text/csv;charset=utf-8");
       };
     }
     render();
@@ -10581,46 +10877,45 @@ function openPpssKpiDrawer(navio,metric,tipo){
   };
   function garLedHtml(r){
     var m=garEffUso(r);
-    return '<span class="fleet-led" data-rid="'+r.id+'" title="'+esc(m.lbl)+(m.st==="im"?"":" — clique para alterar")+'" style="--led-c:'+m.cor+'"></span>';
-  }
-  function garCycleUso(id){
-    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de alterar o status.","info");return;}
-    var r=vtrRows.find(function(x){return x.id===id;});
-    if(!r)return;
-    if(r.sit==="IM"){toast("Viatura IM — LED travado em vermelho até a situação mudar.","info");return;}
-    var a0=garUsoAtivo(r,dstr(new Date()));
-    if(a0.em||a0.pv){usoOpenEdit((a0.em||a0.pv).id);return;}
-    // Mudança de status só via formulário: clique no LED abre o registro de uso preenchendo a viatura.
-    openUsoModal({vid:id,date:dstr(new Date())});
+    return '<span class="fleet-led" data-rid="'+r.id+'" title="'+esc(m.lbl)+' — clique para abrir a ficha" style="--led-c:'+m.cor+'"></span>';
   }
   /* ── Registro de uso da viatura — o lançamento marca a viatura como "Em uso" (LED vermelho) no período. ── */
-  function usoLivres(x){return vtrRows.filter(function(r){if(r.existencia==="0"||(r.sit!=="P"&&r.sit!=="PO"))return false;x.vid=r.id;return !vtrUsoLog.some(function(e){return usoChoca(e,x);});});}
-  function usoOcupadas(){return vtrRows.filter(function(r){return r.existencia!=="0"&&!garIsLivre(r);});}
+  function usoLivres(x){var f=x.dataFim||x.data;return vtrRows.filter(function(r){if(r.existencia==="0"||garImRange(r,x.data,f))return false;x.vid=r.id;return !vtrUsoLog.some(function(e){return usoChoca(e,x);});});}
+  function garFillCondDl(){
+    var dl=document.getElementById("gar_cond_dl");if(!dl)return;
+    var seen={},out=[];
+    function add(n){n=String(n||"").trim();var k=n.toLowerCase();if(!n||seen[k])return;seen[k]=1;out.push(n);}
+    vtrCond.forEach(function(c){add(c.nome);});
+    vtrUsoLog.forEach(function(e){add(e.motorista);});
+    dl.innerHTML=out.map(function(n){return '<option value="'+esc(n)+'">';}).join("");
+  }
   function usoFieldsHtml(motivo){
     if(motivo==="navio")return''+
       '<div class="fld full"><label>Navio solicitante</label><input id="uso_navio" placeholder="Ex.: NHoGSampaio"></div>'+
       '<div class="fld full"><label>Militar solicitante</label><input id="uso_militar"></div>'+
-      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista"></div>';
+      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista" list="gar_cond_dl"></div>';
     if(motivo==="om")return''+
       '<div class="fld full"><label>OM solicitante</label><input id="uso_om"></div>'+
       '<div class="fld full"><label>Militar solicitante</label><input id="uso_militar"></div>'+
-      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista"></div>';
+      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista" list="gar_cond_dl"></div>';
     if(motivo==="comissao")return''+
       '<div class="fld full"><label>Destino da comissão</label><input id="uso_destino"></div>'+
       '<div class="fld full"><label>Militar/Divisão solicitante</label><input id="uso_militar"></div>'+
-      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista"></div>';
+      '<div class="fld full"><label>Motorista designado</label><input id="uso_motorista" list="gar_cond_dl"></div>';
     if(motivo==="rotina_diretor")return''+
       '<div class="fld full"><label>Período</label><select id="uso_hora"><option value="1º tempo" selected="">1° tempo</option><option value="2º tempo">2° tempo</option></select></div>'+
-      '<div class="fld full"><label>Motorista escalado (Diretor)</label><input id="uso_motorista" placeholder="Preencher"></div>';
+      '<div class="fld full"><label>Motorista escalado (Diretor)</label><input id="uso_motorista" placeholder="Preencher" list="gar_cond_dl"></div>';
     return''+ // rotina — rancho CeIMBe (período padrão 1º tempo; motorista é a lacuna a preencher)
       '<div class="fld full"><label>Período</label><select id="uso_hora"><option value="1º tempo" selected="">1° tempo</option><option value="2º tempo">2° tempo</option></select></div>'+
-      '<div class="fld full"><label>Motorista escalado (rancho CeIMBe)</label><input id="uso_motorista" placeholder="Preencher"></div>';
+      '<div class="fld full"><label>Motorista escalado (rancho CeIMBe)</label><input id="uso_motorista" placeholder="Preencher" list="gar_cond_dl"></div>';
   }
   function openUsoModal(opt){
     opt=opt||{};
     var edit=opt.edit||null;usoEditId=edit?edit.id:null;
     var bg=document.getElementById("usoBg");
     if(!bg)return;
+    garAfterUso=opt.after||null;
+    garFillCondDl();
     var acaoSel=document.getElementById("uso_acao"),vSel=document.getElementById("uso_viatura"),motivoSel=document.getElementById("uso_motivo"),motivoWrap=document.getElementById("uso_motivo_wrap");
     function hasOpt(v){return Array.prototype.some.call(vSel.options,function(o){return o.value===v;});}
     function perForm(){
@@ -10630,7 +10925,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     }
     function refreshViaturas(){
       var cur=vSel.value;
-      var lista=acaoSel.value==="tornar_disponivel"?usoOcupadas():usoLivres(perForm());
+      var lista=usoLivres(perForm());
       vSel.innerHTML=lista.length?lista.map(function(r){return '<option value="'+r.id+'">'+esc(r.placa||r.modelo)+" — "+esc(r.modelo||"")+'</option>';}).join(""):'<option value="">— nenhuma viatura nessa condição —</option>';
       if(edit&&!hasOpt(edit.vid))vSel.insertAdjacentHTML("beforeend",'<option value="'+esc(edit.vid)+'">'+esc(edit.placa||edit.modelo||"?")+(edit.modelo?" — "+esc(edit.modelo):"")+'</option>');
       if(cur&&hasOpt(cur))vSel.value=cur;
@@ -10659,14 +10954,14 @@ function openPpssKpiDrawer(navio,metric,tipo){
       document.getElementById("uso_dev_wrap").style.display=t==="multi"?"":"none";
       document.getElementById("uso_data_lbl").textContent=t==="dia"?"Data":"Início";
     }
-    function refreshAll(){motivoWrap.hidden=acaoSel.value==="tornar_disponivel";var mr2=document.getElementById("uso_motivo_row");if(mr2)mr2.style.display=motivoWrap.hidden?"none":"";document.getElementById("uso_itin_wrap").style.display=motivoWrap.hidden?"none":"";refreshViaturas();if(!motivoWrap.hidden){refreshFields();refreshPeriodo();}}
+    function refreshAll(){refreshViaturas();refreshFields();refreshPeriodo();}
     acaoSel.onchange=refreshAll;
     motivoSel.onchange=refreshFields;
     document.getElementById("uso_periodo_tipo").onchange=function(){refreshPeriodo();refreshViaturas();};
     document.getElementById("uso_data_main").onchange=refreshViaturas;
     document.getElementById("uso_data_fim").onchange=refreshViaturas;
     document.getElementById("uso_tempo").onchange=refreshViaturas;
-    acaoSel.value=edit?(edit.acao||"em_uso"):"em_uso";motivoSel.value=edit?(edit.motivo||"navio"):"navio";
+    acaoSel.value=edit?(edit.acao||"em_uso"):(opt.acao||"em_uso");motivoSel.value=edit?(edit.motivo||"navio"):"navio";
     document.getElementById("uso_periodo_tipo").value=(edit&&edit.dataFim&&edit.dataFim!==edit.data)?"multi":"dia";
     refreshAll();
     var dEl=document.getElementById("uso_data_main");
@@ -10696,7 +10991,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var cf=document.getElementById("uso_confirm");if(cf)cf.textContent=edit?"Salvar alterações":"Registrar uso";
     bg.classList.add("open");
   }
-  function closeUsoModal(){usoEditId=null;var bg=document.getElementById("usoBg");if(bg)bg.classList.remove("open");}
+  function closeUsoModal(){usoEditId=null;var bg=document.getElementById("usoBg");if(bg)bg.classList.remove("open");var cb=garAfterUso;garAfterUso=null;if(cb)cb();}
   function usoCollectPeriodo(g){
     var pt=document.getElementById("uso_periodo_tipo");
     var multi=pt&&pt.value==="multi";
@@ -10715,7 +11010,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(per.tempo==="2º tempo")return null;
     var l200=vtrRows.find(function(x){return x.existencia!=="0"&&/L200/i.test(x.modelo||"");});
     function l200Ok(ds){
-      if(!l200||l200.sit==="IM")return false;
+      if(!l200||garImOn(l200,ds))return false;
       return !vtrUsoLog.some(function(e){return e.vid===l200.id&&e.acao==="em_uso"&&e.motivo!=="rotina"&&usoCovers(e,ds)&&e.tempo!=="2º tempo";});
     }
     var d1=per.dataFim||per.data;
@@ -10733,10 +11028,20 @@ function openPpssKpiDrawer(navio,metric,tipo){
     function g(id){var el=document.getElementById(id);return el?el.value.trim():"";}
     var per=usoCollectPeriodo(g);
     if(!per)return;
+    var r=garRow(vId),ed=usoEditId?vtrUsoLog.find(function(x){return x.id===usoEditId;}):null;
+    if(usoEditId&&!ed){toast("Lançamento não encontrado.","info");closeUsoModal();return;}
+    if(!r&&!ed)return;
+    // IM no período só barra lançamento novo ou que mudou de viatura/datas (corrigir o motorista de um uso antigo segue livre).
+    if(r&&(!ed||ed.vid!==vId||ed.data!==per.data||(ed.dataFim||"")!==(per.dataFim||""))){
+      var imD=garImRange(r,per.data,per.dataFim||per.data);
+      if(imD){toast("Viatura IM em "+usoBR(imD)+" — altere a situação na ficha ou escolha outra viatura/período.","info");return;}
+    }
     if(acao==="em_uso"&&motivo!=="rotina"){
       var choque=vtrUsoLog.find(function(e){return usoChoca(e,{id:usoEditId,vid:vId,data:per.data,dataFim:per.dataFim,tempo:per.tempo});});
       if(choque){toast("Viatura já em uso de "+usoBR(choque.data)+(usoFim(choque)!==choque.data?" a "+usoBR(usoFim(choque)):"")+" ("+usoQuemE(choque)+"). Escolha outra viatura ou outro período.","info");return;}
     }
+    var cnh=garCondByNome(g("uso_motorista"));
+    if(cnh&&cnh.cnhVenc&&cnh.cnhVenc<(per.dataFim||per.data)&&!confirm("⚠ A CNH de "+cnh.nome+" vence em "+usoBR(cnh.cnhVenc)+", antes do fim deste uso.\n\nRegistrar mesmo assim?"))return;
     var conflito=garRanchoConflito(vId,acao,motivo,per);
     var justificativa="";
     if(conflito){
@@ -10744,88 +11049,112 @@ function openPpssKpiDrawer(navio,metric,tipo){
       justificativa=(prompt("Justificativa (fica registrada no histórico do lançamento):","Faina rápida, terminará antes das 10:00")||"").trim();
       if(!justificativa){toast("Empréstimo não registrado — a justificativa é obrigatória nesse caso.","info");return;}
     }
-    if(usoEditId){
-      var e=vtrUsoLog.find(function(x){return x.id===usoEditId;});
-      if(!e){toast("Lançamento não encontrado.","info");closeUsoModal();return;}
-      var preL=JSON.parse(JSON.stringify(vtrUsoLog));
-      var rv=vtrRows.find(function(x){return x.id===vId;});
+    var pre=garSnap();
+    var itin=Array.prototype.map.call(document.querySelectorAll("#uso_itin_dest .uso-itin-d"),function(el2){return el2.value.trim();}).filter(Boolean);
+    if(ed){
+      var e=ed;
       if(e.auto&&e.vid!==vId)e.vidFixo=true;
-      e.vid=vId;if(rv){e.placa=rv.placa||"";e.modelo=rv.modelo||"";}
-      var mw=document.getElementById("uso_motivo_wrap");
-      if(mw&&!mw.hidden){
-        if(acao!=="tornar_disponivel")e.acao=acao;
-        e.motivo=motivo;
-        e.data=per.data;e.dataFim=per.dataFim;e.tempo=per.tempo;e.devolucao=per.devolucao;
-        e.navio=g("uso_navio");e.om=g("uso_om");e.destino=g("uso_destino");e.militar=g("uso_militar");e.motorista=g("uso_motorista");
-        if(document.getElementById("uso_hora"))e.hora=g("uso_hora");
-        if(justificativa)e.justificativa=justificativa;
-        e.itinOrigem=g("uso_itin_origem");
-        e.faina=g("uso_faina");
-        e.itinDest=Array.prototype.map.call(document.querySelectorAll("#uso_itin_dest .uso-itin-d"),function(el2){return el2.value.trim();}).filter(Boolean);
-      }
-      garSaveUso();garEnsureRancho();renderGarKpis();renderGarFleet();renderGarCal();
-      pushUndo("Editar lançamento de uso",async function(){vtrUsoLog=preL;garSaveUso();renderGaragem();});
+      e.vid=vId;if(r){e.placa=r.placa||"";e.modelo=r.modelo||"";}
+      e.acao=acao;e.motivo=motivo;
+      e.data=per.data;e.dataFim=per.dataFim;e.tempo=per.tempo;e.devolucao=per.devolucao;
+      e.navio=g("uso_navio");e.om=g("uso_om");e.destino=g("uso_destino");e.militar=g("uso_militar");e.motorista=g("uso_motorista");
+      if(document.getElementById("uso_hora"))e.hora=g("uso_hora");
+      if(justificativa)e.justificativa=justificativa;
+      e.itinOrigem=g("uso_itin_origem");
+      e.faina=g("uso_faina");
+      e.itinDest=itin;
+      if(e.ret&&e.ret.data&&(e.ret.data<e.data||e.ret.data>usoFim(e)))delete e.ret; // período mudou para fora do retorno registrado
+      garSaveUso();garEnsureRancho();
+      garUndo("Editar lançamento de uso",pre);
       toast("✓ Lançamento atualizado","ok");
+      renderGaragem();
       closeUsoModal();
       var lst=document.getElementById("garUsoLstBg");
       if(garUsoLstFil&&lst&&lst.classList.contains("open"))garUsoList(garUsoLstFil);
       return;
     }
-    var r=vtrRows.find(function(x){return x.id===vId;});
-    if(!r)return;
-    var preLog=JSON.parse(JSON.stringify(vtrUsoLog));
-    var lbl=VTR_USO_META[acao==="tornar_disponivel"?"disponivel":(acao==="previsao"?"saida_prevista":"em_uso")].lbl;
-    auditPushOne("vtr_tbl",r.id,"Uso: "+lbl+(acao==="tornar_disponivel"?"":" — "+(USO_MOTIVO_LBL[motivo]||motivo)+" · "+usoBR(per.data)+(per.dataFim&&per.dataFim!==per.data?" a "+usoBR(per.dataFim):"")));
-    pushUndo("Uso viatura "+(r.modelo||r.placa||"")+": → "+lbl,async function(){vtrUsoLog=preLog;garSaveUso();renderGaragem();});
-    if(acao==="tornar_disponivel"){
-      var hoje=dstr(new Date()),d0=new Date();d0.setDate(d0.getDate()-1);var ontem=dstr(d0);
-      // uso iniciado hoje some; iniciado antes termina ontem
-      vtrUsoLog=vtrUsoLog.filter(function(e){
-        if(e.vid!==r.id||!usoCovers(e,hoje))return true;
-        if(e.auto&&e.motivo==="rotina"){e.cancel=true;return true;}
-        if(e.data===hoje)return false;
-        e.dataFim=ontem;return true;
-      });
-      garSaveUso();
-    }else{
-      vtrUsoLog.push({id:usoUid(),vid:r.id,placa:r.placa||"",modelo:r.modelo||"",acao:acao,motivo:motivo,data:per.data,dataFim:per.dataFim,tempo:per.tempo,devolucao:per.devolucao,hora:g("uso_hora"),justificativa:justificativa,navio:g("uso_navio"),om:g("uso_om"),destino:g("uso_destino"),militar:g("uso_militar"),motorista:g("uso_motorista"),faina:g("uso_faina"),itinOrigem:g("uso_itin_origem"),itinDest:Array.prototype.map.call(document.querySelectorAll("#uso_itin_dest .uso-itin-d"),function(el2){return el2.value.trim();}).filter(Boolean),ts:Date.now()});
-      garSaveUso();
-    }
+    var lbl=VTR_USO_META[acao==="previsao"?"saida_prevista":"em_uso"].lbl;
+    auditPushOne("vtr_tbl",r.id,"Uso: "+lbl+" — "+(USO_MOTIVO_LBL[motivo]||motivo)+" · "+usoBR(per.data)+(per.dataFim&&per.dataFim!==per.data?" a "+usoBR(per.dataFim):""));
+    vtrUsoLog.push({id:usoUid(),vid:r.id,placa:r.placa||"",modelo:r.modelo||"",acao:acao,motivo:motivo,data:per.data,dataFim:per.dataFim,tempo:per.tempo,devolucao:per.devolucao,hora:g("uso_hora"),justificativa:justificativa,navio:g("uso_navio"),om:g("uso_om"),destino:g("uso_destino"),militar:g("uso_militar"),motorista:g("uso_motorista"),faina:g("uso_faina"),itinOrigem:g("uso_itin_origem"),itinDest:itin,ts:Date.now()});
+    garSaveUso();
     garEnsureRancho();
+    garUndo("Uso viatura "+garNome(r)+": → "+lbl,pre);
     toast("✓ "+lbl,"ok");
     renderGaragem();
     closeUsoModal();
+  }
+  /* Cartão da frota: estado em uma linha, alertas, e as duas ações do dia a dia direto nele —
+     trocar a situação (P/PO/IM) e o passo seguinte do uso (lançar, confirmar saída, registrar retorno). */
+  function garEstado(r,eff){
+    var hoje=garHoje();
+    if(eff.st==="im")return{cor:"var(--ink-red)",txt:"Impossibilitada"+(r.sitDesde?" desde "+usoBR(r.sitDesde)+" · "+garDiff(r.sitDesde,hoje)+"d":"")+(r.sitPrev?" · retorno previsto "+usoBR(r.sitPrev):"")};
+    if(eff.st==="em_uso")return{cor:"var(--ink-red)",txt:eff.lbl+(usoFim(eff.e)>hoje?" · até "+usoBR(usoFim(eff.e)):(eff.e.tempo&&eff.e.tempo!=="Dia todo"?" · "+eff.e.tempo:""))};
+    if(eff.st==="saida_prevista")return{cor:"var(--ink-amber)",txt:eff.lbl+(eff.e.acao==="em_uso"&&eff.e.tempo?" · "+eff.e.tempo:"")};
+    return{cor:"var(--ink-teal)",txt:"Disponível"};
+  }
+  function garUsoAcaoBtn(eff){
+    if(eff.st==="im")return"";
+    if(eff.st==="em_uso")return '<button type="button" class="gar-act pri" data-act="ret">↩ Registrar retorno</button>';
+    if(eff.st==="saida_prevista"&&eff.e.acao==="previsao")return '<button type="button" class="gar-act pri" data-act="saida">▶ Confirmar saída</button>';
+    return '<button type="button" class="gar-act pri" data-act="uso">+ Lançar uso</button>';
+  }
+  function garSegHtml(r,cls){
+    return '<span class="'+cls+'">'+["P","PO","IM"].map(function(s){
+      return '<button type="button" data-sit="'+s+'"'+(r.sit===s?' class="on"':'')+' style="--sg-c:'+garSitColor(s)+'" title="'+(r.sit===s?"Situação atual: ":"Alterar situação para ")+SIT_LBL[s]+'">'+s+'</button>';
+    }).join("")+'</span>';
   }
   function renderGarFleet(){
     var el=document.getElementById("gar_fleet");
     if(!el)return;
     var frota=vtrRows.filter(function(r){return r.existencia!=="0"&&garMatch(r);});
     if(!frota.length){el.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic;grid-column:1/-1">Nenhuma viatura com os filtros atuais.</div>';return;}
+    var ano=new Date().getFullYear(),okAno=garAnoOk(ano);
     el.innerHTML=frota.map(function(r){
-      var custo=garManutTotal(r);
-      var oleo=garOleoInfo(r),docs=garDocAlerts(r);
+      var custo=garManutTotal(r),eff=garEffUso(r),est=garEstado(r,eff);
+      var oleo=garOleoInfo(r),al=garAlerts(r),os=garOsAbertas(r);
+      var lanc=garManutGasto(r.id,okAno)+garAbastSum(r.id,okAno).valor;
       var kmLine="";
       if(r.km||oleo){
         kmLine='<div class="ovw-sub">'+(r.km?('Odômetro: <b>'+esc(String(r.km))+' km</b>'):"")+
-          (oleo?((r.km?" · ":"")+"óleo: "+(oleo.faltam<=0?'<b style="color:var(--ink-red)">troca vencida ('+(-oleo.faltam).toLocaleString("pt-BR")+' km)</b>':(oleo.faltam<=500?'<b style="color:var(--ink-amber)">faltam '+oleo.faltam.toLocaleString("pt-BR")+' km</b>':"faltam "+oleo.faltam.toLocaleString("pt-BR")+" km"))):"")+'</div>';
+          (oleo&&oleo.faltam>500?((r.km?" · ":"")+"óleo: faltam "+garKmFmt(oleo.faltam)+" km"):"")+'</div>';
       }
-      var docLine=docs.length?'<div class="ovw-sub">'+docs.map(function(d){return '<b style="color:'+(d.lvl==="over"?"var(--ink-red)":"var(--ink-amber)")+'">'+d.doc+(d.lvl==="over"?" vencido":" vence em "+d.dias+"d")+'</b>';}).join(" · ")+'</div>':"";
+      var alLine=al.length?'<div class="ovw-sub">'+al.map(function(a){return '<b style="color:'+(a.lvl==="over"?"var(--ink-red)":"var(--ink-amber)")+'">⚠ '+esc(a.txt)+'</b>';}).join(" · ")+'</div>':"";
+      var osLine=os.length?'<div class="ovw-sub">🛠 '+(os.length===1?"OS aberta: "+esc(os[0].desc||MAN_TIPO[os[0].tipo]||"manutenção"):os.length+" OS abertas")+'</div>':"";
+      var motLine=(r.sit==="IM"||r.sit==="PO")&&r.sitMotivo?'<div class="ovw-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+esc(r.sitMotivo)+'">'+(r.sit==="IM"?"Motivo: ":"Restrição: ")+esc(r.sitMotivo)+'</div>':"";
       return '<div class="ovw-card" data-rid="'+r.id+'" style="position:relative">'+
         garLedHtml(r)+
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding-left:22px"><h5 style="margin:0">'+esc(r.modelo||"—")+'</h5><span class="sit-badge" style="background:'+garSitColor(r.sit)+'">'+esc(r.sit||"?")+'</span></div>'+
         '<div style="font-size:var(--fs-data);font-weight:600;color:var(--text2)">'+esc(r.placa||"Sem placa")+'</div>'+
+        '<div class="gar-state" style="color:'+est.cor+'">'+esc(est.txt)+'</div>'+
+        motLine+
         '<div class="ovw-sub">Ano '+esc(r.ano||"—")+' · Tipo '+esc(r.tipo||"—")+' · Prioridade '+esc(r.prioridade||"—")+'</div>'+
-        '<div class="ovw-sub">Custo: manut. <b>'+fmtBRL(custo)+'</b>'+(moneyVal(r.custoComb)?' + comb. <b>'+fmtBRL(moneyVal(r.custoComb))+'</b>':"")+(r.seguroValor?' · Seguro '+esc(r.seguroValor):"")+'</div>'+
-        kmLine+docLine+
+        '<div class="ovw-sub">Custo: manut. <b>'+fmtBRL(custo)+'</b>'+(moneyVal(r.custoComb)?' + comb. <b>'+fmtBRL(moneyVal(r.custoComb))+'</b>':"")+(lanc?' · lançado em '+ano+': <b>'+fmtBRL(lanc)+'</b>':"")+(r.seguroValor?' · Seguro '+esc(r.seguroValor):"")+'</div>'+
+        kmLine+alLine+osLine+
         (r.obs?'<div class="ovw-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+esc(r.obs)+'">'+esc(r.obs)+'</div>':"")+
+        '<div class="gar-acts">'+garSegHtml(r,"gar-miniseg")+garUsoAcaoBtn(eff)+'</div>'+
       '</div>';
     }).join("");
-    el.querySelectorAll(".fleet-led").forEach(function(led){
-      led.onclick=function(e){e.stopPropagation();garCycleUso(led.dataset.rid);};
-    });
-    el.querySelectorAll(".ovw-card").forEach(function(card){
-      card.onclick=function(){var r=vtrRows.find(function(x){return x.id===card.dataset.rid;});if(r)openDetailDrawer("vtr_tbl",r,vtrCols);};
-    });
+    el.onclick=function(ev){
+      var card=ev.target.closest&&ev.target.closest(".ovw-card[data-rid]");
+      if(!card)return;
+      var id=card.dataset.rid,b=ev.target.closest("[data-act],[data-sit]");
+      if(!b){garFicha(id);return;}
+      if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de alterar a viatura.","info");return;}
+      if(b.dataset.sit){garFicha(id,"painel",{type:"sit",para:b.dataset.sit});return;}
+      var eff=garEffUso(garRow(id));
+      if(b.dataset.act==="uso")openUsoModal({vid:id,date:garHoje()});
+      else if(eff.e)garFicha(id,"painel",{type:b.dataset.act,id:eff.e.id});
+    };
+  }
+  function garBars(pairs,fmt){
+    if(!pairs.length)return '<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic;padding:8px 0">Sem dados.</div>';
+    var max=Math.max.apply(null,pairs.map(function(p){return p.v;}))||1;
+    return '<div>'+pairs.map(function(p,i){
+      return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:var(--fs-data)">'+
+        '<span style="width:120px;flex:none;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.k)+'</span>'+
+        '<div style="flex:1;background:var(--c-100);border-radius:99px;height:14px;overflow:hidden"><div style="width:'+Math.round(p.v/max*100)+'%;height:100%;background:'+CHART_PALETTE[i%CHART_PALETTE.length]+'"></div></div>'+
+        '<b style="flex:none;min-width:58px;text-align:right">'+esc(fmt(p.v))+'</b></div>';
+    }).join("")+'</div>';
   }
   function renderGarStats(){
     var el=document.getElementById("gar_stats");
@@ -10834,8 +11163,515 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var porSit=["P","PO","IM"].map(function(s){return{k:s,v:frota.filter(function(r){return r.sit===s;}).length};}).filter(function(p){return p.v;});
     var custos=frota.map(function(r){return{k:r.placa||r.modelo||"?",v:Math.round(garCustoTotal(r)/1000)};}).filter(function(p){return p.v;}).sort(function(a,b){return b.v-a.v;}).slice(0,8);
     var totalCusto=frota.reduce(function(a,r){return a+garCustoTotal(r);},0);
+    var now=new Date(),y=now.getFullYear(),m=now.getMonth(),pm=y+"-"+String(m+1).padStart(2,"0"),dim=new Date(y,m+1,0).getDate();
+    var usoDias=frota.map(function(r){
+      var n=0,lg=vtrUsoLog.filter(function(e){return e.vid===r.id&&e.acao==="em_uso"&&!e.cancel;});
+      for(var d=1;d<=dim;d++){var ds=pm+"-"+String(d).padStart(2,"0");if(lg.some(function(e){return usoCovers(e,ds);}))n++;}
+      return{k:r.placa||r.modelo||"?",v:n};
+    }).filter(function(p){return p.v;}).sort(function(a,b){return b.v-a.v;}).slice(0,8);
+    var okAno=garAnoOk(y);
+    var lanc=frota.map(function(r){return{k:r.placa||r.modelo||"?",v:garManutGasto(r.id,okAno)+garAbastSum(r.id,okAno).valor};}).filter(function(p){return p.v;}).sort(function(a,b){return b.v-a.v;}).slice(0,8);
+    var totLanc=lanc.reduce(function(a,p){return a+p.v;},0);
     el.innerHTML='<div class="stats-card"><h4>Custo por viatura: manutenção + combustível (R$ mil) — total '+fmtBRL(totalCusto)+'</h4>'+svgBarChart(custos)+'</div>'+
-      '<div class="stats-card"><h4>Situação da frota</h4>'+svgDonutChart(porSit)+'</div>';
+      '<div class="stats-card"><h4>Situação da frota</h4>'+svgDonutChart(porSit)+'</div>'+
+      '<div class="stats-card"><h4>Dias com uso em '+ML[m]+' (por viatura)</h4>'+garBars(usoDias,function(v){return v+(v===1?" dia":" dias");})+'</div>'+
+      (lanc.length?'<div class="stats-card"><h4>Lançado em '+y+': manutenções + abastecimentos — total '+fmtBRLFull(totLanc)+'</h4>'+garBars(lanc,fmtBRL)+'</div>':'');
+  }
+  /* ══════════ Ficha da viatura ══════════
+     Um só lugar para tudo o que muda numa viatura: situação (P/PO/IM), uso do dia (saída, retorno, previsão),
+     odômetro, manutenções, abastecimentos, cadastro/documentos e histórico. Formulários abrem dentro da ficha. */
+  var GAR_TABS=[["painel","Situação e uso"],["manut","Manutenção"],["abast","Abastecimento"],["cadastro","Cadastro e documentos"],["hist","Histórico"]];
+  var GAR_DATE_KEYS={crlvVenc:1,seguroVenc:1,vistoriaVenc:1};
+  var COMB=["Diesel S10","Diesel S500","Gasolina","Etanol"];
+  var CNH_CAT=["A","B","AB","C","AC","D","AD","E","AE"];
+  var garCondEdit=null;
+  function garV(id){var el=document.getElementById(id);return el?String(el.value).trim():"";}
+  function garN(id){var v=parseFloat(garV(id).replace(",","."));return isNaN(v)?0:v;}
+  function garOpts(o,sel){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+o[k]+'</option>';}).join("");}
+  function garChipTabs(list,cur,attr){
+    return '<div class="gar-tabs">'+list.map(function(t){
+      return '<button type="button" class="chip-btn'+(t[0]===cur?' active" style="background:var(--c-blue);border-color:var(--c-blue)':'')+'" '+attr+'="'+t[0]+'">'+t[1]+'</button>';
+    }).join("")+'</div>';
+  }
+  function garUsoPer(e){return usoBR(e.data)+((e.dataFim&&e.dataFim!==e.data)?" – "+usoBR(e.dataFim):(e.tempo?" · "+e.tempo:""));}
+  function garNewRow(){return{id:genUid("vt"),om:"CHN-4",tipo:"",dotacao:"",existencia:"1",niv:"",modelo:"",ano:"",placa:"",sit:"",prioridade:"",km:"",kmProxOleo:"",seguroValor:"",seguroVenc:"",crlvVenc:"",vistoriaVenc:"",manutPrev:"",manutP:"",manutPO:"",manutExtras:"",custoComb:"",obs:""};}
+  function garFichaOpen(){var bg=document.getElementById("garFichaBg");return !!(bg&&bg.classList.contains("open"));}
+  function garFicha(vid,tab,form){
+    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de abrir a ficha da viatura.","info");return;}
+    if(!garRow(vid))return;
+    garFichaSt={vid:vid,tab:tab||"painel",form:form||null,histF:"",draft:null};
+    garFillCondDl();
+    ensureModal("garFichaBg","Ficha da viatura").classList.add("open");
+    garFichaPaint();
+  }
+  function garNovaViatura(){
+    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de cadastrar outra viatura.","info");return;}
+    var r=garNewRow();
+    vtrCols.forEach(function(c){if(r[c.key]===undefined)r[c.key]="";});
+    garFichaSt={vid:r.id,tab:"cadastro",form:null,histF:"",draft:r};
+    ensureModal("garFichaBg","Nova viatura").classList.add("open");
+    garFichaPaint();
+  }
+  function garFichaPaint(){
+    if(!garFichaOpen())return;
+    var bg=document.getElementById("garFichaBg"),dr=garFichaSt.draft,r=dr||garRow(garFichaSt.vid);
+    if(!r){bg.classList.remove("open");return;}
+    bg.querySelector(".mh h3").textContent=dr?"Nova viatura":"Ficha — "+garNome(r)+(r.placa&&r.modelo?" · "+r.placa:"");
+    var body=bg.querySelector(".mbody"),nOs=garOsAbertas(r).length;
+    body.innerHTML=(dr?'':garChipTabs(GAR_TABS.map(function(t){return[t[0],t[1]+(t[0]==="manut"&&nOs?" ("+nOs+")":"")];}),garFichaSt.tab,"data-gtab"))+'<div id="garficha_c"></div>';
+    body.querySelectorAll("[data-gtab]").forEach(function(b){b.onclick=function(){garFichaSt.tab=b.dataset.gtab;garFichaSt.form=null;garFichaPaint();};});
+    ({painel:garFichaPainel,manut:garFichaManut,abast:garFichaAbast,cadastro:garFichaCad,hist:garFichaHist})[dr?"cadastro":garFichaSt.tab](r,document.getElementById("garficha_c"));
+    var fm=body.querySelector(".gar-form");
+    if(fm&&fm.scrollIntoView)fm.scrollIntoView({block:"nearest"});
+  }
+  function garFormOff(){garFichaSt.form=null;garFichaPaint();}
+  function garFormOn(f){garFichaSt.form=f;garFichaPaint();}
+  // Depois de gravar: repinta a aba e a ficha (que segue aberta, já sem o formulário).
+  function garDone(msg){garFichaSt.form=null;renderGaragem();garFichaPaint();if(msg)toast(msg,"ok");}
+  function garOn(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+  function garFormFoot(idp,okLbl){return '<div class="gar-acts" style="justify-content:flex-end"><button type="button" class="gar-act" id="'+idp+'_cancel">Cancelar</button><button type="button" class="gar-act pri" id="'+idp+'_ok">'+okLbl+'</button></div>';}
+
+  /* ── Aba "Situação e uso" ── */
+  function garFichaPainel(r,c){
+    var hoje=garHoje(),eff=garEffUso(r),est=garEstado(r,eff),f=garFichaSt.form,al=garAlerts(r),e=eff.e,html="";
+    if(f&&f.type==="sit")html+=garSitFormHtml(r,f);
+    else if(f&&(f.type==="ret"||f.type==="saida"))html+=garRetFormHtml(r,f);
+    else if(f&&f.type==="km")html+=garKmFormHtml(r);
+    if(al.length)html+='<div class="gar-alerts">'+al.map(function(a){return '<button type="button" class="gar-alert" data-tab="'+a.tab+'" style="--al-c:'+garAlertCor(a.lvl)+'">'+esc(a.txt)+'</button>';}).join("")+'</div>';
+    html+='<div class="gar-cols"><div class="gar-box"><h4>Situação de manutenção</h4>'+garSegHtml(r,"gar-seg")+
+      '<div class="gar-state" style="color:'+(r.sit==="IM"?"var(--ink-red)":r.sit==="PO"?"var(--ink-teal)":r.sit==="P"?"var(--ink-blue)":"var(--text3)")+'">'+(r.sit?esc(SIT_LBL[r.sit]||r.sit):"Situação não informada — escolha acima")+(r.sitDesde?" desde "+usoBR(r.sitDesde)+" ("+garDiff(r.sitDesde,hoje)+"d)":"")+'</div>'+
+      (r.sitMotivo?'<div class="gar-sub">'+(r.sit==="IM"?"Motivo: ":r.sit==="PO"?"Restrição: ":"Obs.: ")+esc(r.sitMotivo)+'</div>':"")+
+      (r.sit==="IM"?'<div class="gar-sub">Previsão de retorno: <b>'+(r.sitPrev?usoBR(r.sitPrev):"não informada")+'</b></div>':"")+
+      (r.sit&&!r.sitDesde?'<div class="gar-sub" style="font-style:italic">Sem data registrada — use “Corrigir” para informar desde quando.</div>':"")+
+      (r.sit?'<div class="gar-acts"><button type="button" class="gar-act" id="garf_sitfix">✎ Corrigir data / motivo / previsão</button></div>':"")+'</div>';
+    var acts="";
+    if(eff.st==="im")acts='<div class="gar-sub">Viatura IM não recebe lançamento de uso'+(r.sitPrev&&r.sitPrev>hoje?" antes de "+usoBR(r.sitPrev):"")+'. Troque a situação ao lado quando ela voltar a operar.</div>';
+    else{
+      if(eff.st==="em_uso")acts+='<button type="button" class="gar-act pri" data-pa="ret">↩ Registrar retorno</button>';
+      if(eff.st==="saida_prevista"&&e.acao==="previsao")acts+='<button type="button" class="gar-act pri" data-pa="saida">▶ Confirmar saída</button><button type="button" class="gar-act" data-pa="cancel">✕ Cancelar previsão</button>';
+      if(e)acts+='<button type="button" class="gar-act" data-pa="edit">✎ Editar lançamento</button>';
+      acts='<div class="gar-acts">'+acts+'<button type="button" class="gar-act'+(e?"":" pri")+'" data-pa="uso">+ Lançar uso</button><button type="button" class="gar-act" data-pa="prev">+ Registrar previsão</button></div>';
+    }
+    html+='<div class="gar-box"><h4>Disponibilidade agora</h4><div style="display:flex;align-items:center;gap:8px"><span style="width:13px;height:13px;border-radius:50%;flex:none;background:'+eff.cor+';box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span><b style="font-size:var(--fs-sm);color:'+est.cor+'">'+esc(est.txt)+'</b></div>'+
+      (e?'<div class="gar-sub">'+esc(garUsoPer(e))+' · '+esc(USO_MOTIVO_LBL[e.motivo]||"")+(e.motorista?" · Motorista: "+esc(e.motorista):" · motorista não informado")+(e.faina?" · "+esc(e.faina):"")+'</div>':"")+acts+'</div></div>';
+    var oleo=garOleoInfo(r),now=new Date(),kmMes=garMonthKm(r,now.getFullYear(),now.getMonth()),cons=garConsumo(r.id);
+    html+='<div class="gar-cols"><div class="gar-box"><h4>Odômetro</h4><div style="font-size:20px;font-weight:800;line-height:1.1">'+(r.km?esc(String(r.km))+" km":"—")+'</div>'+
+      '<div class="gar-sub">'+([kmMes!==null?"No mês: "+garKmFmt(kmMes)+" km":"",oleo?(oleo.faltam<=0?"Troca de óleo vencida há "+garKmFmt(-oleo.faltam)+" km":"Próxima troca de óleo em "+garKmFmt(oleo.faltam)+" km"):"",cons?"Consumo médio: "+cons.toFixed(1).replace(".",",")+" km/l":""].filter(Boolean).join(" · ")||"Sem leituras suficientes para os indicadores.")+'</div>'+
+      '<div class="gar-acts"><button type="button" class="gar-act" data-pa="km">Atualizar leitura</button></div></div>';
+    var prox=vtrUsoLog.filter(function(x){return x.vid===r.id&&!x.cancel&&!(x.auto&&x.motivo==="rotina")&&usoFim(x)>=hoje&&!(x.ret&&x.ret.data<=hoje);}).sort(function(a,b){return(a.data||"").localeCompare(b.data||"");});
+    var nRancho=vtrUsoLog.filter(function(x){return x.vid===r.id&&!x.cancel&&x.auto&&x.motivo==="rotina"&&x.data>=hoje;}).length;
+    html+='<div class="gar-box"><h4>Próximos usos</h4>'+
+      (prox.length?prox.slice(0,6).map(function(x){return '<div class="gar-kv"><span>'+esc(garUsoPer(x))+'</span><b>'+esc((USO_ACAO_LBL[x.acao]||"")+" — "+usoQuemE(x))+' <button type="button" class="gar-act" data-ue="'+x.id+'" title="Editar lançamento">✎</button></b></div>';}).join("")+(prox.length>6?'<div class="gar-sub">+'+(prox.length-6)+' no calendário</div>':""):'<div class="gar-sub" style="font-style:italic">Nenhum uso agendado.</div>')+
+      (nRancho?'<div class="gar-sub">Rancho CeIMBe automático: '+nRancho+' dia(s) útil(eis) até o fim do ano.</div>':"")+'</div></div>';
+    c.innerHTML=html;
+    c.querySelectorAll(".gar-alert").forEach(function(b){b.onclick=function(){garFichaSt.tab=b.dataset.tab;garFichaSt.form=null;garFichaPaint();};});
+    c.querySelectorAll(".gar-seg [data-sit]").forEach(function(b){b.onclick=function(){garFormOn({type:"sit",para:b.dataset.sit});};});
+    garOn("garf_sitfix",function(){garFormOn({type:"sit",para:r.sit});});
+    c.querySelectorAll("[data-pa]").forEach(function(b){b.onclick=function(){garPainelAct(r,b.dataset.pa,e);};});
+    c.querySelectorAll("[data-ue]").forEach(function(b){b.onclick=function(){var x=vtrUsoLog.find(function(u){return u.id===b.dataset.ue;});if(x)garUsoFromFicha({edit:x});};});
+    if(f){
+      garOn("gsf_cancel",garFormOff);garOn("gsf_ok",function(){garSitSubmit(r,f);});
+      garOn("grf_cancel",garFormOff);garOn("grf_ok",function(){garRetSubmit(r,f);});
+      garOn("gkf_cancel",garFormOff);garOn("gkf_ok",function(){garKmSubmit(r);});
+    }
+  }
+  // O formulário de uso é o modal de sempre: a ficha fecha e reabre quando ele termina.
+  function garUsoFromFicha(opt){
+    var vid=garFichaSt.vid,bg=document.getElementById("garFichaBg");
+    if(bg)bg.classList.remove("open");
+    opt.after=function(){if(garRow(vid))garFicha(vid,"painel");};
+    openUsoModal(opt);
+  }
+  function garPainelAct(r,a,e){
+    if(a==="ret"||a==="saida")garFormOn({type:a,id:e.id});
+    else if(a==="km")garFormOn({type:"km"});
+    else if(a==="edit")garUsoFromFicha({edit:e});
+    else if(a==="uso")garUsoFromFicha({vid:r.id,date:garHoje()});
+    else if(a==="prev")garUsoFromFicha({vid:r.id,date:garHoje(),acao:"previsao"});
+    else if(a==="cancel"){
+      if(!confirm("Cancelar a previsão de uso de "+usoBR(e.data)+" ("+usoQuemE(e)+")?"))return;
+      var pre=garSnap();
+      vtrUsoLog=vtrUsoLog.filter(function(x){return x.id!==e.id;});
+      garSaveUso();garEnsureRancho();
+      garUndo("Cancelar previsão de uso",pre);garDone("Previsão cancelada.");
+    }
+  }
+  /* Troca (ou correção) da situação: data, motivo e, na IM, previsão de retorno. */
+  function garSitFormHtml(r,f){
+    var para=f.para,de=r.sit||"",same=para===de,hoje=garHoje(),min=garSitMin(r,para),osAb=garOsAbertas(r).length;
+    return '<div class="gar-form"><h4>'+(same?"Corrigir situação "+para+" — "+SIT_LBL[para]:"Alterar situação: "+(de||"—")+" → "+para+" ("+SIT_LBL[para]+")")+'</h4><div class="mgrid">'+
+      '<div class="fld"><label>'+(same?"Nesta situação desde":"A partir de")+'</label><input type="date" id="gsf_data" value="'+(same?(r.sitDesde||hoje):hoje)+'" max="'+hoje+'"'+(min?' min="'+min+'"':'')+'></div>'+
+      (para==="IM"?'<div class="fld"><label>Previsão de retorno (opcional)</label><input type="date" id="gsf_prev" value="'+(same?(r.sitPrev||""):"")+'"></div>':'<div></div>')+
+      '<div class="fld full"><label>'+(para==="IM"?"Motivo da impossibilidade":para==="PO"?"Restrição":"Observação (opcional)")+'</label><input id="gsf_motivo" value="'+esc(same?(r.sitMotivo||""):"")+'" placeholder="'+(para==="IM"?"Ex.: embreagem; aguardando peça":para==="PO"?"Ex.: sem ar-condicionado; pneus no limite":"Ex.: retornou da oficina")+'"></div>'+
+      (!same&&para!=="P"?'<label class="gar-chk full"><input type="checkbox" id="gsf_os"> Abrir ordem de manutenção com este motivo</label>':'')+
+      (!same&&osAb&&(para==="P"||de==="IM")?'<label class="gar-chk full"><input type="checkbox" id="gsf_fecha" checked> Concluir '+(osAb===1?"a OS aberta":"as "+osAb+" OS abertas")+' nesta data</label>':'')+
+      '</div>'+garFormFoot("gsf",same?"Salvar correção":"Confirmar "+para)+'</div>';
+  }
+  function garSitSubmit(r,f){
+    var para=f.para,de=r.sit||"",same=para===de,hoje=garHoje(),min=garSitMin(r,para);
+    var data=garV("gsf_data"),prev=para==="IM"?garV("gsf_prev"):"",motivo=garV("gsf_motivo");
+    if(!data){toast("Informe a data.","info");return;}
+    if(data>hoje){toast("A data da situação não pode ser futura.","info");return;}
+    if(min&&data<min){toast("A data não pode ser anterior à mudança de situação precedente ("+usoBR(min)+").","info");return;}
+    if(para==="IM"&&!motivo){toast("Informe o motivo da impossibilidade.","info");return;}
+    if(prev&&prev<data){toast("A previsão de retorno não pode ser anterior à data da situação.","info");return;}
+    var elOs=document.getElementById("gsf_os"),elFe=document.getElementById("gsf_fecha");
+    var abrir=!!(elOs&&elOs.checked),fecha=!!(elFe&&elFe.checked),pre=garSnap();
+    if(fecha)garOsAbertas(r).forEach(function(m){m.status="concluida";m.dataFim=data<m.dataIni?m.dataIni:data;});
+    garSetSit(r,para,data,motivo,prev);
+    if(abrir)vtrManut.push({id:genUid("vm"),vid:r.id,tipo:"corretiva",desc:motivo||SIT_LBL[para],oficina:"",doc:"",dataIni:data,prev:prev||"",dataFim:"",km:0,custo:0,status:"aberta",ts:Date.now()});
+    if(!same)auditPush([{ts:new Date().toISOString(),scope:"vtr_tbl",rowId:r.id,action:"editado",field:"sit",before:de,after:para}]);
+    garSaveRows();garSaveSit();
+    if(abrir||fecha)garSaveMan();
+    garEnsureRancho();
+    touchLastEdit("vtr_tbl");paintLastEdit("vtr_tbl_lastedit","vtr_tbl");
+    garUndo("Situação "+garNome(r)+": "+(same?"corrigir "+para:(de||"—")+" → "+para),pre);
+    var nUso=para==="IM"?vtrUsoLog.filter(function(e){return e.vid===r.id&&!e.cancel&&!(e.auto&&e.motivo==="rotina")&&!e.ret&&usoFim(e)>=hoje&&garImRange(r,e.data>hoje?e.data:hoje,usoFim(e));}).length:0;
+    garDone(same?"✓ Situação corrigida":"✓ Situação: "+para+" — "+SIT_LBL[para]);
+    if(nUso)toast("⚠ "+nUso+" uso(s) agendado(s) para esta viatura no período de IM — reveja no calendário.","info");
+  }
+  /* Saída (previsão → em uso) e retorno (encerra o uso, com odômetro e avarias). */
+  function garRetFormHtml(r,f){
+    var e=vtrUsoLog.find(function(x){return x.id===f.id;}),hoje=garHoje(),kmAt=garNum(r.km);
+    if(!e)return"";
+    if(f.type==="saida")return '<div class="gar-form"><h4>Confirmar saída — '+esc(usoQuemE(e))+' ('+esc(garUsoPer(e))+')</h4><div class="mgrid">'+
+      '<div class="fld"><label>Motorista</label><input id="grf_mot" list="gar_cond_dl" value="'+esc(e.motorista||"")+'"></div>'+
+      '<div class="fld"><label>Odômetro na saída (km)</label><input type="number" min="0" step="1" id="grf_kms" value="'+(isNaN(kmAt)?"":kmAt)+'"></div>'+
+      '</div><div class="gar-sub">A previsão vira “Em uso” no mesmo período.</div>'+garFormFoot("grf","Confirmar saída")+'</div>';
+    var fim=usoFim(e);
+    return '<div class="gar-form"><h4>Registrar retorno — '+esc(usoQuemE(e))+' ('+esc(garUsoPer(e))+')</h4><div class="mgrid">'+
+      '<div class="fld"><label>Data do retorno</label><input type="date" id="grf_data" value="'+(fim<hoje?fim:hoje)+'" min="'+e.data+'" max="'+hoje+'"></div><div></div>'+
+      '<div class="fld"><label>Odômetro na saída (km)</label><input type="number" min="0" step="1" id="grf_kms" value="'+(e.kmSaida||(isNaN(kmAt)?"":kmAt))+'"></div>'+
+      '<div class="fld"><label>Odômetro no retorno (km)</label><input type="number" min="0" step="1" id="grf_kmr"></div>'+
+      '<div class="fld full"><label>Observações / avarias (opcional)</label><input id="grf_obs" placeholder="Ex.: voltou com pneu furado"></div>'+
+      '<label class="gar-chk full"><input type="checkbox" id="grf_avaria"> Voltou com avaria — alterar a situação em seguida</label>'+
+      '</div><div class="gar-sub">O uso é encerrado na data do retorno e a viatura volta a ficar disponível. O odômetro do retorno atualiza a ficha.</div>'+garFormFoot("grf","Registrar retorno")+'</div>';
+  }
+  function garRetSubmit(r,f){
+    var e=vtrUsoLog.find(function(x){return x.id===f.id;}),hoje=garHoje(),pre;
+    if(!e){garFormOff();return;}
+    if(f.type==="saida"){
+      var choque=e.motivo!=="rotina"?vtrUsoLog.find(function(o){return usoChoca(o,{id:e.id,vid:e.vid,data:e.data,dataFim:e.dataFim,tempo:e.tempo});}):null;
+      if(choque){toast("Viatura já em uso de "+usoBR(choque.data)+" ("+usoQuemE(choque)+") — ajuste o período antes de confirmar a saída.","info");return;}
+      var imD=garImRange(r,e.data,usoFim(e));
+      if(imD){toast("Viatura IM em "+usoBR(imD)+" — altere a situação antes de confirmar a saída.","info");return;}
+      var cnh=garCondByNome(garV("grf_mot"));
+      if(cnh&&cnh.cnhVenc&&cnh.cnhVenc<usoFim(e)&&!confirm("⚠ A CNH de "+cnh.nome+" vence em "+usoBR(cnh.cnhVenc)+", antes do fim deste uso.\n\nConfirmar a saída mesmo assim?"))return;
+      pre=garSnap();
+      e.acao="em_uso";e.motorista=garV("grf_mot");
+      var ks=Math.round(garN("grf_kms"));if(ks>0)e.kmSaida=ks;
+      garSaveUso();garEnsureRancho();
+      garUndo("Confirmar saída "+garNome(r),pre);garDone("✓ Saída confirmada — Em uso");
+      return;
+    }
+    var d=garV("grf_data"),ks2=Math.round(garN("grf_kms")),kr=Math.round(garN("grf_kmr")),elAv=document.getElementById("grf_avaria"),avaria=!!(elAv&&elAv.checked);
+    if(!d||d<e.data||d>hoje){toast("A data do retorno deve ficar entre o início do uso e hoje.","info");return;}
+    if(kr>0&&ks2>0&&kr<ks2){toast("O odômetro no retorno não pode ser menor que o da saída.","info");return;}
+    pre=garSnap();
+    e.ret={data:d,km:kr>0?kr:0,obs:garV("grf_obs"),ts:Date.now()};
+    if(ks2>0)e.kmSaida=ks2;
+    if(d!==usoFim(e)){e.dataFimPrev=e.dataFim||"";e.dataFim=d;} // devolvida antes (ou depois) do previsto: o período passa a terminar no retorno
+    var kmCh=kr>0&&garKmSet(r,d,kr);
+    garSaveUso();if(kmCh)garSaveRows();
+    garEnsureRancho();
+    garUndo("Retorno "+garNome(r),pre);
+    garDone("✓ Retorno registrado"+(kr>0&&ks2>0?" — "+garKmFmt(kr-ks2)+" km rodados":""));
+    if(avaria)garFormOn({type:"sit",para:r.sit==="PO"?"IM":"PO"});
+  }
+  function garKmFormHtml(r){
+    var hoje=garHoje(),cur=garNum(r.km);
+    return '<div class="gar-form"><h4>Atualizar odômetro</h4><div class="mgrid">'+
+      '<div class="fld"><label>Leitura (km)</label><input type="number" min="0" step="1" id="gkf_km" value="'+(isNaN(cur)?"":cur)+'"></div>'+
+      '<div class="fld"><label>Data da leitura</label><input type="date" id="gkf_data" value="'+hoje+'" max="'+hoje+'"></div>'+
+      '</div>'+garFormFoot("gkf","Salvar leitura")+'</div>';
+  }
+  function garKmSubmit(r){
+    var v=Math.round(garN("gkf_km")),d=garV("gkf_data")||garHoje(),cur=garNum(r.km);
+    if(!(v>0)){toast("Informe a leitura do odômetro.","info");return;}
+    if(d>garHoje()){toast("A data da leitura não pode ser futura.","info");return;}
+    if(!isNaN(cur)&&v<cur&&!confirm("A leitura ("+garKmFmt(v)+" km) é menor que a atual ("+garKmFmt(cur)+" km).\n\nCorrigir o odômetro mesmo assim?"))return;
+    var pre=garSnap(),antes=r.km||"";
+    garKmSet(r,d,v,true);
+    auditPush([{ts:new Date().toISOString(),scope:"vtr_tbl",rowId:r.id,action:"editado",field:"km",before:antes,after:r.km}]);
+    garSaveRows();
+    garUndo("Odômetro "+garNome(r),pre);garDone("✓ Odômetro atualizado");
+  }
+
+  /* ── Aba "Manutenção": ordens de serviço da viatura ── */
+  function garManSub(m){
+    return [MAN_TIPO[m.tipo]||"",m.dataIni?"aberta em "+usoBR(m.dataIni):"",garManAberta(m)&&m.prev?"previsão "+usoBR(m.prev):"",m.status==="concluida"&&m.dataFim?"concluída em "+usoBR(m.dataFim):"",m.oficina,m.doc,m.km?garKmFmt(m.km)+" km":"",m.custo?fmtBRLFull(m.custo):""].filter(Boolean).join(" · ");
+  }
+  function garManCor(m){return m.status==="concluida"?"var(--c-teal)":m.status==="cancelada"?"var(--text3)":(m.prev&&m.prev<garHoje()?"var(--c-red)":"var(--c-amber)");}
+  function garManDel(m,after){
+    var pre=garSnap();
+    vtrManut=vtrManut.filter(function(x){return x.id!==m.id;});
+    garSaveMan();garUndo("Excluir manutenção",pre);
+    renderGaragem();after();toast("Manutenção excluída.","ok");
+  }
+  function garFichaManut(r,c){
+    var f=garFichaSt.form,ano=new Date().getFullYear(),oleo=garOleoInfo(r),html="";
+    var lst=vtrManut.filter(function(m){return m.vid===r.id;}).sort(function(a,b){return(garManAberta(b)-garManAberta(a))||garManData(b).localeCompare(garManData(a));});
+    if(f&&f.type==="man")html+=garManFormHtml(r,f);
+    html+='<div class="dt-noterow"><div class="dt-note">Lançado em '+ano+': <b>'+fmtBRLFull(garManutGasto(r.id,garAnoOk(ano)))+'</b> · total lançado: <b>'+fmtBRLFull(garManutGasto(r.id,function(){return true;}))+'</b> · custos de manutenção do mapa (tabela): <b>'+fmtBRL(garManutTotal(r))+'</b>'+(oleo?' · próxima troca de óleo aos <b>'+esc(String(r.kmProxOleo))+' km</b>':'')+'</div>'+
+      '<div class="nv-toolbar"><button type="button" class="nv-editbtn blue" id="garm_add">+ Nova manutenção</button></div></div>';
+    html+=lst.length?lst.map(function(m){
+      return '<div class="gar-item"><div><b>'+esc(m.desc||MAN_TIPO[m.tipo]||"Manutenção")+'</b> <span class="sit-badge" style="background:'+garManCor(m)+'">'+esc(MAN_ST[m.status]||m.status||"")+'</span><small>'+esc(garManSub(m))+'</small></div>'+
+        (garManAberta(m)?'<button type="button" class="gar-act pri" data-mc="'+m.id+'">✓ Concluir</button>':'')+
+        '<button type="button" class="gar-act" data-me="'+m.id+'" title="Editar">✎</button><button type="button" class="gar-act" data-md="'+m.id+'" title="Excluir" style="color:var(--ink-red)">✕</button></div>';
+    }).join(""):'<div class="gar-sub" style="font-style:italic">Nenhuma manutenção lançada para esta viatura.</div>';
+    c.innerHTML=html;
+    function byId(id){return vtrManut.find(function(x){return x.id===id;});}
+    garOn("garm_add",function(){garFormOn({type:"man"});});
+    c.querySelectorAll("[data-mc]").forEach(function(b){b.onclick=function(){garFormOn({type:"man",id:b.dataset.mc,concluir:true});};});
+    c.querySelectorAll("[data-me]").forEach(function(b){b.onclick=function(){garFormOn({type:"man",id:b.dataset.me});};});
+    c.querySelectorAll("[data-md]").forEach(function(b){b.onclick=function(){var m=byId(b.dataset.md);if(m&&confirm("Excluir a manutenção “"+(m.desc||"")+"”?"))garManDel(m,garFormOff);};});
+    if(f&&f.type==="man"){garOn("gmf_cancel",garFormOff);garOn("gmf_ok",function(){garManSubmit(r,f);});}
+  }
+  function garManFormHtml(r,f){
+    var m=f.id?vtrManut.find(function(x){return x.id===f.id;}):null,hoje=garHoje();
+    var v=m?Object.assign({},m):{tipo:"corretiva",desc:"",oficina:"",doc:"",dataIni:hoje,prev:"",dataFim:"",km:0,custo:0,status:"aberta"};
+    if(f.concluir){v.status="concluida";if(!v.dataFim)v.dataFim=hoje;}
+    return '<div class="gar-form"><h4>'+(m?(f.concluir?"Concluir manutenção":"Editar manutenção"):"Nova manutenção")+'</h4><div class="mgrid">'+
+      '<div class="fld"><label>Tipo</label><select id="gmf_tipo">'+garOpts(MAN_TIPO,v.tipo)+'</select></div>'+
+      '<div class="fld"><label>Status</label><select id="gmf_status">'+garOpts(MAN_ST,v.status)+'</select></div>'+
+      '<div class="fld full"><label>Descrição do serviço</label><input id="gmf_desc" value="'+esc(v.desc||"")+'" placeholder="Ex.: troca do kit de embreagem"></div>'+
+      '<div class="fld"><label>Oficina / executor</label><input id="gmf_oficina" value="'+esc(v.oficina||"")+'"></div>'+
+      '<div class="fld"><label>Nº OS / NF / empenho</label><input id="gmf_doc" value="'+esc(v.doc||"")+'"></div>'+
+      '<div class="fld"><label>Abertura</label><input type="date" id="gmf_ini" value="'+(v.dataIni||"")+'"></div>'+
+      '<div class="fld"><label>Previsão de conclusão</label><input type="date" id="gmf_prev" value="'+(v.prev||"")+'"></div>'+
+      '<div class="fld"><label>Conclusão</label><input type="date" id="gmf_fim" value="'+(v.dataFim||"")+'"></div>'+
+      '<div class="fld"><label>Custo (R$)</label><input type="number" min="0" step="0.01" id="gmf_custo" value="'+(v.custo||"")+'"></div>'+
+      '<div class="fld"><label>Odômetro no serviço (km)</label><input type="number" min="0" step="1" id="gmf_km" value="'+(v.km||"")+'"></div>'+
+      '<div class="fld"><label>Próxima troca de óleo (km)</label><input type="number" min="0" step="1" id="gmf_oleo" value="'+(v.proxOleo||"")+'" placeholder="Só em troca de óleo"></div>'+
+      '</div>'+garFormFoot("gmf","Salvar manutenção")+'</div>';
+  }
+  function garManSubmit(r,f){
+    var m=f.id?vtrManut.find(function(x){return x.id===f.id;}):null;
+    var v={tipo:garV("gmf_tipo"),status:garV("gmf_status"),desc:garV("gmf_desc"),oficina:garV("gmf_oficina"),doc:garV("gmf_doc"),dataIni:garV("gmf_ini"),prev:garV("gmf_prev"),dataFim:garV("gmf_fim"),custo:garN("gmf_custo"),km:Math.round(garN("gmf_km")),proxOleo:Math.round(garN("gmf_oleo"))};
+    if(!v.desc){toast("Descreva o serviço.","info");return;}
+    if(!v.dataIni){toast("Informe a data de abertura.","info");return;}
+    if(v.status==="concluida"&&!v.dataFim)v.dataFim=garHoje();
+    if(v.status!=="concluida")v.dataFim="";
+    if(v.dataFim&&v.dataFim<v.dataIni){toast("A conclusão não pode ser anterior à abertura.","info");return;}
+    var pre=garSnap(),rowCh=false;
+    if(m)Object.assign(m,v);else vtrManut.push(Object.assign({id:genUid("vm"),vid:r.id,ts:Date.now()},v));
+    if(v.km>0&&garKmSet(r,v.dataFim||v.dataIni,v.km))rowCh=true;
+    if(v.proxOleo>0&&garNum(r.kmProxOleo)!==v.proxOleo){r.kmProxOleo=garKmFmt(v.proxOleo);rowCh=true;}
+    garSaveMan();if(rowCh)garSaveRows();
+    garUndo((m?"Editar":"Lançar")+" manutenção "+garNome(r),pre);
+    garDone("✓ Manutenção "+(m?"atualizada":"lançada"));
+    if(v.status==="concluida"&&r.sit==="IM"&&!garOsAbertas(r).length)toast("A viatura segue IM — troque a situação na aba “Situação e uso” se ela voltou a operar.","info");
+  }
+
+  /* ── Aba "Abastecimento" ── */
+  function garAbaTxt(a){return(+a.litros||0).toLocaleString("pt-BR",{maximumFractionDigits:2})+" L · "+fmtBRLFull(+a.valor||0);}
+  function garAbaDel(a,after){
+    var pre=garSnap();
+    vtrAbast=vtrAbast.filter(function(x){return x.id!==a.id;});
+    garSaveAba();garUndo("Excluir abastecimento",pre);
+    renderGaragem();after();toast("Abastecimento excluído.","ok");
+  }
+  function garFichaAbast(r,c){
+    var f=garFichaSt.form,ano=new Date().getFullYear(),html="";
+    var lst=vtrAbast.filter(function(a){return a.vid===r.id;}).sort(function(a,b){return(b.data||"").localeCompare(a.data||"")||(b.km||0)-(a.km||0);});
+    var byKm=lst.filter(function(a){return a.km>0;}).sort(function(a,b){return a.km-b.km;});
+    if(f&&f.type==="aba")html+=garAbaFormHtml(r,f);
+    var s=garAbastSum(r.id,garAnoOk(ano)),cons=garConsumo(r.id);
+    html+='<div class="dt-noterow"><div class="dt-note">Em '+ano+': <b>'+s.litros.toLocaleString("pt-BR",{maximumFractionDigits:1})+' L</b> · <b>'+fmtBRLFull(s.valor)+'</b> · '+(cons?'consumo médio: <b>'+cons.toFixed(1).replace(".",",")+' km/l</b>':'o consumo médio aparece a partir do 2º abastecimento com odômetro')+(moneyVal(r.custoComb)?' · acumulado antigo da tabela: <b>'+fmtBRL(moneyVal(r.custoComb))+'</b>':'')+'</div>'+
+      '<div class="nv-toolbar"><button type="button" class="nv-editbtn blue" id="gara_add">+ Novo abastecimento</button></div></div>';
+    html+=lst.length?lst.map(function(a){
+      var i=byKm.indexOf(a),ant=i>0?byKm[i-1]:null,kml=(ant&&a.litros>0&&a.km>ant.km)?(a.km-ant.km)/a.litros:null;
+      return '<div class="gar-item"><div><b>'+usoBR(a.data)+' — '+garAbaTxt(a)+'</b><small>'+esc([a.comb,a.km?garKmFmt(a.km)+" km":"",kml?kml.toFixed(1).replace(".",",")+" km/l":"",a.local,a.motorista?"Motorista: "+a.motorista:"",a.obs].filter(Boolean).join(" · "))+'</small></div>'+
+        '<button type="button" class="gar-act" data-ae="'+a.id+'" title="Editar">✎</button><button type="button" class="gar-act" data-ad="'+a.id+'" title="Excluir" style="color:var(--ink-red)">✕</button></div>';
+    }).join(""):'<div class="gar-sub" style="font-style:italic">Nenhum abastecimento lançado para esta viatura.</div>';
+    c.innerHTML=html;
+    function byId(id){return vtrAbast.find(function(x){return x.id===id;});}
+    garOn("gara_add",function(){garFormOn({type:"aba"});});
+    c.querySelectorAll("[data-ae]").forEach(function(b){b.onclick=function(){garFormOn({type:"aba",id:b.dataset.ae});};});
+    c.querySelectorAll("[data-ad]").forEach(function(b){b.onclick=function(){var a=byId(b.dataset.ad);if(a&&confirm("Excluir o abastecimento de "+usoBR(a.data)+" ("+garAbaTxt(a)+")?"))garAbaDel(a,garFormOff);};});
+    if(f&&f.type==="aba"){garOn("gaf_cancel",garFormOff);garOn("gaf_ok",function(){garAbaSubmit(r,f);});}
+  }
+  function garAbaFormHtml(r,f){
+    var a=f.id?vtrAbast.find(function(x){return x.id===f.id;}):null,hoje=garHoje();
+    var ult=vtrAbast.filter(function(x){return x.vid===r.id;}).sort(function(x,y){return(y.data||"").localeCompare(x.data||"");})[0];
+    var v=a?Object.assign({},a):{data:hoje,km:0,litros:0,valor:0,comb:ult?ult.comb:COMB[0],local:ult?ult.local:"",motorista:"",obs:""};
+    var locais={};vtrAbast.forEach(function(x){if(x.local)locais[x.local]=1;});
+    return '<div class="gar-form"><h4>'+(a?"Editar abastecimento":"Novo abastecimento")+'</h4><div class="mgrid">'+
+      '<div class="fld"><label>Data</label><input type="date" id="gaf_data" value="'+(v.data||"")+'" max="'+hoje+'"></div>'+
+      '<div class="fld"><label>Odômetro (km)</label><input type="number" min="0" step="1" id="gaf_km" value="'+(v.km||"")+'"></div>'+
+      '<div class="fld"><label>Litros</label><input type="number" min="0" step="0.01" id="gaf_litros" value="'+(v.litros||"")+'"></div>'+
+      '<div class="fld"><label>Valor total (R$)</label><input type="number" min="0" step="0.01" id="gaf_valor" value="'+(v.valor||"")+'"></div>'+
+      '<div class="fld"><label>Combustível</label><select id="gaf_comb">'+COMB.concat(v.comb&&COMB.indexOf(v.comb)<0?[v.comb]:[]).map(function(x){return '<option'+(x===v.comb?" selected":"")+'>'+esc(x)+'</option>';}).join("")+'</select></div>'+
+      '<div class="fld"><label>Local / posto</label><input id="gaf_local" list="gar_loc_dl" value="'+esc(v.local||"")+'" placeholder="Ex.: CeIMBe"><datalist id="gar_loc_dl">'+Object.keys(locais).map(function(x){return '<option value="'+esc(x)+'">';}).join("")+'</datalist></div>'+
+      '<div class="fld"><label>Motorista</label><input id="gaf_mot" list="gar_cond_dl" value="'+esc(v.motorista||"")+'"></div>'+
+      '<div class="fld"><label>Observações</label><input id="gaf_obs" value="'+esc(v.obs||"")+'"></div>'+
+      '</div>'+garFormFoot("gaf","Salvar abastecimento")+'</div>';
+  }
+  function garAbaSubmit(r,f){
+    var a=f.id?vtrAbast.find(function(x){return x.id===f.id;}):null;
+    var v={data:garV("gaf_data"),km:Math.round(garN("gaf_km")),litros:garN("gaf_litros"),valor:garN("gaf_valor"),comb:garV("gaf_comb"),local:garV("gaf_local"),motorista:garV("gaf_mot"),obs:garV("gaf_obs")};
+    if(!v.data||v.data>garHoje()){toast("Informe a data do abastecimento (não pode ser futura).","info");return;}
+    if(!(v.litros>0)){toast("Informe os litros abastecidos.","info");return;}
+    var pre=garSnap();
+    if(a)Object.assign(a,v);else vtrAbast.push(Object.assign({id:genUid("va"),vid:r.id,ts:Date.now()},v));
+    var kmCh=v.km>0&&garKmSet(r,v.data,v.km);
+    garSaveAba();if(kmCh)garSaveRows();
+    garUndo((a?"Editar":"Lançar")+" abastecimento "+garNome(r),pre);
+    garDone("✓ Abastecimento "+(a?"atualizado":"lançado"));
+  }
+
+  /* ── Aba "Cadastro e documentos": todos os campos da tabela, sem precisar abrir a edição da tabela ── */
+  function garFichaCad(r,c){
+    var dr=garFichaSt.draft,cols=vtrCols.filter(function(col){return col.key!=="sit"&&(r[col.key]==null||typeof r[col.key]!=="object");});
+    c.innerHTML='<div class="dt-note">'+(dr?"Preencha ao menos o modelo ou a placa. Depois de salvar, defina a situação (P/PO/IM) na aba “Situação e uso”.":"A situação (P/PO/IM) é trocada na aba “Situação e uso”.")+' Vencimentos no formato dd/mm/aaaa — o alerta acende 30 dias antes.</div><div class="mgrid">'+
+      cols.map(function(col){
+        var v=r[col.key]==null?"":String(r[col.key]),id="gcf_"+col.key;
+        if(col.type==="choice"&&col.options)return '<div class="fld"><label>'+esc(col.title)+'</label><select id="'+id+'"><option value=""></option>'+col.options.map(function(o){return '<option'+(o===v?" selected":"")+'>'+esc(o)+'</option>';}).join("")+'</select></div>';
+        if(col.key==="obs")return '<div class="fld full"><label>'+esc(col.title)+'</label><textarea id="'+id+'" rows="2">'+esc(v)+'</textarea></div>';
+        var hint="";
+        if(GAR_DATE_KEYS[col.key]){var du=daysUntil(v);hint=du===null?"":(du<0?' — <b style="color:var(--ink-red)">vencido há '+(-du)+'d</b>':du<=30?' — <b style="color:var(--ink-amber)">vence em '+du+'d</b>':' — <b style="color:var(--ink-teal)">em dia</b>');}
+        return '<div class="fld"><label>'+esc(col.title)+hint+'</label><input id="'+id+'" value="'+esc(v)+'"'+(GAR_DATE_KEYS[col.key]?' placeholder="dd/mm/aaaa"':'')+'></div>';
+      }).join("")+'</div>'+
+      '<div class="gar-acts" style="justify-content:space-between;margin-top:12px">'+(dr?'<span></span>':'<button type="button" class="gar-act" id="gcf_del" style="color:var(--ink-red)">Excluir viatura</button>')+'<button type="button" class="gar-act pri" id="gcf_ok">'+(dr?"Cadastrar viatura":"Salvar cadastro")+'</button></div>';
+    garOn("gcf_ok",function(){
+      var before=JSON.parse(JSON.stringify(r)),pre=garSnap(),ch=false;
+      cols.forEach(function(col){
+        var el=document.getElementById("gcf_"+col.key);if(!el)return;
+        var v=el.value.trim();
+        if(GAR_DATE_KEYS[col.key]){ // aceita aaaa-mm-dd e d/m/aa: grava sempre dd/mm/aaaa
+          var iso=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v),d=/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(v)?parseBRDate(v):null;
+          if(iso)v=iso[3]+"/"+iso[2]+"/"+iso[1];
+          else if(d)v=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+        }
+        if(String(r[col.key]==null?"":r[col.key])!==v){r[col.key]=v;ch=true;}
+      });
+      if(dr){
+        if(!r.modelo&&!r.placa){toast("Informe ao menos o modelo ou a placa.","info");return;}
+        vtrRows.push(r);
+        auditPushOne("vtr_tbl",r.id,"criado");
+        garSaveRows();garLogKm();
+        touchLastEdit("vtr_tbl");paintLastEdit("vtr_tbl_lastedit","vtr_tbl");
+        garUndo("Cadastrar viatura "+garNome(r),pre);
+        garFichaSt.draft=null;garFichaSt.tab="painel";
+        garDone("✓ Viatura cadastrada — defina a situação");
+        return;
+      }
+      if(!ch){toast("Nada foi alterado.","info");return;}
+      auditDiffRows("vtr_tbl",[before],[r]);
+      garSaveRows();garLogKm();
+      touchLastEdit("vtr_tbl");paintLastEdit("vtr_tbl_lastedit","vtr_tbl");
+      garUndo("Editar cadastro "+garNome(r),pre);garDone("✓ Cadastro salvo");
+    });
+    garOn("gcf_del",function(){
+      if(!confirm("Excluir a viatura "+garNome(r)+(r.placa?" ("+r.placa+")":"")+" do cadastro?\n\nOs lançamentos de uso, manutenção e abastecimento continuam guardados, e o Desfazer traz a viatura de volta."))return;
+      var pre=garSnap();
+      vtrRows=vtrRows.filter(function(x){return x.id!==r.id;});
+      auditPushOne("vtr_tbl",r.id,"excluído");
+      garSaveRows();garEnsureRancho();
+      touchLastEdit("vtr_tbl");paintLastEdit("vtr_tbl_lastedit","vtr_tbl");
+      garUndo("Excluir viatura "+garNome(r),pre);
+      document.getElementById("garFichaBg").classList.remove("open");
+      garDone("Viatura excluída.");
+    });
+  }
+
+  /* ── Aba "Histórico": situação, usos, manutenções, abastecimentos e edições de cadastro numa só linha do tempo ── */
+  function garHistItems(r){
+    var it=[],nR=0;
+    garSitHist(r.id).forEach(function(e){it.push({d:e.data,k:"sit",cor:garSitColor(e.para),t:"Situação: "+(e.de||"—")+" → "+(e.para||"—"),s:[e.motivo,e.prev?"previsão de retorno "+usoBR(e.prev):""].filter(Boolean).join(" · ")});});
+    vtrUsoLog.forEach(function(e){
+      if(e.vid!==r.id||e.cancel)return;
+      if(e.auto&&e.motivo==="rotina"){nR++;return;}
+      it.push({d:e.data,k:"uso",cor:e.acao==="previsao"?"var(--c-amber)":"var(--c-red)",t:(USO_ACAO_LBL[e.acao]||e.acao)+" — "+usoQuemE(e),
+        s:[garUsoPer(e),USO_MOTIVO_LBL[e.motivo],e.motorista?"Motorista: "+e.motorista:"",e.ret?"retorno em "+usoBR(e.ret.data)+(e.ret.km&&e.kmSaida&&e.ret.km>=e.kmSaida?" · "+garKmFmt(e.ret.km-e.kmSaida)+" km rodados":"")+(e.ret.obs?" · "+e.ret.obs:""):""].filter(Boolean).join(" · ")});
+    });
+    vtrManut.forEach(function(m){if(m.vid===r.id)it.push({d:garManData(m),k:"man",cor:garManCor(m),t:"Manutenção ("+(MAN_ST[m.status]||"")+"): "+(m.desc||""),s:garManSub(m)});});
+    vtrAbast.forEach(function(a){if(a.vid===r.id)it.push({d:a.data,k:"aba",cor:"var(--border2)",t:"Abastecimento: "+garAbaTxt(a),s:[a.comb,a.km?garKmFmt(a.km)+" km":"",a.local].filter(Boolean).join(" · ")});});
+    auditHistoryFor(r.id).forEach(function(h){
+      if(h.field==="sit"||h.field==="usoStatus"||(!h.field&&/^Uso: /.test(h.action||"")))return;
+      var col=vtrCols.find(function(x){return x.key===h.field;});
+      it.push({d:dstr(new Date(h.ts)),k:"edit",cor:"var(--border2)",t:h.field?"Cadastro — "+(col?col.title:h.field)+": "+fmtAuditVal(h.before)+" → "+fmtAuditVal(h.after):"Registro "+h.action,s:""});
+    });
+    it.sort(function(a,b){return(b.d||"").localeCompare(a.d||"");});
+    return{items:it,rancho:nR};
+  }
+  function garFichaHist(r,c){
+    var H=garHistItems(r),fl=garFichaSt.histF;
+    var its=H.items.filter(function(i){return !fl||i.k===fl;});
+    c.innerHTML=garChipTabs([["","Tudo"],["sit","Situação"],["uso","Uso"],["man","Manutenção"],["aba","Abastecimento"],["edit","Cadastro"]],fl,"data-hf")+
+      (H.rancho&&(!fl||fl==="uso")?'<div class="dt-note">O rancho CeIMBe automático ('+H.rancho+' lançamentos) fica só no calendário.</div>':'')+
+      (its.length?its.slice(0,300).map(function(i){
+        return '<div class="gar-kv" style="justify-content:flex-start;align-items:flex-start"><span style="width:74px">'+(i.d?usoBR(i.d):"—")+'</span><span style="width:9px;height:9px;border-radius:50%;flex:none;margin-top:4px;background:'+i.cor+'"></span><div style="min-width:0"><b style="text-align:left;display:block">'+esc(i.t)+'</b>'+(i.s?'<div class="gar-sub" style="margin-top:1px">'+esc(i.s)+'</div>':'')+'</div></div>';
+      }).join(""):'<div class="gar-sub" style="font-style:italic">Nada registrado ainda.</div>');
+    c.querySelectorAll("[data-hf]").forEach(function(b){b.onclick=function(){garFichaSt.histF=b.dataset.hf;garFichaPaint();};});
+  }
+
+  /* ── Listas da frota inteira (menu de lançamentos padronizado) ── */
+  function garLancBar(modalId,idp,lbl,tab,type){
+    var bg=document.getElementById(modalId),body=bg.querySelector(".mbody");
+    var opts=vtrRows.filter(function(r){return r.existencia!=="0";}).map(function(r){return '<option value="'+r.id+'">'+esc((r.placa?r.placa+" — ":"")+(r.modelo||""))+'</option>';}).join("");
+    body.insertAdjacentHTML("afterbegin",'<div class="flt-bar"><select id="'+idp+'_v" aria-label="Viatura">'+opts+'</select><button type="button" class="nv-editbtn blue" id="'+idp+'_add">'+lbl+'</button></div>');
+    garOn(idp+"_add",function(){var v=garV(idp+"_v");if(!v)return;bg.classList.remove("open");garFicha(v,tab,{type:type});});
+  }
+  function garLancItem(modalId,d,r,title,cor,sub,tab,form,del){
+    var p=(d||"").split("-");
+    return{ord:d||"",grp:(d||"").slice(0,7),monthIdx:p.length===3?+p[1]-1:-1,year:p[0]||"—",title:(r?(r.placa||garNome(r)):"(viatura excluída)")+" — "+title,titleColor:cor,sub:sub,
+      onEdit:r?function(){document.getElementById(modalId).classList.remove("open");garFicha(r.id,tab,form);}:null,onDel:async function(){del();}};
+  }
+  function garManutMenu(){
+    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de abrir as manutenções.","info");return;}
+    openLancMenu({modalId:"garManBg",title:"Manutenções da frota",empty:"Nenhuma manutenção lançada ainda.",hint:"Agrupadas pelo mês de conclusão (ou de abertura, enquanto abertas).",
+      items:vtrManut.map(function(m){return garLancItem("garManBg",garManData(m),garRow(m.vid),(m.desc||MAN_TIPO[m.tipo]||"Manutenção")+" · "+(MAN_ST[m.status]||""),garManCor(m),garManSub(m),"manut",{type:"man",id:m.id},function(){garManDel(m,garManutMenu);});})});
+    garLancBar("garManBg","garman","+ Nova manutenção","manut","man");
+  }
+  function garAbastMenu(){
+    if(GLOBAL_EDIT_LOCK){toast("Finalize a edição em andamento antes de abrir os abastecimentos.","info");return;}
+    openLancMenu({modalId:"garAbaBg",title:"Abastecimentos da frota",empty:"Nenhum abastecimento lançado ainda.",
+      items:vtrAbast.map(function(a){return garLancItem("garAbaBg",a.data,garRow(a.vid),usoBR(a.data)+" · "+garAbaTxt(a),"var(--c-teal)",[a.comb,a.km?garKmFmt(a.km)+" km":"",a.local,a.motorista?"Motorista: "+a.motorista:""].filter(Boolean).join(" · "),"abast",{type:"aba",id:a.id},function(){garAbaDel(a,garAbastMenu);});})});
+    garLancBar("garAbaBg","garaba","+ Novo abastecimento","abast","aba");
+  }
+
+  /* ── Condutores habilitados: sugerem o campo Motorista e avisam CNH vencida ── */
+  function garCondMenu(){
+    var bg=ensureModal("garCondBg","Condutores habilitados"),body=bg.querySelector(".mbody"),hoje=garHoje();
+    var ed=garCondEdit==="novo"?{}:(garCondEdit?vtrCond.find(function(c){return c.id===garCondEdit;}):null),html="";
+    if(ed)html+='<div class="gar-form"><h4>'+(ed.id?"Editar condutor":"Novo condutor")+'</h4><div class="mgrid">'+
+      '<div class="fld full"><label>Nome (posto/graduação e nome de guerra)</label><input id="gcd_nome" list="gar_pes_dl" value="'+esc(ed.nome||"")+'"><datalist id="gar_pes_dl">'+garPessoal.map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist></div>'+
+      '<div class="fld"><label>Categoria da CNH</label><select id="gcd_cat"><option value="">—</option>'+CNH_CAT.map(function(x){return '<option'+(x===ed.cat?" selected":"")+'>'+x+'</option>';}).join("")+'</select></div>'+
+      '<div class="fld"><label>Validade da CNH</label><input type="date" id="gcd_venc" value="'+(ed.cnhVenc||"")+'"></div>'+
+      '<div class="fld full"><label>Observações</label><input id="gcd_obs" value="'+esc(ed.obs||"")+'" placeholder="Ex.: habilitado para o Munck"></div>'+
+      '</div>'+garFormFoot("gcd","Salvar condutor")+'</div>';
+    html+='<div class="dt-noterow"><div class="dt-note">Os nomes daqui aparecem como sugestão no campo Motorista. CNH vencida ou a vencer em 30 dias vira alerta na aba e aviso ao lançar o uso.</div><div class="nv-toolbar"><button type="button" class="nv-editbtn blue" id="gcd_add">+ Novo condutor</button></div></div>';
+    html+=vtrCond.length?vtrCond.slice().sort(function(a,b){return String(a.nome||"").localeCompare(String(b.nome||""));}).map(function(c){
+      var d=c.cnhVenc?garDiff(hoje,c.cnhVenc):null;
+      var st=d===null?"validade da CNH não informada":d<0?'<b style="color:var(--ink-red)">CNH vencida há '+(-d)+'d</b>':d<=30?'<b style="color:var(--ink-amber)">CNH vence em '+d+'d</b>':"CNH válida até "+usoBR(c.cnhVenc);
+      var usos=vtrUsoLog.filter(function(e){return !e.cancel&&garCondByNome(e.motorista)===c;}).length;
+      return '<div class="gar-item"><div><b>'+esc(c.nome)+'</b>'+(c.cat?' <span class="sit-badge" style="background:var(--text3)">'+esc(c.cat)+'</span>':'')+'<small>'+st+' · '+usos+' lançamento(s) como motorista'+(c.obs?' · '+esc(c.obs):'')+'</small></div>'+
+        '<button type="button" class="gar-act" data-ce="'+c.id+'" title="Editar">✎</button><button type="button" class="gar-act" data-cd="'+c.id+'" title="Excluir" style="color:var(--ink-red)">✕</button></div>';
+    }).join(""):'<div class="gar-sub" style="font-style:italic">Nenhum condutor cadastrado.</div>';
+    body.innerHTML=html;
+    function fim(msg){garCondEdit=null;renderGarAlerts();garCondMenu();if(msg)toast(msg,"ok");}
+    garOn("gcd_add",function(){garCondEdit="novo";garCondMenu();});
+    garOn("gcd_cancel",function(){fim();});
+    garOn("gcd_ok",function(){
+      var nome=garV("gcd_nome"),dup=garCondByNome(nome);
+      if(!nome){toast("Informe o nome do condutor.","info");return;}
+      if(dup&&dup.id!==ed.id){toast("Já existe um condutor com esse nome.","info");return;}
+      var pre=garSnap(),v={nome:nome,cat:garV("gcd_cat"),cnhVenc:garV("gcd_venc"),obs:garV("gcd_obs")};
+      if(ed.id)Object.assign(ed,v);else vtrCond.push(Object.assign({id:genUid("vc")},v));
+      garSaveCond();garUndo((ed.id?"Editar":"Cadastrar")+" condutor",pre);
+      fim("✓ Condutor salvo");
+    });
+    body.querySelectorAll("[data-ce]").forEach(function(b){b.onclick=function(){garCondEdit=b.dataset.ce;garCondMenu();};});
+    body.querySelectorAll("[data-cd]").forEach(function(b){b.onclick=function(){
+      var c=vtrCond.find(function(x){return x.id===b.dataset.cd;});
+      if(!c||!confirm("Excluir o condutor "+c.nome+"?\n\nOs lançamentos em que ele aparece como motorista não mudam."))return;
+      var pre=garSnap();
+      vtrCond=vtrCond.filter(function(x){return x.id!==c.id;});
+      garSaveCond();garUndo("Excluir condutor",pre);
+      fim("Condutor excluído.");
+    };});
+    bg.classList.add("open");
   }
   function garFindCard(cid){return vtrCards.find(function(c){return c.id===cid;});}
   function renderGarCards(){
@@ -10847,11 +11683,37 @@ function openPpssKpiDrawer(navio,metric,tipo){
     bindMasonryCardDrag(grid,function(){return vtrCards;},function(v){vtrCards=v;},vtrSaveCards,VTR_CARDS_KEY,renderGarCards,"Reordenar cartões Garagem",function(){return!!GLOBAL_EDIT_LOCK;});
     bindItemDragGeneric(grid,garFindCard,function(v){garCardSt.dirty=v;},renderGarCards);
   }
+  /* Partes do estado que entram no desfazer/refazer: [chave, ler, pôr em memória]. Restaurar só regrava a parte
+     que difere do estado atual — a ação desfeita não leva junto o que os colegas mudaram nas outras chaves. */
+  function lsPut(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var GAR_PARTS={
+    rows:[VTR_KEY,function(){return vtrRows;},function(v){vtrRows=v;vtrSaveRows();}],
+    uso:[VTR_USO_KEY,function(){return vtrUsoLog;},function(v){vtrUsoLog=v;lsPut(VTR_USO_KEY,v);}],
+    km:[VTR_KM_KEY,function(){return vtrKmHist;},function(v){vtrKmHist=v;lsPut(VTR_KM_KEY,v);}],
+    sit:[VTR_SIT_KEY,function(){return vtrSitLog;},function(v){vtrSitLog=v;}],
+    man:[VTR_MAN_KEY,function(){return vtrManut;},function(v){vtrManut=v;}],
+    aba:[VTR_ABA_KEY,function(){return vtrAbast;},function(v){vtrAbast=v;}],
+    cond:[VTR_COND_KEY,function(){return vtrCond;},function(v){vtrCond=v;}]
+  };
+  function garSnap(){var o={};Object.keys(GAR_PARTS).forEach(function(k){o[k]=GAR_PARTS[k][1]();});return JSON.stringify(o);}
+  async function garRestore(j){
+    var s=typeof j==="string"?JSON.parse(j):j,cur=JSON.parse(garSnap());
+    for(var k in GAR_PARTS){
+      if(s[k]==null||JSON.stringify(s[k])===JSON.stringify(cur[k]))continue;
+      GAR_PARTS[k][2](s[k]);
+      await pushKV("garPush",GAR_PARTS[k][0],s[k]);
+    }
+  }
+  function garUndo(label,pre){pushUndo(label,async function(){await garRestore(pre);renderGaragem();garFichaPaint();});}
   // Snapshot para undo/redo global (snapState/restoreState).
-  garGetState=function(){if(!garLoaded)return null;return{rows:JSON.parse(JSON.stringify(vtrRows)),cols:cloneCols(vtrCols),cards:JSON.parse(JSON.stringify(vtrCards)),uso:JSON.parse(JSON.stringify(vtrUsoLog))};};
-  garSetState=async function(s){vtrRows=s.rows||[];vtrCols=s.cols||vtrCols;vtrCards=s.cards||[];if(s.uso){vtrUsoLog=s.uso;garSaveUso();}vtrSaveRows();vtrSaveCols();vtrSaveCards();await pushKV("garPush",VTR_KEY,vtrRows);await pushKV("garPush",VTR_COLS_KEY,vtrCols);await pushKV("garPush",VTR_CARDS_KEY,vtrCards);};
-  renderGaragem=function(){renderGarKpis();renderGarFleet();renderGarCal();renderGarStats();renderGarTable();renderGarCards();};
-  async function garReload(){await garLoad();await Promise.all([garLoadKm(),garLoadUso()]);}
+  garGetState=function(){if(!garLoaded)return null;var o=JSON.parse(garSnap());o.cols=cloneCols(vtrCols);o.cards=JSON.parse(JSON.stringify(vtrCards));return o;};
+  garSetState=async function(s){
+    if(s.cols&&JSON.stringify(s.cols)!==JSON.stringify(vtrCols)){vtrCols=s.cols;vtrSaveCols();await pushKV("garPush",VTR_COLS_KEY,vtrCols);}
+    if(s.cards&&JSON.stringify(s.cards)!==JSON.stringify(vtrCards)){vtrCards=s.cards;vtrSaveCards();await pushKV("garPush",VTR_CARDS_KEY,vtrCards);}
+    await garRestore(s);
+  };
+  renderGaragem=function(){renderGarKpis();renderGarAlerts();renderGarFleet();renderGarCal();renderGarStats();renderGarTable();renderGarCards();};
+  async function garReload(){await garLoad();await Promise.all([garLoadKm(),garLoadUso(),garLoadExtra()]);}
   garInit=function(){return garInitP||(garInitP=(async function(){
     await garReload();
     garLogKm();
@@ -10861,6 +11723,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(calAdd)calAdd.onclick=function(){openUsoModal({date:dstr(new Date())});};
     var calEd=document.getElementById("gar_cal_edit");
     if(calEd)calEd.onclick=function(){garUsoList({y:garCalRef.y,m:garCalRef.m});};
+    garOn("gar_btn_manut",garManutMenu);garOn("gar_btn_abast",garAbastMenu);garOn("gar_btn_cond",function(){garCondEdit=null;garCondMenu();});garOn("gar_btn_nova",garNovaViatura);
     garEnsureRancho();
     var selSit=document.getElementById("gar_f_sit");
     if(selSit)selSit.onchange=function(){garFlt.sit=selSit.value;renderGarTable();renderGarFleet();};
@@ -10870,17 +11733,17 @@ function openPpssKpiDrawer(navio,metric,tipo){
     bindDataTable({
       prefix:"vtr_tbl",
       getArr:function(){return vtrRows;},setArr:function(v){vtrRows=v;},
-      onSaveKey:VTR_KEY,onSaveDataFn:function(){vtrSaveRows();garLogKm();},
+      onSaveKey:VTR_KEY,onSaveDataFn:function(){garSitFromTable();vtrSaveRows();garLogKm();},
       getEditing:function(){return vtrEditing;},setEditing:function(v){vtrEditing=v;},
       getDirty:function(){return vtrDirty;},setDirty:function(v){vtrDirty=v;},
       getSnap:function(){return vtrSnapshot;},setSnap:function(v){vtrSnapshot=v;},
-      newRowFn:function(){return{id:genUid("vt"),om:"CHN-4",tipo:"",dotacao:"",existencia:"1",niv:"",modelo:"",ano:"",placa:"",sit:"",prioridade:"",km:"",kmProxOleo:"",seguroValor:"",seguroVenc:"",crlvVenc:"",vistoriaVenc:"",manutPrev:"",manutP:"",manutPO:"",manutExtras:"",custoComb:"",obs:""};},
+      newRowFn:garNewRow,
       addRowBtnId:"vtr_tbl_addrow",
       getTitles:function(){return vtrCols;},setTitles:function(v){vtrCols=v;},
       saveTitlesFn:vtrSaveCols,titlesKey:VTR_COLS_KEY,
       getTitlesSnap:function(){return vtrColsSnapshot;},setTitlesSnap:function(v){vtrColsSnapshot=v;},
       fixedKeys:VTR_FIXED_KEYS,getLock:function(){return GLOBAL_EDIT_LOCK;},setLock:function(v){GLOBAL_EDIT_LOCK=v;},who:"vtr",
-      renderFn:renderGarTable,afterRender:function(){renderGarKpis();renderGarFleet();renderGarStats();renderGarCards();},updateToolbar:function(){garUpdToolbar(true,true);},
+      renderFn:renderGarTable,afterRender:function(){renderGarKpis();renderGarAlerts();renderGarFleet();renderGarTl();renderGarStats();renderGarCards();},updateToolbar:function(){garUpdToolbar(true,true);},
       pushLabel:"garPush",undoLabel:"Editar viaturas",focusKey:"modelo"
     });
     wireCardsGrid({gridId:"gar_grid",addcardId:"gar_addcard",st:garCardSt,
@@ -10894,6 +11757,11 @@ function openPpssKpiDrawer(navio,metric,tipo){
     if(usoBg)usoBg.onclick=function(e){if(e.target.id==="usoBg")closeUsoModal();};
     var usoConfirm=document.getElementById("uso_confirm");
     if(usoConfirm)usoConfirm.onclick=confirmUso;
+    setInterval(function(){
+      var v=document.getElementById("viewGaragem");
+      if(!v||v.style.display==="none"||document.hidden||uiBusy())return;
+      renderGarKpis();renderGarFleet();
+    },300000);
     garLoaded=true;
   })().catch(function(e){garInitP=null;throw e;}));};
   syncMods.push({view:"viewGaragem",
