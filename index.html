@@ -1409,8 +1409,6 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .nv-tl-strip{height:21px;border-radius:7px;box-shadow:inset 0 1px 3px rgba(38,42,46,.14)}
 .nv-tl-seg{overflow:hidden}
 .nv-tl-seg:hover{filter:brightness(1.12) saturate(1.12);transform:scaleY(1.22);z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.28)}
-/* Última CONDEF lançada: filete em cima e embaixo na cor do texto (contrasta com as quatro cores de situação e não cobre segmento estreito) */
-.nv-tl-seg.nv-tl-live{position:relative;box-shadow:inset 0 2px 0 var(--text),inset 0 -2px 0 var(--text)}
 </style>
 <style id="impeccable-polish">
 /* ═══ Polimento fino (auditoria "impeccable") — camada segura, sem mudar layout ═══ */
@@ -8110,6 +8108,23 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         if(prev)pts.push({t:anchorT,v:prev.v,dot:false});
       });
       pts.sort(function(a,b){return a.t-b.t;});
+      // Entre dois lançamentos confirmados a curva é contínua (sem tracejado). Abastecimento ou
+      // transferência recebida não "sobe devagar" desde o ponto anterior: o estoque fica plano até
+      // a véspera e sobe no dia do recebimento (degrau). O consumo do SITREP já vem distribuído
+      // pelos dias de comissão no histórico. Lacunas DEPOIS do último consumo lançado (SITREP ainda
+      // não chegou) são tratadas abaixo, na estimativa tracejada.
+      // Horizonte confirmado = último dia do mês do último SITREP (consumo lançado): o mês inteiro
+      // do SITREP é real, sem tracejado; a estimativa só começa no mês seguinte.
+      var lastConsT=(consumoPeriods[r.id]||[]).reduce(function(m,per){return Math.max(m,per.end);},-Infinity);
+      if(isFinite(lastConsT)){var dm=new Date(lastConsT);lastConsT=new Date(dm.getFullYear(),dm.getMonth()+1,0).getTime();}
+      (function(){
+        var add=[];
+        for(var si=1;si<pts.length;si++){
+          var A=pts[si-1],B=pts[si];
+          if(B.t<=lastConsT&&B.v>A.v&&B.t-A.t>86400000)add.push({t:B.t-86400000,v:A.v,dot:false});
+        }
+        if(add.length){pts=pts.concat(add);pts.sort(function(a,b){return a.t-b.t;});}
+      })();
       // ── Projeção até hoje (pontos proj:true — tracejado, nunca persistido) ──
       if(pts.length){
         var DAY=86400000,hoje0=new Date();hoje0.setHours(0,0,0,0);var hojeT=hoje0.getTime();
@@ -8118,22 +8133,25 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         var media=prevMed?prevMed.media:0;
         var emComissao=function(t){return media>0&&wins.some(function(w){return t>=w.ini&&t<=w.fim;});};
         var fills=[];
-        // Lacuna antes de um ABASTECIMENTO dentro de comissão: a queda estimada continua até a
-        // véspera e o salto do abastecimento fica vertical (subida brusca no dia), em vez da
-        // subida lenta interpolada entre o ponto anterior e o dia do recebimento.
+        // Depois do último consumo lançado (SITREP do período ainda não chegou): nas lacunas entre
+        // lançamentos (ex.: abastecimento no meio da comissão) a curva cai pela média nos dias de
+        // comissão, tracejada; no abastecimento salta para o saldo lançado e segue caindo. Quando o
+        // SITREP é lançado, clgHistShift distribui o consumo real nos dias da comissão e recalcula
+        // o saldo do dia do abastecimento e os seguintes — o trecho deixa de ser estimado.
         for(var pi=1;pi<pts.length;pi++){
           var Q=pts[pi-1],P=pts[pi];
-          var isAb=P.meta&&/Abastec/.test(P.meta.tag||"");
-          if(!isAb||P.t-Q.t<=DAY)continue;
+          if(Q.proj||P.t<=lastConsT||P.t-Q.t<=DAY)continue;
           var temCom=false;
-          for(var tc=Q.t+DAY;tc<P.t;tc+=DAY)if(emComissao(tc)){temCom=true;break;}
+          for(var tc=Math.max(Q.t,lastConsT)+DAY;tc<P.t;tc+=DAY)if(emComissao(tc)){temCom=true;break;}
           if(!temCom)continue;
           var vv=Q.v;
-          for(var tq=Q.t+DAY;tq<P.t;tq+=DAY){if(emComissao(tq))vv=Math.min(vv,Math.max(0,vv-media));fills.push({t:tq,v:vv,proj:true});}
+          for(var tq=Q.t+DAY;tq<P.t;tq+=DAY){if(tq>lastConsT&&emComissao(tq))vv=Math.max(0,vv-media);fills.push({t:tq,v:vv,proj:true});}
         }
         // Do último ponto real até hoje: cai na média nos dias em comissão (atravessa a virada
         // de mês), segue reta nos demais (comissão encerrada / meio atracado).
         var lastP=pts[pts.length-1];
+        // Até o fim do mês do SITREP a linha segue cheia (estoque confirmado); o tracejado parte dali.
+        if(isFinite(lastConsT)&&lastP.t<lastConsT&&lastConsT<=hojeT){lastP={t:lastConsT,v:lastP.v,dot:false};pts.push(lastP);}
         if(lastP.t<hojeT){
           var v2=lastP.v;
           for(var tf=lastP.t+DAY;tf<=hojeT;tf+=DAY){
@@ -8147,7 +8165,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
     }).filter(function(x){return x.points.length;});
     svgLineChart(box,series,{height:330,yMin0:!series.some(function(s){return s.points.some(function(p){return p.v<0;});}),markedDotsOnly:true,zoomable:true,fmtY:function(v){return v.toLocaleString("pt-BR");},fmtVal:function(v){return v.toLocaleString("pt-BR")+" L";}});
     var temProj=series.some(function(s){return(s.points||[]).some(function(p){return p.proj;});});
-    if(temProj)box.insertAdjacentHTML("beforeend",'<div style="font-size:var(--fs-data);color:var(--text3);margin-top:6px">Trecho <b>tracejado</b> = estimativa até o lançamento real: em comissão a curva cai pela média diária operativa do meio (a mesma da previsão de autonomia); atracado ou com a comissão encerrada, segue reta. O lançamento de fechamento do mês substitui o trecho estimado pelo consumo real.</div>');
+    if(temProj)box.insertAdjacentHTML("beforeend",'<div style="font-size:var(--fs-data);color:var(--text3);margin-top:6px">Trecho <b>tracejado</b> = estimativa depois do último consumo lançado (SITREP): em comissão a curva cai pela média diária operativa do meio (a mesma da previsão de autonomia); atracado ou com a comissão encerrada, segue reta; abastecimento no período salta para o saldo lançado. O SITREP seguinte substitui o trecho estimado pelo consumo real.</div>');
   }
   /* ── Previsão de duração do estoque por meio, a partir do consumo médio diário registrado no histórico ── */
   // Autonomia operativa: média de consumo diário EM COMISSÃO = soma dos consumos OPERATIVOS
