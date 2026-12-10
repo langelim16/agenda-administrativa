@@ -1266,6 +1266,18 @@ tr[draggable="true"] td{background:var(--c-sky)!important}
 /* Restrição × Prazo: um item por linha, pareados pela posição. Tudo alinhado no topo para os
    avisos/badges acrescentados embaixo (prazo vencido, PPSS) não desalinharem as linhas. */
 .nv-table tbody td{vertical-align:top}
+/* Desktop: larguras-alvo por coluna (soma 100%) — sem isso a sobra ia para Nome/Msg (vão grande) e Obs.
+   ficava espremida. Por data-key: colunas são configuráveis; extra/sem chave ficam auto. Msg não quebra. */
+@media(min-width:641px){
+  .nv-table-wrap .nv-table td[data-key="indicativo"]{width:10%!important}
+  .nv-table-wrap .nv-table td[data-key="nome"]{width:15%!important}
+  .nv-table-wrap .nv-table td[data-key="msg"]{width:15%!important;white-space:nowrap!important}
+  .nv-table-wrap .nv-table td:has(> select.nv-condef){width:10%!important}
+  .nv-table-wrap .nv-table td[data-key="restricao"]{width:9%!important}
+  .nv-table-wrap .nv-table td[data-key="extra0"]{width:8%!important}
+  .nv-table-wrap .nv-table td[data-key="previsao"]{width:14%!important}
+  .nv-table-wrap .nv-table td[data-key="obs"]{width:19%!important}
+}
 /* Comissões/Relatório de Operacionalidade: colunas crescem pelo conteúdo em vez de quebrar
    linha — table-layout:auto (ver navRenderComissoes/navRenderOperReport) some com a quebra feia
    em telas estreitas; o wrapper .dt-table-wrap já tem overflow-x:auto pra rolagem horizontal. */
