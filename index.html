@@ -317,7 +317,6 @@ td.dt-daterange-cell input[type="date"]{width:100%;background:var(--c-50);border
 @media(min-width:641px){
   .dt-table,.nv-table{width:100%;min-width:0}
   .dt-table th[style*="max-width"],.dt-table td[style*="max-width"],.nv-table th[style*="max-width"],.nv-table td[style*="max-width"]{width:auto!important;max-width:none!important}
-  .dt-table .col-resize,.nv-table .col-resize{display:none}
   /* Quebra só entre palavras (anywhere deixava a coluna encolher até cortar número/código no meio). */
   table.dt-table th,table.dt-table td,table.nv-table th,table.nv-table td{overflow-wrap:break-word;padding-left:5px;padding-right:5px}
   /* select com width:100% não tem largura mínima na tabela e sumia (Navio/Tipo com 1 letra). */
@@ -431,8 +430,6 @@ select.nv-condef:disabled{opacity:1;cursor:default}
 .th-inner .row-dh{flex-shrink:0}
 .th-inner .dt-th-edit{flex:1;min-width:0;text-align:left}
 .dt-table th[data-ci],.nv-table th[data-ci]{position:relative}
-.col-resize{position:absolute;top:0;right:0;bottom:0;width:7px;cursor:col-resize;touch-action:none}
-.col-resize:hover,.col-resize:active{background:var(--c-blue)}
 .nv-addcolbtn:hover{background:var(--border)}
 .additem:hover{background:var(--border)}
 .nv-addcard{display:block;width:100%;background:var(--surface);border:1.5px dashed var(--border2);color:var(--text2);font-size:var(--fs-sm);padding:14px;border-radius:var(--r-lg)}
@@ -1139,7 +1136,6 @@ input[type="checkbox"]:active{transform:scale(.8)}
 .task[draggable="true"]{opacity:.88;transform:scale(1.01);box-shadow:0 14px 36px rgba(15,20,30,.24)}
 tr[draggable="true"]{opacity:.6}
 tr[draggable="true"] td{background:var(--c-sky)!important}
-.col-resize{transition:background-color .15s ease}
 
 /* ── 13. Correções: células fixas precisam de fundo sólido ── */
 .nv-table.nv-editing .nv-actions-col,.dt-table.dt-editing .dt-actions-col{background:var(--solid)}
@@ -4606,10 +4602,10 @@ function migrateCols(loaded,fixedCols,rows){
   return cols;
 }
 function colWidthStyle(col){
-  if(!col.width)return"";
-  // white-space:pre-line (não nowrap): toda célula agora aceita ENTER pra pular linha dentro
-  // dela mesma (ex.: uma restrição/prazo por linha no CONDEF) — nowrap forçaria tudo numa linha só.
-  return ' style="width:'+col.width+'px;max-width:'+col.width+'px;overflow:hidden;white-space:pre-line"';
+  // Larguras antigas (col.width, gravadas pelo arraste do modo edição) eram lixo e não são mais
+  // aplicadas: o ajuste de largura agora é o estilo Excel (xl-colw), por aparelho, em todas as tabelas.
+  // Mantém só o white-space:pre-line que essas colunas já tinham (ENTER pula linha dentro da célula).
+  return col.width?' style="white-space:pre-line"':"";
 }
 function renderThead(theadEl,cols,editing,actionsCls,fixedKeys){
   if(!theadEl)return;
@@ -4621,7 +4617,7 @@ function renderThead(theadEl,cols,editing,actionsCls,fixedKeys){
       '<span class="row-dh" title="Arrastar para reordenar">⠿</span>'+
       '<span contenteditable="true" class="dt-th-edit" data-ci="'+i+'" spellcheck="false">'+esc(col.title)+'</span>'+
       (canDel?'<button class="col-del" data-ci="'+i+'" title="Excluir esta coluna">✕</button>':'')+
-    '</span><span class="col-resize" data-ci="'+i+'" title="Arrastar para ajustar largura"></span></th>';
+    '</span></th>';
   }).join("")+'<th class="'+actionsCls+'">Ações</th></tr>';
 }
 function bindTheadEdit(theadEl,getCols,setDirty,rerenderFn,getArr,fixedKeys){
@@ -4656,47 +4652,7 @@ function bindTheadEdit(theadEl,getCols,setDirty,rerenderFn,getArr,fixedKeys){
   theadEl.addEventListener("keydown",function(e){
     if(e.key==="Enter"&&e.target.closest&&e.target.closest(".dt-th-edit")){e.preventDefault();e.target.blur();}
   });
-  enableColResize(theadEl,getCols,setDirty,rerenderFn);
   enableColReorder(theadEl,getCols,setDirty,rerenderFn);
-}
-function enableColResize(theadEl,getCols,setDirty,rerenderFn){
-  var th=null,startX=0,startW=0,lastW=0,COL_MIN_W=24;
-  theadEl.addEventListener("pointerdown",function(e){
-    var handle=e.target.closest&&e.target.closest(".col-resize");
-    if(!handle)return;
-    th=handle.closest("th[data-ci]");
-    if(!th)return;
-    startX=e.clientX;
-    // Usa a largura já atribuída à coluna (col.width) como base, não a caixa renderizada: em
-    // tabelas com "width:max-content" o navegador pode exibir a coluna mais estreita do que o
-    // valor pedido enquanto outras colunas ainda disputam espaço — se a base do arraste fosse essa
-    // largura renderizada (já espremida), o arraste parecia "não pegar" e esbarrava sempre no mesmo teto.
-    var col=getCols()[+th.dataset.ci];
-    startW=lastW=(col&&col.width)||th.getBoundingClientRect().width;
-    document.body.classList.add("no-select-dragging");
-    try{handle.setPointerCapture(e.pointerId);}catch(_){}
-    e.preventDefault();
-    e.stopPropagation();
-  });
-  theadEl.addEventListener("pointermove",function(e){
-    if(!th)return;
-    e.preventDefault();
-    e.stopPropagation();
-    lastW=Math.max(COL_MIN_W,Math.round(startW+(e.clientX-startX)));
-    th.style.width=lastW+"px";
-    th.style.maxWidth=lastW+"px";
-  });
-  function end(e){
-    if(!th)return;
-    if(e){e.preventDefault();e.stopPropagation();}
-    document.body.classList.remove("no-select-dragging");
-    getCols()[+th.dataset.ci].width=lastW;
-    setDirty(true);
-    th=null;
-    if(rerenderFn)rerenderFn();
-  }
-  theadEl.addEventListener("pointerup",end);
-  theadEl.addEventListener("pointercancel",end);
 }
 function enableColReorder(theadEl,getCols,setDirty,rerenderFn){
   var dragTh=null;
@@ -15887,6 +15843,211 @@ window.aaMancha=function(origem,troca){
   function limpar(){if(ultima!==vt)return;ultima=null;html.classList.remove("mancha-da-luz");}
   vt.finished.then(limpar,limpar);
 };
+})();
+</script>
+<style id="xl-colw-css">
+/* Ajuste de largura estilo Excel (ver xl-colw-js). */
+.xl-rz{position:absolute;top:0;right:0;bottom:0;width:8px;cursor:col-resize;z-index:4;touch-action:none}
+.xl-rz::after{content:"";position:absolute;top:22%;bottom:22%;right:0;width:1px;background:transparent;transition:background-color .12s}
+th:hover>.xl-rz::after{background:var(--border2)}
+.xl-rz:hover::after,.xl-rz.xl-on::after{background:var(--c-blue);top:0;bottom:0;width:3px}
+@media(max-width:640px){.xl-rz{display:none}}
+body.xl-dragging,body.xl-dragging *{cursor:col-resize!important;user-select:none!important;-webkit-user-select:none!important}
+table.xl-fixed{table-layout:fixed!important}
+table.xl-fixed>thead>tr>th{box-sizing:border-box;overflow:hidden}
+table.xl-fixed.xl-fixed>*>tr>:is(th,td){overflow-wrap:anywhere!important;min-width:0!important;max-width:none!important}
+table.xl-fixed.xl-fixed.xl-fixed.xl-fixed:is(.dt-nowrap,.nv-table)>*>tr>:is(th,td){white-space:normal!important}
+table.xl-fixed:not(.dt-editing):not(.nv-editing)>tbody>tr>td{overflow:hidden}
+table.xl-fixed td select{min-width:0!important;max-width:100%}
+table.xl-measure{table-layout:auto!important;width:max-content!important;min-width:0!important}
+table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!important;min-width:0!important;max-width:none!important;white-space:nowrap!important;overflow-wrap:normal!important}
+.xl-tip{position:fixed;z-index:10000;background:rgba(17,24,39,.92);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;pointer-events:none;display:none;white-space:nowrap}
+.xl-menu{position:fixed;z-index:10000;background:var(--surface);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--border);border-radius:8px;box-shadow:var(--sh-lg);padding:4px;min-width:250px;font-size:var(--fs-ui)}
+.xl-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:5px;color:var(--text);cursor:pointer;font:inherit}
+.xl-menu button:hover{background:var(--c-100)}
+[data-theme="dark"] .xl-menu,body.dark .xl-menu{background:rgba(20,29,44,.94)}
+.xl-menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+</style>
+<script id="xl-colw-js">
+/* Largura de colunas estilo Excel, em todas as tabelas .dt-table/.nv-table (desktop, ≥641px):
+   - arrastar a borda direita do cabeçalho: largura ao vivo + indicador em px; mínimo 36px;
+   - duplo clique na borda: autoajusta ao conteúdo (uma linha, como no Excel; teto 900px);
+   - botão direito no cabeçalho: autoajustar / restaurar coluna / restaurar tabela / restaurar todas.
+   Sem ajuste a tabela segue o padrão (100% do cartão, sem rolagem). No 1º arraste todas as colunas
+   congelam na largura atual e só a arrastada muda; alargar além da tela gera rolagem lateral (escolha
+   do usuário, como no Excel). Larguras por aparelho em localStorage (aa_xlcolw_v1), por tabela e
+   título da coluna — chave nova: as larguras antigas (col.width) não voltam. Celular: nada muda. */
+(function(){
+  var LS="aa_xlcolw_v1",MIN=36,MAXFIT=900,TIP="Arraste para ajustar a largura · duplo clique: autoajustar · botão direito no cabeçalho: restaurar padrão";
+  var mq=window.matchMedia("(min-width:641px)");
+  var store={};try{store=JSON.parse(localStorage.getItem(LS)||"{}")||{};}catch(_){store={};}
+  function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(_){}}
+  function headRow(t){
+    var h=t.tHead;if(!h||h.rows.length!==1)return null;
+    var r=h.rows[0];if(!r.cells.length)return null;
+    for(var i=0;i<r.cells.length;i++)if(r.cells[i].colSpan>1)return null;
+    return r;
+  }
+  // Só colunas visíveis (ex.: "Ações" fica display:none fora do modo edição).
+  function cells(t){var r=headRow(t);return r?Array.prototype.filter.call(r.cells,function(c){return getComputedStyle(c).display!=="none";}):null;}
+  function cKey(th){
+    var c=th.cloneNode(true);
+    c.querySelectorAll(".xl-rz,.col-del,.row-dh,.sort-arrow,.pessoal-sort-clear").forEach(function(x){x.remove();});
+    var k=(c.textContent||"").replace(/[⠿✕▲▼⇅]/g,"").replace(/\s+/g," ").trim().toUpperCase();
+    return k||("#"+th.cellIndex);
+  }
+  function tKey(t){
+    if(t.id)return t.id;
+    if(t.tHead&&t.tHead.id)return t.tHead.id;
+    if(t.tBodies[0]&&t.tBodies[0].id)return t.tBodies[0].id;
+    var host=t.parentElement&&t.parentElement.closest("[id]"),cs=cells(t);
+    return (host?host.id:"doc")+"|"+(cs?cs.map(cKey).join(","):"");
+  }
+  function setW(th,w){if(th.dataset.xlOw==null)th.dataset.xlOw=th.style.width||"";th.style.width=w+"px";}
+  function clear(t,cs){
+    (cs||cells(t)||[]).forEach(function(th){if(th.dataset.xlOw!=null){th.style.width=th.dataset.xlOw;delete th.dataset.xlOw;}});
+    if(t.classList.contains("xl-fixed")){t.classList.remove("xl-fixed");t.style.removeProperty("width");t.style.removeProperty("min-width");}
+  }
+  // Aplica as larguras salvas; colunas sem largura salva (ex.: coluna nova) ficam com a largura natural.
+  // Retorna false se precisou medir e a tabela está oculta (tenta de novo no próximo scan).
+  function apply(t){
+    var cs=cells(t);if(!cs)return true;
+    var map=store[tKey(t)];
+    if(!mq.matches||!map){clear(t,cs);return true;}
+    var ks=cs.map(cKey),need=ks.some(function(k){return!(k in map);}),nat=null;
+    if(need){if(!t.offsetWidth)return false;clear(t,cs);nat=cs.map(function(th){return th.getBoundingClientRect().width;});}
+    var sum=0;
+    cs.forEach(function(th,i){var w=(ks[i] in map)?map[ks[i]]:Math.max(MIN,Math.round(nat[i]));setW(th,w);sum+=w;});
+    t.style.setProperty("width",sum+"px","important");t.style.setProperty("min-width","0","important");
+    t.classList.add("xl-fixed");
+    return true;
+  }
+  function freeze(t,cs){
+    var k=tKey(t),map=store[k]||{},ks=cs.map(cKey);
+    var cur=cs.map(function(th){return Math.round(th.getBoundingClientRect().width);});
+    ks.forEach(function(kk,i){if(!(kk in map))map[kk]=Math.max(MIN,cur[i]);});
+    store[k]=map;apply(t);t._xlSig=null;
+    return map;
+  }
+  function fit(t,th){
+    var css=t.style.cssText;t.style.cssText="";t.classList.add("xl-measure");
+    var w=th.getBoundingClientRect().width;
+    t.classList.remove("xl-measure");t.style.cssText=css;
+    return Math.min(MAXFIT,Math.max(MIN,Math.ceil(w)+2));
+  }
+  function setCol(t,th,w){
+    var cs=cells(t);if(!cs)return;
+    var map=freeze(t,cs);map[cKey(th)]=w;save();apply(t);t._xlSig=null;sched();
+  }
+  function resetCol(t,th){
+    var k=tKey(t),map=store[k];if(!map)return;
+    delete map[cKey(th)];if(!Object.keys(map).length)delete store[k];
+    save();t._xlSig=null;apply(t);sched();
+  }
+  function resetTable(t){delete store[tKey(t)];save();t._xlSig=null;apply(t);sched();}
+  function resetAll(){store={};save();document.querySelectorAll("table.xl-fixed").forEach(function(t){t._xlSig=null;clear(t);});sched();}
+
+  var pend=0;
+  function scan(){
+    pend=0;
+    document.querySelectorAll("table.dt-table,table.nv-table").forEach(function(t){
+      var cs=cells(t);if(!cs)return;
+      if(mq.matches)cs.forEach(function(th){
+        if(!th.querySelector(":scope>.xl-rz")){var h=document.createElement("span");h.className="xl-rz";h.title=TIP;th.appendChild(h);}
+      });
+      var k=tKey(t),map=store[k],r=headRow(t);
+      var sig=mq.matches+"|"+k+"|"+cs.map(cKey).join("\u0001")+"|"+(map?JSON.stringify(map):"");
+      if(t._xlSig===sig&&t._xlRow===r)return;
+      if(apply(t)!==false){t._xlSig=sig;t._xlRow=r;}
+    });
+  }
+  function sched(){if(!pend)pend=requestAnimationFrame(scan);}
+  window.xlColwRescan=sched;
+
+  var tip=null,drag=null;
+  function tipAt(x,y,w){
+    if(!tip){tip=document.createElement("div");tip.className="xl-tip";document.body.appendChild(tip);}
+    tip.textContent="Largura: "+w+" px";tip.style.left=(x+14)+"px";tip.style.top=(y-30)+"px";tip.style.display="block";
+  }
+  document.addEventListener("pointerdown",function(e){
+    var h=e.target.closest&&e.target.closest(".xl-rz");
+    if(!h||!mq.matches||e.button!==0)return;
+    var th=h.parentElement,t=th.closest("table");if(!t||!cells(t))return;
+    e.preventDefault();e.stopPropagation();
+    try{h.setPointerCapture(e.pointerId);}catch(_){}
+    drag={t:t,th:th,h:h,x:e.clientX,started:false};
+  },true);
+  document.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    e.preventDefault();e.stopPropagation();
+    var dx=e.clientX-drag.x;
+    if(!drag.started){
+      if(Math.abs(dx)<3)return;
+      var cs=cells(drag.t);if(!cs){drag=null;return;}
+      var map=freeze(drag.t,cs);drag.ck=cKey(drag.th);drag.k=tKey(drag.t);
+      drag.w0=map[drag.ck];drag.rest=parseFloat(drag.t.style.width)-drag.w0;drag.w=drag.w0;drag.started=true;
+      document.body.classList.add("xl-dragging");drag.h.classList.add("xl-on");
+    }
+    drag.w=Math.max(MIN,Math.round(drag.w0+dx));
+    drag.th.style.width=drag.w+"px";
+    drag.t.style.setProperty("width",(drag.rest+drag.w)+"px","important");
+    tipAt(e.clientX,e.clientY,drag.w);
+  },true);
+  function end(e){
+    if(!drag)return;
+    var d=drag;drag=null;
+    if(!d.started)return;
+    if(e){e.preventDefault();e.stopPropagation();}
+    document.body.classList.remove("xl-dragging");d.h.classList.remove("xl-on");
+    if(tip)tip.style.display="none";
+    (store[d.k]=store[d.k]||{})[d.ck]=d.w;save();d.t._xlSig=null;sched();
+    // engole o click que o navegador dispara após soltar (não ordenar/abrir nada sem querer)
+    var swallow=function(ev){ev.stopPropagation();ev.preventDefault();};
+    document.addEventListener("click",swallow,true);setTimeout(function(){document.removeEventListener("click",swallow,true);},0);
+  }
+  document.addEventListener("pointerup",end,true);
+  document.addEventListener("pointercancel",end,true);
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".xl-rz")){e.stopPropagation();e.preventDefault();}},true);
+  document.addEventListener("dblclick",function(e){
+    var h=e.target.closest&&e.target.closest(".xl-rz");if(!h||!mq.matches)return;
+    e.preventDefault();e.stopPropagation();
+    var th=h.parentElement,t=th.closest("table");if(!t||!cells(t))return;
+    setCol(t,th,fit(t,th));
+  },true);
+
+  var menu=null;
+  function closeMenu(){if(menu){menu.remove();menu=null;}}
+  document.addEventListener("contextmenu",function(e){
+    if(!mq.matches||!e.target.closest)return;
+    var th=e.target.closest("th");if(!th)return;
+    if(e.target.closest('[contenteditable="true"],input,select,textarea'))return;
+    var t=th.closest("table.dt-table,table.nv-table");if(!t||th.parentElement!==headRow(t))return;
+    e.preventDefault();closeMenu();
+    var custom=!!store[tKey(t)];
+    menu=document.createElement("div");menu.className="xl-menu";
+    menu.innerHTML='<button data-a="fit">Autoajustar esta coluna ao conteúdo</button>'+
+      (custom?'<button data-a="col">Restaurar largura padrão desta coluna</button><button data-a="tbl">Restaurar larguras padrão desta tabela</button>':'')+
+      '<hr><button data-a="all">Restaurar larguras padrão de todas as tabelas</button>';
+    document.body.appendChild(menu);
+    var mw=menu.offsetWidth,mh=menu.offsetHeight;
+    menu.style.left=Math.min(e.clientX,innerWidth-mw-6)+"px";menu.style.top=Math.min(e.clientY,innerHeight-mh-6)+"px";
+    menu.addEventListener("click",function(ev){
+      var b=ev.target.closest("button");if(!b)return;
+      var a=b.dataset.a;closeMenu();
+      if(a==="fit")setCol(t,th,fit(t,th));
+      else if(a==="col")resetCol(t,th);
+      else if(a==="tbl")resetTable(t);
+      else if(a==="all")resetAll();
+    });
+  },true);
+  document.addEventListener("pointerdown",function(e){if(menu&&!menu.contains(e.target))closeMenu();},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+  window.addEventListener("scroll",closeMenu,true);
+
+  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("click",sched);
+  if(mq.addEventListener)mq.addEventListener("change",function(){document.querySelectorAll("table.dt-table,table.nv-table").forEach(function(t){t._xlSig=null;});sched();});
+  sched();
 })();
 </script>
 </body></html>
