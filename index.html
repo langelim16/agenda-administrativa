@@ -1484,8 +1484,9 @@ p{text-wrap:pretty}
   .mn-sbtn svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .mn-list{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;margin:0 -10px;padding:0 10px;scrollbar-width:none}
   .mn-list::-webkit-scrollbar{display:none}
-  .mn-foot{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.2)}
+  .mn-foot{flex:none;display:flex;flex-direction:row;align-items:center;gap:2px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.2)}
   .mn-foot .nav-sep{display:none}
+  .appnav .mn-foot .nav-item{width:auto;flex:1 1 0;min-width:0}
   .appnav .nav-item{flex-direction:row;justify-content:flex-start;align-items:center;width:100%;height:38px;flex:none;gap:0;padding:0 0 0 11px;border-radius:12px;color:rgba(255,255,255,.92)}
   .appnav .nav-item .nav-ic{flex:none}
   .appnav .nav-item .nav-lbl{overflow:hidden;white-space:nowrap;max-width:170px;margin-left:12px;padding:0;font-size:12.5px;font-weight:600;letter-spacing:.5px;text-align:left;line-height:1.2;transition:opacity .25s ease,max-width .38s cubic-bezier(.32,.72,0,1),margin-left .38s cubic-bezier(.32,.72,0,1)}
@@ -1505,16 +1506,37 @@ p{text-wrap:pretty}
   .appnav:not(.mn-col) .nav-sep:has(+ .nav-grp){display:none}
   .mn-hide{display:none!important}
   .mn-empty.on{display:block;padding:12px;font-size:12px;color:rgba(255,255,255,.84)}
-  .mn-user.on{display:flex;align-items:center;width:100%;height:42px;flex:none;padding:0 0 0 7px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.92);font-family:var(--sans);text-align:left;cursor:pointer}
+  .mn-user.on{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;margin-left:auto;padding:0;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.92);cursor:pointer}
   .mn-user:hover{background:rgba(255,255,255,.14)}
-  .mn-av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:700}
-  .mn-ut{overflow:hidden;white-space:nowrap;max-width:170px;margin-left:10px;transition:opacity .25s ease,max-width .38s cubic-bezier(.32,.72,0,1),margin-left .38s cubic-bezier(.32,.72,0,1)}
-  .mn-ut span{display:block;line-height:1.3}
-  .mn-un{font-size:12.5px;font-weight:700;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-  .mn-us{font-size:11px;color:rgba(255,255,255,.82)}
-  .mn-col .mn-ut{max-width:0;opacity:0;margin-left:0}
+  .mn-user svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  /* recolhido: CONFIG USERS e Sair lado a lado (o rodapé invade o padding do painel: 56px úteis) */
+  .mn-col .mn-foot{margin-left:-6px;margin-right:-6px;justify-content:center}
+  .appnav.mn-col .mn-foot .nav-item{flex:none;width:27px;height:32px;padding:0;justify-content:center}
+  .appnav.mn-col #nav_admin .nav-ic{font-size:18px;width:auto}
+  .appnav.mn-col .mn-user.on{width:27px;height:32px;margin-left:0}
+  .appnav.mn-col .mn-user svg{width:18px;height:18px}
 }
 @media(min-width:1700px){body.mn-wide{padding-left:290px}}
+/* Cabeçalho de cada aba: o mesmo vidro translúcido do menu lateral (desktop) */
+@media(min-width:769px){
+  header{background:color-mix(in srgb,var(--header-bg) 80%,transparent);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 10px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+  [data-theme="dark"] header{background:color-mix(in srgb,color-mix(in srgb,var(--header-bg) 55%,#000) 76%,transparent);border-color:rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+  header .brand .sub{color:rgba(255,255,255,.86)}
+}
+/* Telas baixas: menu compacto para a lista inteira (até FINANÇAS) caber sem rolar */
+@media(min-width:769px) and (max-height:780px){
+  .appnav{top:10px;bottom:10px;padding:10px}
+  .mn-brand{height:40px;margin-bottom:4px;padding-left:4px}
+  .mn-brand .crest{width:36px;height:36px}
+  .mn-search{height:34px;margin-bottom:4px}
+  .mn-col .mn-sbtn{height:34px;margin-bottom:4px}
+  .appnav .nav-item{height:34px}
+  .nav-grp{height:24px;margin-top:4px}
+  .appnav .nav-sep{margin:4px 12px}
+  .mn-foot{margin-top:4px;padding-top:4px}
+  .mn-user.on{height:34px}
+  .appnav.mn-col .mn-foot .nav-item,.appnav.mn-col .mn-user.on{height:30px}
+}
 </style>
 </head>
 <body>
@@ -1550,7 +1572,7 @@ p{text-wrap:pretty}
   <div class="mn-foot">
   <div class="nav-sep" id="nav_admin_sep" aria-hidden="true" style="display:none"></div>
   <button class="nav-item" id="nav_admin" style="display:none" title="Administração — visível somente para o administrador"><span class="nav-ic">⚙</span><span class="nav-lbl">CONFIG USERS</span></button>
-  <button class="mn-user" id="mn_user" type="button"><span class="mn-av">U</span><span class="mn-ut"><span class="mn-un">Conta</span><span class="mn-us">Sair do sistema</span></span></button>
+  <button class="mn-user" id="mn_user" type="button" aria-label="Sair da conta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></button>
   </div>
 </nav>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("aa_nav_v1")||"null"),c=s&&typeof s.col==="boolean"?s.col:innerWidth<1700;document.getElementById("appnav").classList.toggle("mn-col",c);document.body.classList.toggle("mn-wide",!c);}catch(e){}})();</script>
@@ -16299,7 +16321,7 @@ table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!imp
 })();
 </script>
 <script id="mn-js">
-/* Menu lateral flutuante: recolher/expandir, busca de módulo, grupos recolhíveis, tooltip (recolhido), chip de conta. */
+/* Menu lateral flutuante: recolher/expandir, busca de módulo, grupos recolhíveis, tooltip (recolhido), botão Sair. */
 (function(){
   var nav=document.getElementById("appnav"),list=document.getElementById("mn_list"),hnd=document.getElementById("mn_hnd"),
       inp=document.getElementById("mn_q"),sbtn=document.getElementById("mn_sbtn"),usr=document.getElementById("mn_user"),emp=document.getElementById("mn_empty");
@@ -16311,7 +16333,7 @@ table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!imp
   var tip=document.createElement("div");tip.className="mn-tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
   function hideTip(){tip.classList.remove("on");}
   function showTip(el){
-    if(!st.col||!matchMedia("(min-width:769px)").matches)return;
+    if((!st.col&&!el.classList.contains("mn-user"))||!matchMedia("(min-width:769px)").matches)return;
     var l=el.querySelector(".nav-lbl"),t=el.getAttribute("data-tip")||(l&&l.textContent)||"";
     if(!t)return;var r=el.getBoundingClientRect();
     tip.textContent=t;tip.style.left=(r.right+12)+"px";tip.style.top=(r.top+r.height/2)+"px";tip.classList.add("on");
@@ -16363,15 +16385,13 @@ table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!imp
   nav.addEventListener("focusin",function(e){var t=e.target;if(t.matches&&t.matches(":focus-visible")){var el=t.closest(".nav-item,.mn-sbtn,.mn-user");if(el)showTip(el);}});
   nav.addEventListener("focusout",hideTip);
   list.addEventListener("scroll",hideTip);
-  // chip de conta (mesma ação do botão "⏻" do cabeçalho)
+  // botão Sair (mesma ação do botão "⏻" do cabeçalho)
   window.mnPaintUser=function(){
     if(!usr)return;
     var A=window.__mnAuth||{},on=!!A.on,who=A.email||"conta";
     usr.classList.toggle("on",on);if(!on)return;
     var nm=who.split("@")[0]||"conta";
-    usr.querySelector(".mn-av").textContent=(nm.charAt(0)||"U").toUpperCase();
-    usr.querySelector(".mn-un").textContent=nm;
-    usr.setAttribute("aria-label","Sair da conta "+who);usr.setAttribute("data-tip",nm);
+    usr.setAttribute("aria-label","Sair da conta "+who);usr.setAttribute("data-tip","Sair ("+nm+")");
     usr.onclick=function(){if(confirm("Sair da conta "+who+"?")&&A.out)A.out();};
   };
   setCol(st.col,false);
