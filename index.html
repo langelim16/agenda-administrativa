@@ -1449,33 +1449,111 @@ p{text-wrap:pretty}
 .kpi,.stats-card,.ovw-card{contain:layout paint}
 .appnav{transform:translateZ(0)}
 </style>
+<style id="mn-css">
+/* ═══ Menu lateral flutuante (opção C): painel de vidro retrátil. Só desktop ≥769px; no celular a barra inferior fica como está. ═══ */
+.mn-hnd,.mn-brand,.mn-search,.mn-sbtn,.mn-user,.mn-empty{display:none}
+.mn-list,.mn-foot{display:contents}
+#nav_admin{order:-1}
+#nav_admin .nav-ic{font-size:26px}
+.mn-tip{position:fixed;z-index:700;left:0;top:0;padding:6px 11px;border-radius:9px;background:#0b1118;color:#fff;font:600 12px var(--sans);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-4px,-50%);transition:opacity .15s ease,transform .15s ease}
+.mn-tip.on{opacity:1;transform:translate(0,-50%)}
+@media(min-width:769px){
+  body{padding-left:100px;transition:padding-left .38s cubic-bezier(.32,.72,0,1),background-color .4s ease}
+  /* abaixo de 1700px o painel aberto flutua POR CIMA do conteúdo (sem rolagem lateral nas tabelas); a partir daí ele empurra */
+  .appnav{left:14px;top:14px;bottom:14px;width:66px;box-sizing:border-box;padding:12px 10px;gap:2px;align-items:stretch;justify-content:flex-start;overflow:visible;border-radius:24px;border:1px solid rgba(255,255,255,.22);background:color-mix(in srgb,var(--header-bg) 80%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);transition:width .38s cubic-bezier(.32,.72,0,1)}
+  .appnav:not(.mn-col){width:256px}
+  [data-theme="dark"] .appnav{background:color-mix(in srgb,color-mix(in srgb,var(--header-bg) 55%,#000) 76%,transparent);border-color:rgba(255,255,255,.1);box-shadow:0 22px 56px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+  .mn-hnd{display:flex;position:absolute;right:-14px;top:50%;margin-top:-14px;width:28px;height:28px;padding:0;border-radius:50%;align-items:center;justify-content:center;z-index:5;background:var(--solid);color:var(--text);border:1px solid var(--border2);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+  .mn-hnd svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .38s cubic-bezier(.32,.72,0,1)}
+  .mn-col .mn-hnd svg{transform:rotate(180deg)}
+  .mn-brand{display:flex;align-items:center;height:44px;padding-left:2px;margin-bottom:6px;flex:none;color:#fff}
+  .mn-brand .crest{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+  .mn-bt{overflow:hidden;white-space:nowrap;margin-left:12px;max-width:170px;transition:opacity .25s ease,max-width .38s cubic-bezier(.32,.72,0,1),margin-left .38s cubic-bezier(.32,.72,0,1)}
+  .mn-bt b{display:block;font-size:13px;letter-spacing:1.2px;font-weight:700;line-height:1.3}
+  .mn-bt span{display:block;font-size:11px;color:rgba(255,255,255,.82);line-height:1.3}
+  .mn-col .mn-bt{max-width:0;opacity:0;margin-left:0}
+  .mn-search{display:flex;align-items:center;gap:8px;height:38px;flex:none;box-sizing:border-box;padding:0 12px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#eef2f6;cursor:text}
+  .mn-search:focus-within{border-color:rgba(255,255,255,.5)}
+  .mn-search svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mn-search input[type="search"]{flex:1;min-width:0;width:100%;height:auto;min-height:0;padding:0;margin:0;border:0;outline:0;box-shadow:none;background:transparent;color:#fff;font:600 13px var(--sans);letter-spacing:.3px;-webkit-appearance:none;appearance:none}
+  .mn-search input::placeholder{color:rgba(238,242,246,.72)}
+  .mn-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .mn-col .mn-search{display:none}
+  .mn-col .mn-sbtn{display:flex;align-items:center;width:100%;height:38px;flex:none;padding:0 0 0 11px;margin-bottom:6px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.92);cursor:pointer}
+  .mn-sbtn:hover{background:rgba(255,255,255,.14)}
+  .mn-sbtn svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mn-list{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;margin:0 -10px;padding:0 10px;scrollbar-width:none}
+  .mn-list::-webkit-scrollbar{display:none}
+  .mn-foot{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.2)}
+  .mn-foot .nav-sep{display:none}
+  .appnav .nav-item{flex-direction:row;justify-content:flex-start;align-items:center;width:100%;height:38px;flex:none;gap:0;padding:0 0 0 11px;border-radius:12px;color:rgba(255,255,255,.92)}
+  .appnav .nav-item .nav-ic{flex:none}
+  .appnav .nav-item .nav-lbl{overflow:hidden;white-space:nowrap;max-width:170px;margin-left:12px;padding:0;font-size:12.5px;font-weight:600;letter-spacing:.5px;text-align:left;line-height:1.2;transition:opacity .25s ease,max-width .38s cubic-bezier(.32,.72,0,1),margin-left .38s cubic-bezier(.32,.72,0,1)}
+  .mn-col .nav-item .nav-lbl{max-width:0;opacity:0;margin-left:0}
+  .appnav .nav-item.active{background:rgba(255,255,255,.15);color:#fff}
+  .appnav .nav-item.active .nav-ic{color:#a9c6f2}
+  .appnav .nav-item::before{left:-5px;background:#8fb4ea;box-shadow:0 0 8px rgba(143,180,234,.6)}
+  .appnav .nav-item.active::before{height:24px}
+  #nav_admin .nav-ic{font-size:20px;width:21px;line-height:1}
+  .nav-grp{display:flex;align-items:center;width:100%;height:28px;flex:none;margin:6px 0 0;padding:0 8px 0 12px;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.86);font:700 10px var(--sans);letter-spacing:1px;text-transform:uppercase;text-align:left;cursor:pointer}
+  .nav-grp:hover{background:rgba(255,255,255,.1)}
+  .nav-grp span{flex:1;white-space:nowrap}
+  .nav-grp .mn-chev{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+  .nav-grp[aria-expanded="false"] .mn-chev{transform:rotate(-90deg)}
+  .mn-col .nav-grp{display:none}
+  .appnav .nav-sep{width:auto;height:1px;margin:6px 12px;flex:none;background:rgba(255,255,255,.2)}
+  .appnav:not(.mn-col) .nav-sep:has(+ .nav-grp){display:none}
+  .mn-hide{display:none!important}
+  .mn-empty.on{display:block;padding:12px;font-size:12px;color:rgba(255,255,255,.84)}
+  .mn-user.on{display:flex;align-items:center;width:100%;height:42px;flex:none;padding:0 0 0 7px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.92);font-family:var(--sans);text-align:left;cursor:pointer}
+  .mn-user:hover{background:rgba(255,255,255,.14)}
+  .mn-av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:700}
+  .mn-ut{overflow:hidden;white-space:nowrap;max-width:170px;margin-left:10px;transition:opacity .25s ease,max-width .38s cubic-bezier(.32,.72,0,1),margin-left .38s cubic-bezier(.32,.72,0,1)}
+  .mn-ut span{display:block;line-height:1.3}
+  .mn-un{font-size:12.5px;font-weight:700;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .mn-us{font-size:11px;color:rgba(255,255,255,.82)}
+  .mn-col .mn-ut{max-width:0;opacity:0;margin-left:0}
+}
+@media(min-width:1700px){body.mn-wide{padding-left:290px}}
+</style>
 </head>
 <body>
 
 
 <canvas id="app_sea" aria-hidden="true"></canvas>
-<nav class="appnav" id="appnav" aria-label="Seções">
-  <button class="nav-item" id="nav_admin" style="display:none" title="Administração — visível somente para o administrador"><span class="nav-ic" style="font-size:26px">⚙</span><span class="nav-lbl">CONFIG USERS</span></button>
-  <div class="nav-sep" id="nav_admin_sep" aria-hidden="true" style="display:none"></div>
+<nav class="appnav mn-col" id="appnav" aria-label="Seções">
+  <button class="mn-hnd" id="mn_hnd" type="button" aria-label="Expandir menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+  <div class="mn-brand"><div class="crest" id="mn_crest"><span id="mn_crest_c"><span>AA</span></span></div><div class="mn-bt"><b>AGENDA ADMIN</b><span>Logística · CHN-4</span></div></div>
+  <label class="mn-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5L20 20"></path></svg><input id="mn_q" type="search" placeholder="Buscar módulo…" aria-label="Buscar módulo" autocomplete="off"></label>
+  <button class="mn-sbtn" id="mn_sbtn" type="button" aria-label="Buscar módulo" data-tip="Buscar módulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5L20 20"></path></svg></button>
+  <div class="mn-list" id="mn_list">
   <button class="nav-item" data-view="importar" title="Importar planilhas mensais"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 3v10.5"></path><path d="M8 10l4 4 4-4"></path><path d="M4.5 16.5v2.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"></path></svg></span><span class="nav-lbl">IMPORTAR DOCS</span></button>
   <div class="nav-sep" aria-hidden="true"></div>
   <button class="nav-item active" aria-current="page" data-view="agenda" title="Agenda Administrativa"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="2"></rect><path d="M9 3.5V2.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"></path><line x1="8.5" y1="9" x2="15.5" y2="9"></line><line x1="8.5" y1="12.5" x2="15.5" y2="12.5"></line><line x1="8.5" y1="16" x2="13" y2="16"></line></svg></span><span class="nav-lbl">AGENDA ADMIN</span></button>
   <button class="nav-item" data-view="pessoal" title="Pessoal"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.2"></circle><path d="M3.5 19.5c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6"></path><circle cx="17.5" cy="8.5" r="2.4"></circle><path d="M15.3 13.7c2.4.3 4.2 2.4 4.2 5.3"></path></svg></span><span class="nav-lbl">Pessoal</span></button>
   <div class="nav-sep" aria-hidden="true"></div>
-  <div class="nav-grp" aria-hidden="true">Meios</div>
+  <button class="nav-grp" type="button" data-grp="meios" aria-expanded="true"><span>Meios</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
   <button class="nav-item" data-view="navios" title="Controle de CONDEF"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2"></circle><line x1="12" y1="7.5" x2="12" y2="19"></line><line x1="8" y1="11" x2="16" y2="11"></line><path d="M5 14a7 7 0 0 0 14 0"></path><path d="M5 14l-1.5-1"></path><path d="M19 14l1.5-1"></path></svg></span><span class="nav-lbl">CONDEF</span></button>
   <button class="nav-item" data-view="clg" title="Controle de CLG"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M6 21V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v15"></path><line x1="5" y1="21" x2="15" y2="21"></line><path d="M14 9h2a2 2 0 0 1 2 2v2.3a1.7 1.7 0 0 0 1.7 1.7"></path><path d="M18 6.5l1.6 1.6a1 1 0 0 1 .4.8V11"></path><line x1="8" y1="6" x2="12" y2="6"></line></svg></span><span class="nav-lbl">CLG</span></button>
   <button class="nav-item" data-view="horas" title="Horas Motores"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span><span class="nav-lbl">HORAS MOTORES</span></button>
   <button class="nav-item" data-view="ppss" title="Controle de PPSS"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"></path><path d="M14 3.5v4a1 1 0 0 0 1 1h4"></path><line x1="8" y1="12.5" x2="15" y2="12.5"></line><line x1="8" y1="16" x2="13" y2="16"></line></svg></span><span class="nav-lbl">PPSS</span></button>
   <div class="nav-sep" aria-hidden="true"></div>
-  <div class="nav-grp" aria-hidden="true">Administração</div>
+  <button class="nav-grp" type="button" data-grp="adm" aria-expanded="true"><span>Administração</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
   <button class="nav-item" data-view="garagem" title="Garagem — Controle de Viaturas"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M2.5 6.5h10v9h-10z"></path><path d="M12.5 10h4.3l3.2 3.2v2.3h-7.5z"></path><circle cx="7" cy="17.8" r="1.8"></circle><circle cx="17" cy="17.8" r="1.8"></circle><line x1="8.8" y1="17.8" x2="15.2" y2="17.8"></line></svg></span><span class="nav-lbl">GARAGEM</span></button>
   <button class="nav-item" data-view="obras" title="Obras da OM"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M2.8 17.4h18.4"></path><path d="M5.8 17.4v-2.2a6.2 6.2 0 0 1 12.4 0v2.2"></path><path d="M9.7 9.6V6.4a1.2 1.2 0 0 1 1.2-1.2h2.2a1.2 1.2 0 0 1 1.2 1.2v3.2"></path></svg></span><span class="nav-lbl">OBRAS OM</span></button>
   
   <div class="nav-sep" aria-hidden="true"></div>
-  <div class="nav-grp" aria-hidden="true">Intendência</div>
+  <button class="nav-grp" type="button" data-grp="int" aria-expanded="true"><span>Intendência</span><svg class="mn-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
   <button class="nav-item" data-view="licitacoes" title="Finanças"><span class="nav-ic"><svg viewBox="0 0 24 24"><line x1="12" y1="2.5" x2="12" y2="21.5"></line><path d="M16.5 6.5H10.2a3.4 3.4 0 0 0 0 6.8h3.6a3.4 3.4 0 0 1 0 6.8H7"></path></svg></span><span class="nav-lbl">FINANÇAS</span></button>
+  <div class="mn-empty" id="mn_empty">Nenhum módulo encontrado.</div>
+  </div>
+  <div class="mn-foot">
+  <div class="nav-sep" id="nav_admin_sep" aria-hidden="true" style="display:none"></div>
+  <button class="nav-item" id="nav_admin" style="display:none" title="Administração — visível somente para o administrador"><span class="nav-ic">⚙</span><span class="nav-lbl">CONFIG USERS</span></button>
+  <button class="mn-user" id="mn_user" type="button"><span class="mn-av">U</span><span class="mn-ut"><span class="mn-un">Conta</span><span class="mn-us">Sair do sistema</span></span></button>
+  </div>
 </nav>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("aa_nav_v1")||"null"),c=s&&typeof s.col==="boolean"?s.col:innerWidth<1700;document.getElementById("appnav").classList.toggle("mn-col",c);document.body.classList.toggle("mn-wide",!c);}catch(e){}})();</script>
 <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 <div class="sync-banner" id="sync_banner" role="alert">⚠ SEM SINCRONIZAÇÃO — suas alterações estão sendo salvas SOMENTE neste dispositivo e NÃO são compartilhadas com a equipe.<button type="button" onclick="location.reload()">🔄 Tentar reconectar</button></div>
 <div class="aa-login" id="aa_login">
@@ -2577,6 +2655,7 @@ function aaPaintAuth(){
   var na=document.getElementById("nav_admin"),ns=document.getElementById("nav_admin_sep");
   if(na)na.style.display=aaIsAdmin()?"":"none";
   if(ns)ns.style.display=aaIsAdmin()?"":"none";
+  window.__mnAuth={on:aaLoggedIn(),email:aaSession&&aaSession.email,out:aaLogout};if(window.mnPaintUser)mnPaintUser();
   var btns=document.querySelectorAll(".aa-authbtn");if(!btns.length)return;
   btns.forEach(function(b){
     if(aaLoggedIn()){
@@ -4803,7 +4882,7 @@ function passF(i){
 function applyTheme(){var lg=document.body&&document.body.classList.contains("aa-login-open");document.documentElement.setAttribute("data-theme",lg?"dark":theme);document.querySelectorAll(".theme-toggle-btn").forEach(function(b){b.textContent=theme==="light"?"🌙 Noturno":"☀ Diurno";});}
 var PAL0={danger:"#bb4f3f",warning:"#ad8226",success:"#47906c"};
 function applyPalette(){var p=(typeof cfg!=="undefined"&&cfg&&cfg.palette)||PAL0,r=document.documentElement.style;r.setProperty("--c-red",p.danger||PAL0.danger);r.setProperty("--c-amber",p.warning||PAL0.warning);r.setProperty("--c-gold",p.warning||PAL0.warning);r.setProperty("--c-teal",p.success||PAL0.success);}
-function applyHdr(){document.documentElement.style.setProperty("--header-bg",cfg.headerColor||"#2f3a44");var el=document.getElementById("crestEl"),inn=document.getElementById("crestContent");inn.innerHTML='<img src="'+cfg.crestImg+'" alt="">';el.style.background="none";applyTabHeaders();applyPalette();renderLegend();renderProfile();}
+function applyHdr(){document.documentElement.style.setProperty("--header-bg",cfg.headerColor||"#2f3a44");var el=document.getElementById("crestEl"),inn=document.getElementById("crestContent");inn.innerHTML='<img src="'+cfg.crestImg+'" alt="">';el.style.background="none";var mc=document.getElementById("mn_crest_c");if(mc)mc.innerHTML=inn.innerHTML;applyTabHeaders();applyPalette();renderLegend();renderProfile();}
 
 /* ── RENDER ── */
 function renderYear(){
@@ -16048,6 +16127,86 @@ table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!imp
   document.addEventListener("click",sched);
   if(mq.addEventListener)mq.addEventListener("change",function(){document.querySelectorAll("table.dt-table,table.nv-table").forEach(function(t){t._xlSig=null;});sched();});
   sched();
+})();
+</script>
+<script id="mn-js">
+/* Menu lateral flutuante: recolher/expandir, busca de módulo, grupos recolhíveis, tooltip (recolhido), chip de conta. */
+(function(){
+  var nav=document.getElementById("appnav"),list=document.getElementById("mn_list"),hnd=document.getElementById("mn_hnd"),
+      inp=document.getElementById("mn_q"),sbtn=document.getElementById("mn_sbtn"),usr=document.getElementById("mn_user"),emp=document.getElementById("mn_empty");
+  if(!nav||!list||!hnd||!inp)return;
+  var KEY="aa_nav_v1",st={col:nav.classList.contains("mn-col"),colSet:false,closed:{}};
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv){if(sv.closed&&typeof sv.closed==="object")st.closed=sv.closed;if(typeof sv.col==="boolean")st.colSet=true;}}catch(e){}
+  function save(){try{var o={closed:st.closed};if(st.colSet)o.col=st.col;localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
+  var tip=document.createElement("div");tip.className="mn-tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+  function hideTip(){tip.classList.remove("on");}
+  function showTip(el){
+    if(!st.col||!matchMedia("(min-width:769px)").matches)return;
+    var l=el.querySelector(".nav-lbl"),t=el.getAttribute("data-tip")||(l&&l.textContent)||"";
+    if(!t)return;var r=el.getBoundingClientRect();
+    tip.textContent=t;tip.style.left=(r.right+12)+"px";tip.style.top=(r.top+r.height/2)+"px";tip.classList.add("on");
+  }
+  function apply(){
+    var q=norm(inp.value).trim(),col=st.col,cur=null,gi={},any=false;
+    Array.prototype.forEach.call(list.children,function(k){
+      if(k.classList.contains("nav-sep")){cur=null;k.classList.toggle("mn-hide",!!q);return;}
+      if(k.classList.contains("nav-grp")){cur=k.dataset.grp;gi[cur]={h:k,n:0};return;}
+      if(!k.classList.contains("nav-item"))return;
+      var lb=k.querySelector(".nav-lbl"),hit=!q||norm((lb?lb.textContent:"")+" "+(k.title||k.getAttribute("data-ttl")||"")).indexOf(q)>-1;
+      var open=!cur||col||!!q||!st.closed[cur],show=hit&&open;
+      k.classList.toggle("mn-hide",!show);
+      if(show)any=true;
+      if(cur&&hit)gi[cur].n++;
+    });
+    Object.keys(gi).forEach(function(g){
+      var h=gi[g].h;
+      h.setAttribute("aria-expanded",(!!st.closed[g]&&!q)?"false":"true");
+      h.classList.toggle("mn-hide",!!q&&!gi[g].n);
+    });
+    if(emp)emp.classList.toggle("on",!!q&&!any);
+    // recolhido: tooltip próprio no lugar do title nativo (evita duas dicas)
+    nav.querySelectorAll(".nav-item").forEach(function(b){
+      if(col){if(b.hasAttribute("title")){b.setAttribute("data-ttl",b.getAttribute("title"));b.removeAttribute("title");}}
+      else if(b.hasAttribute("data-ttl")){b.setAttribute("title",b.getAttribute("data-ttl"));b.removeAttribute("data-ttl");}
+    });
+  }
+  function setCol(c,user){
+    st.col=c;if(user)st.colSet=true;
+    nav.classList.toggle("mn-col",c);document.body.classList.toggle("mn-wide",!c);
+    hnd.setAttribute("aria-expanded",c?"false":"true");hnd.setAttribute("aria-label",c?"Expandir menu":"Recolher menu");
+    if(c)inp.value="";
+    hideTip();apply();if(user)save();
+  }
+  hnd.onclick=function(){setCol(!st.col,true);};
+  if(sbtn)sbtn.onclick=function(){setCol(false,true);setTimeout(function(){inp.focus();},420);};
+  inp.addEventListener("input",apply);
+  inp.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){inp.value="";apply();}
+    else if(e.key==="Enter"){var f=list.querySelector(".nav-item:not(.mn-hide)");if(f){e.preventDefault();f.click();}}
+  });
+  list.addEventListener("click",function(e){
+    var h=e.target.closest(".nav-grp");if(!h||st.col)return;
+    var g=h.dataset.grp;st.closed[g]=!st.closed[g];save();apply();
+  });
+  nav.addEventListener("mouseover",function(e){var el=e.target.closest(".nav-item,.mn-sbtn,.mn-user");if(el)showTip(el);else hideTip();});
+  nav.addEventListener("mouseleave",hideTip);
+  nav.addEventListener("focusin",function(e){var t=e.target;if(t.matches&&t.matches(":focus-visible")){var el=t.closest(".nav-item,.mn-sbtn,.mn-user");if(el)showTip(el);}});
+  nav.addEventListener("focusout",hideTip);
+  list.addEventListener("scroll",hideTip);
+  // chip de conta (mesma ação do botão "⏻" do cabeçalho)
+  window.mnPaintUser=function(){
+    if(!usr)return;
+    var A=window.__mnAuth||{},on=!!A.on,who=A.email||"conta";
+    usr.classList.toggle("on",on);if(!on)return;
+    var nm=who.split("@")[0]||"conta";
+    usr.querySelector(".mn-av").textContent=(nm.charAt(0)||"U").toUpperCase();
+    usr.querySelector(".mn-un").textContent=nm;
+    usr.setAttribute("aria-label","Sair da conta "+who);usr.setAttribute("data-tip",nm);
+    usr.onclick=function(){if(confirm("Sair da conta "+who+"?")&&A.out)A.out();};
+  };
+  setCol(st.col,false);
+  window.mnPaintUser();
 })();
 </script>
 </body></html>
