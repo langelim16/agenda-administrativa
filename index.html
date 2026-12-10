@@ -1676,7 +1676,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 </header>
 
 <div class="dt-section-head">
-  <div class="dt-title-wrap"><h3 class="dt-table-title">Condição de Eficiência dos Meios</h3><span class="last-edit" id="nv_lvad_hint" title="Meios com LVAD em Obs. ou Previsão Término. Aparecem em Editar." hidden></span><span class="last-edit" id="nv_table_lastedit"></span></div>
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Condição de Eficiência dos Meios</h3><span class="last-edit" id="nv_table_lastedit"></span></div>
   <div class="nv-toolbar">
   <button class="nv-editbtn blue" id="nv_condef_alt_btn">+ Inserir alteração</button>
   <button class="nv-editbtn" id="nv_condef_edit_btn">Editar períodos lançados</button>
@@ -7143,10 +7143,12 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     renderThead(document.getElementById("nv_thead"),navCols,editing,"nv-actions-col",NAVIOS_FIXED_KEYS);
     var colspan=navCols.length+1;
     // Meios em LVAD ficam fora da tabela na leitura (aparecem ao editar, para poder tirar a marcação).
-    var vis=editing?navShips:navShips.filter(function(n){return!navIsLvad(n);});
-    var nOcultos=navShips.length-vis.length;
-    var hint=document.getElementById("nv_lvad_hint");
-    if(hint){hint.hidden=!nOcultos;hint.textContent=nOcultos?"· "+nOcultos+" em LVAD oculta"+(nOcultos>1?"s":""):"";}
+    // Botão abaixo da tabela mostra/oculta os LVAD (navShowLvad, só na sessão; volta oculto ao recarregar).
+    var nLvad=editing?0:navShips.filter(navIsLvad).length;
+    var vis=(editing||navShowLvad)?navShips:navShips.filter(function(n){return!navIsLvad(n);});
+    var lvadRow=nLvad?'<tr class="dt-addrow-tr"><td colspan="'+colspan+'" style="text-align:center">'+
+      '<button type="button" class="nv-editbtn" id="nv_lvad_toggle" title="Meios com LVAD em Obs. ou Previsão Término">'+
+      (navShowLvad?'Ocultar meios em LVAD':'Mostrar '+nLvad+(nLvad>1?' meios':' meio')+' em LVAD')+'</button></td></tr>':'';
     tb.innerHTML=vis.map(function(n){
       var auto=navPrevAlert(n);
       var bg=NAV_ROWBG[n.rowColor]||(auto?NAV_AUTOBG[auto]:"");
@@ -7154,7 +7156,9 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         navCols.map(function(col){return colTd(n,col,editing,"nv-cell","nv-cell-ro");}).join("")+
         navColorTd(n.id,n.rowColor,editing)+
       '</tr>';
-    }).join("")+(editing?'<tr class="nv-addrow-tr"><td colspan="'+colspan+'"><button class="nv-addrow" id="nv_addrow">+ Adicionar embarcação</button></td></tr>':'');
+    }).join("")+lvadRow+(editing?'<tr class="nv-addrow-tr"><td colspan="'+colspan+'"><button class="nv-addrow" id="nv_addrow">+ Adicionar embarcação</button></td></tr>':'');
+    var lt=document.getElementById("nv_lvad_toggle");
+    if(lt)lt.onclick=function(){navShowLvad=!navShowLvad;renderNavios();};
     navUpdateTableToolbar();
     if(editing)bindRowDragGeneric(tb,function(){return navShips;},renderNavios,function(){navTableDirty=true;});
     if(!editing)navPaintExtras();
@@ -7164,6 +7168,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     navRenderOperReport();
   }
   // LVAD: campo lvad "Sim"/"Não" manda; vazio cai na marcação "LVAD" em Obs. ou Previsão Término.
+  var navShowLvad=false;
   function navIsLvad(n){
     if(n.lvad==="Sim")return true;
     if(n.lvad==="Não")return false;
