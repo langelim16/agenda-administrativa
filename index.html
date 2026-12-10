@@ -228,29 +228,6 @@ tr.row-info{background:color-mix(in srgb,var(--c-blue) 8%,transparent)}
 .nv-table th{background:var(--c-100);color:var(--text2);font-size:var(--fs-label);letter-spacing:.3px;text-transform:uppercase;text-align:left;padding:7px 6px;border-bottom:1px solid var(--border);position:sticky;top:0;line-height:1.25;white-space:normal}
 .nv-table .th-inner{justify-content:flex-start}
 .nv-table th.nv-actions-col{text-align:center}
-.nv-table.nv-editing th:nth-child(1),.nv-table.nv-editing td:nth-child(1){width:5%}
-.nv-table.nv-editing th:nth-child(2),.nv-table.nv-editing td:nth-child(2){width:8%}
-.nv-table.nv-editing th:nth-child(3),.nv-table.nv-editing td:nth-child(3){width:11%}
-.nv-table.nv-editing th:nth-child(4),.nv-table.nv-editing td:nth-child(4){width:10%}
-.nv-table.nv-editing th:nth-child(5),.nv-table.nv-editing td:nth-child(5){width:6%}
-.nv-table.nv-editing th:nth-child(6),.nv-table.nv-editing td:nth-child(6){width:9%}
-.nv-table.nv-editing th:nth-child(7),.nv-table.nv-editing td:nth-child(7){width:9%}
-.nv-table.nv-editing th:nth-child(8),.nv-table.nv-editing td:nth-child(8){width:9%}
-.nv-table.nv-editing th:nth-child(9),.nv-table.nv-editing td:nth-child(9){width:9%}
-.nv-table.nv-editing th:nth-child(10),.nv-table.nv-editing td:nth-child(10){width:9%}
-.nv-table.nv-editing th:nth-child(11),.nv-table.nv-editing td:nth-child(11){width:6%}
-.nv-table.nv-editing th:nth-child(12),.nv-table.nv-editing td:nth-child(12){width:9%}
-.nv-table:not(.nv-editing) th:nth-child(1),.nv-table:not(.nv-editing) td:nth-child(1){width:5.4%}
-.nv-table:not(.nv-editing) th:nth-child(2),.nv-table:not(.nv-editing) td:nth-child(2){width:8.6%}
-.nv-table:not(.nv-editing) th:nth-child(3),.nv-table:not(.nv-editing) td:nth-child(3){width:14%}
-.nv-table:not(.nv-editing) th:nth-child(4),.nv-table:not(.nv-editing) td:nth-child(4){width:10.8%}
-.nv-table:not(.nv-editing) th:nth-child(5),.nv-table:not(.nv-editing) td:nth-child(5){width:6.5%}
-.nv-table:not(.nv-editing) th:nth-child(6),.nv-table:not(.nv-editing) td:nth-child(6){width:9.7%}
-.nv-table:not(.nv-editing) th:nth-child(7),.nv-table:not(.nv-editing) td:nth-child(7){width:9.7%}
-.nv-table:not(.nv-editing) th:nth-child(8),.nv-table:not(.nv-editing) td:nth-child(8){width:9.7%}
-.nv-table:not(.nv-editing) th:nth-child(9),.nv-table:not(.nv-editing) td:nth-child(9){width:9.7%}
-.nv-table:not(.nv-editing) th:nth-child(10),.nv-table:not(.nv-editing) td:nth-child(10){width:9.7%}
-.nv-table:not(.nv-editing) th:nth-child(11),.nv-table:not(.nv-editing) td:nth-child(11){width:6.5%}
 .nv-table:not(.nv-editing) .nv-actions-col{display:none}
 .nv-table.nv-editing .nv-actions-col{position:sticky;right:0;background:var(--surface);box-shadow:-4px 0 6px -4px rgba(0,0,0,.25);z-index:3}
 .nv-table td{padding:7px 6px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;white-space:pre-line;line-height:1.3;background:var(--rowbg,transparent);text-align:center}
@@ -306,6 +283,7 @@ td.dt-cell[data-key="previsaoFerias"],td[data-key="previsaoFerias"]{white-space:
 #pessoal_tbl_wrap{max-height:460px;overflow-y:auto}
 td.dt-select-cell{padding:2px 4px}
 td.dt-select-cell select{width:100%;background:var(--c-50);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-size:var(--fs-data);padding:3px 4px;font-family:inherit}
+td.dt-choice-ro{padding:7px 6px;font-size:var(--fs-data)}
 td.dt-select-cell select:disabled{background:transparent;border:none;color:var(--text);-webkit-appearance:none;appearance:none}
 td.dt-daterange-cell{display:flex;gap:3px;align-items:center;padding:3px 4px}
 td.dt-daterange-cell input[type="date"]{width:100%;background:var(--c-50);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-size:var(--fs-label);padding:2px 3px;font-family:inherit}
@@ -332,6 +310,24 @@ td.dt-daterange-cell input[type="date"]{width:100%;background:var(--c-50);border
 .ferias-cat-pick:hover{border-color:var(--c-blue);background:var(--c-sky)}
 .ferias-cat-dot{width:13px;height:13px;border-radius:3px;flex-shrink:0}
 .dt-table{width:max-content;min-width:max(520px,100%);border-collapse:collapse;font-size:var(--fs-ui)}
+/* Desktop: tabela ocupa 100% do card e o layout automático quebra o texto das colunas largas
+   para caber sem rolagem lateral (só rola se o conteúdo mínimo não couber). Larguras salvas
+   por arraste (inline width/max-width em px) são ignoradas: deixavam colunas estreitas
+   cortando texto e outras com centenas de px sobrando. */
+@media(min-width:641px){
+  .dt-table,.nv-table{width:100%;min-width:0}
+  .dt-table th[style*="max-width"],.dt-table td[style*="max-width"],.nv-table th[style*="max-width"],.nv-table td[style*="max-width"]{width:auto!important;max-width:none!important}
+  .dt-table .col-resize,.nv-table .col-resize{display:none}
+  /* Quebra só entre palavras (anywhere deixava a coluna encolher até cortar número/código no meio). */
+  table.dt-table th,table.dt-table td,table.nv-table th,table.nv-table td{overflow-wrap:break-word;padding-left:5px;padding-right:5px}
+  /* select com width:100% não tem largura mínima na tabela e sumia (Navio/Tipo com 1 letra). */
+  td.dt-select-cell select{min-width:max-content;field-sizing:content}
+  table.pessoal-tbl-sm th,table.pessoal-tbl-sm td{padding-left:4px;padding-right:4px}
+  /* Modo edição: título da coluna em cima, alça ⠿ e ✕ embaixo, para o cabeçalho não somar
+     ~40px fixos por coluna e empurrar a tabela para fora da tela. */
+  .dt-table .th-inner,.nv-table .th-inner{flex-wrap:wrap;justify-content:center;row-gap:2px}
+  .dt-table .th-inner .dt-th-edit,.nv-table .th-inner .dt-th-edit{flex:1 1 100%;order:-1;text-align:center}
+}
 .dt-table th{background:var(--c-100);color:var(--text2);font-size:var(--fs-label);letter-spacing:.3px;text-transform:uppercase;text-align:center;padding:7px 6px;border-bottom:1px solid var(--border);position:sticky;top:0;line-height:1.25;white-space:normal}
 .pessoal-sort-btn{background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer}
 .pessoal-sort-btn .sort-arrow{font-size:var(--fs-label);opacity:.8}
@@ -1267,6 +1263,9 @@ tr[draggable="true"] td{background:var(--c-sky)!important}
    a tabela rola na horizontal (.nv-table-wrap já tem overflow-x:auto) em vez de
    quebrar linha. Cabeçalhos com <br> mantêm suas quebras intencionais. */
 .nv-table-wrap .nv-table th,.nv-table-wrap .nv-table td{white-space:nowrap!important;overflow-wrap:normal!important}
+/* Restrição × Prazo: um item por linha, pareados pela posição. Tudo alinhado no topo para os
+   avisos/badges acrescentados embaixo (prazo vencido, PPSS) não desalinharem as linhas. */
+.nv-table tbody td{vertical-align:top}
 /* Comissões/Relatório de Operacionalidade: colunas crescem pelo conteúdo em vez de quebrar
    linha — table-layout:auto (ver navRenderComissoes/navRenderOperReport) some com a quebra feia
    em telas estreitas; o wrapper .dt-table-wrap já tem overflow-x:auto pra rolagem horizontal. */
@@ -1665,7 +1664,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 </header>
 
 <div class="dt-section-head">
-  <div class="dt-title-wrap"><h3 class="dt-table-title">Condição de Eficiência dos Meios</h3><span class="last-edit" id="nv_table_lastedit"></span></div>
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Condição de Eficiência dos Meios</h3><span class="last-edit" id="nv_lvad_hint" title="Meios com LVAD em Obs. ou Previsão Término. Aparecem em Editar." hidden></span><span class="last-edit" id="nv_table_lastedit"></span></div>
   <div class="nv-toolbar">
   <button class="nv-editbtn blue" id="nv_condef_alt_btn">+ Inserir alteração</button>
   <button class="nv-editbtn" id="nv_condef_edit_btn">Editar períodos lançados</button>
@@ -2044,9 +2043,10 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="gar-alerts" id="gar_alerts" hidden=""></div>
 
 <div class="tl-legend-top">
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-blue)"></span>"P" — Pronta para operar</span>
-  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>"PO" — Operando com restrição</span>
+  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-blue)"></span>"P" — Pronta</span>
+  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>"PO" — Operando com restrições</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-red)"></span>"IM" — Impossibilitada de manobrar</span>
+  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--text3)"></span>"LVAD" — em processo de LVAD (sempre no fim)</span>
   <span class="tl-leg-item" style="font-style:italic">Clique em P / PO / IM no cartão para trocar a situação; no cartão, para abrir a ficha da viatura</span>
 </div>
 
@@ -4737,6 +4737,8 @@ function navCondefTd(id,val,editing){
 }
 function choiceTd(row,col,editing){
   var val=row[col.key]||"",opts=col.options||[];
+  // Só leitura: texto puro. O <select> desabilitado mede a opção mais longa e alargava a coluna.
+  if(!editing)return '<td class="dt-select-cell dt-choice-ro" data-id="'+row.id+'" data-key="'+col.key+'">'+(val?esc(val):"—")+'</td>';
   return '<td class="dt-select-cell" data-id="'+row.id+'" data-key="'+col.key+'">'+
     '<select class="dt-choice" data-id="'+row.id+'" data-key="'+col.key+'"'+(editing?"":" disabled")+'>'+
       '<option value="">—</option>'+
@@ -4793,6 +4795,12 @@ function colTd(row,col,editing,cellCls,roCls,forceEditableRowId){
   var raw=row[col.key]||"";
   var disp=(!isEditable&&CLG_NUM_KEYS[col.key])?fmtMilhar(raw):raw;
   var inner=(!isEditable&&MULTILINE_KEYS[col.key])?multilineCellHtml(raw):esc(disp);
+  // Só leitura: ponto de quebra após "/" e após "." seguido de letra (msgs tipo R181416Z/MAR/2026, datas) para a coluna
+  // poder estreitar sem cortar o código no meio. <wbr> não entra no textContent.
+  if(!isEditable)inner=inner.replace(/\//g,"/<wbr>").replace(/\.(?=[A-Za-z])/g,".<wbr>");
+  // Colunas multiline (CONDEF: Restrição/Previsão): um item por linha na leitura. Sem largura fixa
+  // (PR #17) o pre-line some e o ENTER virava espaço — as datas saíam emendadas numa linha só.
+  if(!isEditable&&col.multiline)inner=inner.replace(/\r?\n/g,"<br>");
   return '<td class="'+cellCls+(isEditable?'':' '+roCls)+compCls+'"'+wStyle+compTitle+' data-id="'+row.id+'" data-key="'+col.key+'"'+(isEditable?' contenteditable="true"':'')+' spellcheck="false">'+inner+'</td>';
 }
 function addTableColumn(cols,rows){
@@ -7122,7 +7130,12 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     if(table)table.classList.toggle("nv-editing",editing);
     renderThead(document.getElementById("nv_thead"),navCols,editing,"nv-actions-col",NAVIOS_FIXED_KEYS);
     var colspan=navCols.length+1;
-    tb.innerHTML=navShips.map(function(n){
+    // Meios em LVAD ficam fora da tabela na leitura (aparecem ao editar, para poder tirar a marcação).
+    var vis=editing?navShips:navShips.filter(function(n){return!navIsLvad(n);});
+    var nOcultos=navShips.length-vis.length;
+    var hint=document.getElementById("nv_lvad_hint");
+    if(hint){hint.hidden=!nOcultos;hint.textContent=nOcultos?"· "+nOcultos+" em LVAD oculta"+(nOcultos>1?"s":""):"";}
+    tb.innerHTML=vis.map(function(n){
       var auto=navPrevAlert(n);
       var bg=NAV_ROWBG[n.rowColor]||(auto?NAV_AUTOBG[auto]:"");
       return '<tr'+(bg?' style="--rowbg:'+bg+'"':'')+(editing?' data-rid="'+n.id+'"':'')+'>'+
@@ -7137,6 +7150,12 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     navRenderComissoes();
     navRenderTimeline();
     navRenderOperReport();
+  }
+  // LVAD: campo lvad "Sim"/"Não" manda; vazio cai na marcação "LVAD" em Obs. ou Previsão Término.
+  function navIsLvad(n){
+    if(n.lvad==="Sim")return true;
+    if(n.lvad==="Não")return false;
+    return /\bLVAD\b/i.test((n.obs||"")+" "+(n.previsao||""));
   }
   function navUpdateTableToolbar(){
     var editBtn=document.getElementById("nv_table_edit");
@@ -10422,6 +10441,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     {key:"placa",title:"Placa"},
     {key:"sit",title:"SIT",type:"choice",options:["P","PO","IM"]},
     {key:"prioridade",title:"Prioridade"},
+    {key:"lvad",title:"LVAD",type:"choice",options:["Sim","Não"]},
     {key:"km",title:"Odômetro (km)"},
     {key:"kmProxOleo",title:"Próx. troca óleo (km)"},
     {key:"seguroValor",title:"Seguro (R$)"},
@@ -10439,11 +10459,12 @@ function openPpssKpiDrawer(navio,metric,tipo){
   var VTR_FIXED_KEYS=["placa"];
   /* Colunas salvas em versões antigas não trazem as colunas novas — insere na posição correta. */
   function garReconcileCols(cols,rows){
-    var need=[["km","Odômetro (km)","prioridade"],["kmProxOleo","Próx. troca óleo (km)","km"],["crlvVenc","Venc. CRLV","seguroVenc"],["vistoriaVenc","Venc. Vistoria","crlvVenc"],["custoComb","Combustível (R$ acum.)","manutExtras"]];
+    var need=[["lvad","LVAD","prioridade",{type:"choice",options:["Sim","Não"]}],["km","Odômetro (km)","prioridade"],["kmProxOleo","Próx. troca óleo (km)","km"],["crlvVenc","Venc. CRLV","seguroVenc"],["vistoriaVenc","Venc. Vistoria","crlvVenc"],["custoComb","Combustível (R$ acum.)","manutExtras"]];
     need.forEach(function(n){
       if(!cols.some(function(c){return c.key===n[0];})){
         var idx=cols.map(function(c){return c.key;}).indexOf(n[2]);
         var col={key:n[0],title:n[1]};
+        if(n[3])Object.keys(n[3]).forEach(function(k){col[k]=n[3][k];});
         if(idx>=0)cols.splice(idx+1,0,col);else cols.push(col);
       }
     });
@@ -10493,6 +10514,21 @@ function openPpssKpiDrawer(navio,metric,tipo){
   function vtrSaveRows(){try{localStorage.setItem(VTR_KEY,JSON.stringify(vtrRows));}catch(e){}}
   function vtrSaveCols(){try{localStorage.setItem(VTR_COLS_KEY,JSON.stringify(vtrCols));}catch(e){}}
   function vtrSaveCards(){try{localStorage.setItem(VTR_CARDS_KEY,JSON.stringify(vtrCards));}catch(e){}}
+  /* LVAD: campo "lvad" (Sim/Não) manda; vazio = reconhece pelo modelo (Civic, Fiesta, Van Peugeot). */
+  var GAR_LVAD_RX=/civic|fiesta|peugeot/i;
+  function garIsLvad(r){
+    if(r.lvad==="Sim")return true;
+    if(r.lvad==="Não")return false;
+    return GAR_LVAD_RX.test(String(r.modelo||""));
+  }
+  /* Ordem automática da frota: P, PO, IM (desempate: prioridade, modelo); viaturas em LVAD sempre no fim. */
+  function garOrdPeso(r){return garIsLvad(r)?9:r.sit==="P"?0:r.sit==="PO"?1:r.sit==="IM"?3:2;}
+  function garOrd(rows){
+    return rows.slice().sort(function(a,b){
+      var pa=parseFloat(a.prioridade),pb=parseFloat(b.prioridade);
+      return garOrdPeso(a)-garOrdPeso(b)||(isNaN(pa)?999:pa)-(isNaN(pb)?999:pb)||String(a.modelo||"").localeCompare(String(b.modelo||""));
+    });
+  }
   function garMatch(r){
     if(garFlt.sit&&r.sit!==garFlt.sit)return false;
     if(garFlt.kpi==="pronto"&&r.sit!=="P"&&r.sit!=="PO")return false;
@@ -10547,7 +10583,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var table=document.getElementById("vtr_tbl_table");
     if(table)table.classList.toggle("dt-editing",editing);
     renderThead(document.getElementById("vtr_tbl_thead"),vtrCols,editing,"dt-actions-col",VTR_FIXED_KEYS);
-    var rows=editing?vtrRows:vtrRows.filter(garMatch);
+    var rows=editing?vtrRows:garOrd(vtrRows.filter(garMatch));
     var colspan=vtrCols.length+1;
     tb.innerHTML=rows.map(function(r){
       var cls=garRowCls(r)+(editing?"":" clickable-row");
@@ -10778,7 +10814,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
   }
   /* ── Situação (P/PO/IM) com histórico datado: cada troca vira um registro {de,para,data,motivo,prev}.
      Viatura sem registro (dado antigo) vale a situação atual em qualquer dia, como sempre foi. ── */
-  var SIT_LBL={P:"Pronta para operar",PO:"Operando com restrição",IM:"Impossibilitada de manobrar"};
+  var SIT_LBL={P:"Pronta",PO:"Operando com restrições",IM:"Impossibilitada de manobrar"};
   function garSitHist(vid){return vtrSitLog.filter(function(e){return e.vid===vid;}).sort(function(a,b){return(a.data||"").localeCompare(b.data||"")||(a.ts||0)-(b.ts||0);});}
   function garSitOn(r,ds,h){
     if(ds>=garHoje())return r.sit||"";
@@ -10913,8 +10949,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
     var y=garCalRef.y;garTlY=y;
     var frota=vtrRows.filter(function(r){return r.existencia!=="0";});
     if(!frota.length){el.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic">Nenhuma viatura cadastrada.</div>';return;}
-    function pesoSit(r){return r.sit==="PO"?0:r.sit==="P"?1:r.sit==="IM"?3:2;}
-    frota=frota.slice().sort(function(a,b){return pesoSit(a)-pesoSit(b)||String(a.modelo||"").localeCompare(String(b.modelo||""));});
+    frota=garOrd(frota);
     var todayDs=dstr(new Date());
     var yA=y+"-01-01",yZ=y+"-12-31",byVid={};
     vtrUsoLog.forEach(function(e){if(e.data&&!e.cancel&&e.data<=yZ&&usoFim(e)>=yA)(byVid[e.vid]||(byVid[e.vid]=[])).push(e);});
@@ -11465,7 +11500,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
   function renderGarFleet(){
     var el=document.getElementById("gar_fleet");
     if(!el)return;
-    var frota=vtrRows.filter(function(r){return r.existencia!=="0"&&garMatch(r);});
+    var frota=garOrd(vtrRows.filter(function(r){return r.existencia!=="0"&&garMatch(r);}));
     if(!frota.length){el.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic;grid-column:1/-1">Nenhuma viatura com os filtros atuais.</div>';return;}
     var ano=new Date().getFullYear(),okAno=garAnoOk(ano);
     el.innerHTML=frota.map(function(r){
@@ -11482,7 +11517,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
       var motLine=(r.sit==="IM"||r.sit==="PO")&&r.sitMotivo?'<div class="ovw-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+esc(r.sitMotivo)+'">'+(r.sit==="IM"?"Motivo: ":"Restrição: ")+esc(r.sitMotivo)+'</div>':"";
       return '<div class="ovw-card" data-rid="'+r.id+'" style="position:relative">'+
         garLedHtml(r)+
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding-left:22px"><h5 style="margin:0">'+esc(r.modelo||"—")+'</h5><span class="sit-badge" style="background:'+garSitColor(r.sit)+'">'+esc(r.sit||"?")+'</span></div>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding-left:22px"><h5 style="margin:0">'+esc(r.modelo||"—")+'</h5><span>'+(garIsLvad(r)?'<span class="sit-badge" style="background:var(--text3);margin-right:4px" title="Viatura em processo de LVAD">LVAD</span>':'')+'<span class="sit-badge" style="background:'+garSitColor(r.sit)+'">'+esc(r.sit||"?")+'</span></span></div>'+
         '<div style="font-size:var(--fs-data);font-weight:600;color:var(--text2)">'+esc(r.placa||"Sem placa")+'</div>'+
         '<div class="gar-state" style="color:'+est.cor+'">'+esc(est.txt)+'</div>'+
         motLine+
