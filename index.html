@@ -1266,6 +1266,8 @@ tr[draggable="true"] td{background:var(--c-sky)!important}
 /* Restrição × Prazo: um item por linha, pareados pela posição. Tudo alinhado no topo para os
    avisos/badges acrescentados embaixo (prazo vencido, PPSS) não desalinharem as linhas. */
 .nv-table tbody td{vertical-align:top}
+/* Cabeçalho e células centralizados na horizontal (pedido do Lucas, 10/12/2026). */
+.nv-table-wrap .nv-table thead th,.nv-table-wrap .nv-table tbody td{text-align:center!important}
 /* Desktop: larguras-alvo por coluna (soma 100%) — sem isso a sobra ia para Nome/Msg (vão grande) e Obs.
    ficava espremida. Por data-key: colunas são configuráveis; extra/sem chave ficam auto. Msg não quebra. */
 @media(min-width:641px){
