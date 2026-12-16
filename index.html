@@ -6255,7 +6255,6 @@ function renderTimeline(){
 
   var fmt=function(d){return d.getDate().toString().padStart(2,"0")+"/"+(d.getMonth()+1).toString().padStart(2,"0");};
   var isWeekend=function(d){var dw=d.getDay();return dw===0||dw===6;};
-  var isMonthStart=function(d,idx){return idx>0&&d.getDate()===1;};
   var tlMark=function(i){return i.cat==="NAVIOS"?"S":"P";};
 
   var html='<div class="tl-legend-top">';
@@ -8329,7 +8328,6 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     });
     return out;
   }
-  function pmpeImpMeio(unidade){return pmpeImpMeios(unidade)[0]||null;}
   // consumo autorizado POR MEIO: nos eventos com vários meios o PMPE lista "- <meio> ODM… Subtotal";
   // sem divisão, mantém o total do evento em cada meio com observação (decisão do Lucas, 03/12/2026)
   function pmpeImpClgMeio(obs,meio,meios){
@@ -18909,7 +18907,6 @@ table.xl-measure.xl-measure.xl-measure.xl-measure>*>tr>:is(th,td){width:auto!imp
     });
   }
   function sched(){if(!pend)pend=requestAnimationFrame(scan);}
-  window.xlColwRescan=sched;
 
   var tip=null,drag=null;
   function tipAt(x,y,w){
@@ -20050,7 +20047,7 @@ IDS.forEach(sched);
 #fx-layer,#fx_toggle,#fx_toggle_sep,.fx-pill{display:none}
 @media (min-width:769px){
   :root{
-    --fx-ease:cubic-bezier(.22,1,.36,1);--fx-spring:cubic-bezier(.34,1.56,.64,1);--fx-soft:cubic-bezier(.32,.72,0,1);
+    --fx-ease:cubic-bezier(.22,1,.36,1);--fx-spring:cubic-bezier(.34,1.56,.64,1);
     --fx-spot:color-mix(in srgb,var(--c-blue) 10%,transparent);--fx-edge:color-mix(in srgb,var(--c-blue) 60%,transparent);
   }
   [data-theme="dark"]{--fx-spot:rgba(168,198,255,.085);--fx-edge:rgba(196,218,255,.55)}
