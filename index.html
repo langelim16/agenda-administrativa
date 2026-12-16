@@ -20903,4 +20903,759 @@ document.addEventListener("click",function(e){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watchBody);else watchBody();
 })();
 </script>
+<!-- ipd: camada iPad/tablet de toque (>=769px com hover:none e pointer:coarse): alvos de 44px, gestos, Apple Pencil, teclado virtual. Desligar: Ferramentas > Modo iPad (localStorage aa_ipd_v1="off") -->
+<style id="ipd-css">
+/* ═══ iPad · camada de toque (ipd-*) ═══════════════════════════════════════════════════════
+   Alvo: iPad Air 5 (820×1180 retrato, 1180×820 paisagem), Split View/Stage Manager ≥769px.
+   Só age com tela de toque como ponteiro principal: (min-width:769px) and (hover:none) and
+   (pointer:coarse) + html.ipd (posto pelo ipd-js; Ferramentas › Modo iPad desliga).
+   Abaixo de 769px (Split View estreito, Slide Over) valem as camadas de celular.
+   Com mouse/trackpad o desktop fica como está. ═══ */
+
+/* Correção geral (todas as telas): na timeline da Agenda a linha tinha a largura da tela, então a
+   coluna fixa com o nome da tarefa saía junto ao rolar para a direita (a Garagem já tem isto). */
+#body .tl-header,#body .tl-row{width:max-content;min-width:100%}
+/* nome fixo opaco: com o nome preso à esquerda, os marcadores que passam por baixo não aparecem através dele */
+:where(#body) .tl-row .tl-name{background:linear-gradient(var(--surface),var(--surface)),var(--solid)}
+
+/* peças da camada (só existem quando o ipd-js as cria) */
+#ipd-tip{position:fixed;left:0;top:0;z-index:10060;max-width:min(380px,78vw);padding:9px 13px;border-radius:13px;
+  background:rgba(12,18,26,.95);color:#f4f7fb;font:600 13px/1.4 var(--sans,system-ui);letter-spacing:.2px;white-space:pre-line;
+  box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none;opacity:0;
+  transform:translate3d(var(--x,0),var(--y,0),0) scale(.96);transition:opacity .14s ease,transform .14s ease}
+#ipd-tip.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0)}
+#ipd-tip small{display:block;margin-top:3px;font-weight:500;opacity:.72}
+[data-theme="light"] #ipd-tip{background:rgba(255,255,255,.98);color:#17212c;box-shadow:0 14px 36px rgba(15,25,40,.22),0 0 0 1px rgba(15,25,40,.08)}
+.ipd-ghost{position:fixed!important;left:0!important;top:0!important;margin:0!important;z-index:10050!important;pointer-events:none!important;
+  box-sizing:border-box;opacity:.97;transform-origin:var(--ox,30%) var(--oy,30%);will-change:transform;
+  box-shadow:0 calc(18px + 14px*var(--ipd-p,.5)) calc(40px + 30px*var(--ipd-p,.5)) rgba(0,0,0,.42)!important;
+  transition:box-shadow .12s ease,opacity .12s ease}
+.ipd-ghost.ipd-no{opacity:.75}
+.ipd-src{opacity:.32!important;transition:opacity .15s ease}
+.ipd-scrub{outline:2px solid var(--c-blue,#3f7ad6)!important;outline-offset:1px;border-radius:5px;position:relative;z-index:3}
+#ipd-sw{position:fixed;left:0;top:0;z-index:10040;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--header-bg,#1a3a2a) 86%,transparent);color:#fff;border:1px solid rgba(255,255,255,.25);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;opacity:0;
+  transition:transform .16s cubic-bezier(.34,1.4,.64,1),background-color .16s ease}
+#ipd-sw svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ipd-sw.armed{background:var(--c-blue,#3f7ad6)}
+#ipd-sw b{position:absolute;top:100%;margin-top:6px;font:700 11px var(--sans,system-ui);letter-spacing:.8px;color:var(--text,#fff);text-shadow:0 1px 3px rgba(0,0,0,.4);white-space:nowrap}
+#ipd-scrim{position:fixed;inset:0;z-index:599;background:rgba(6,10,16,.32);opacity:0;pointer-events:none;transition:opacity .28s ease;-webkit-tap-highlight-color:transparent}
+html.ipd.ipd-navopen #ipd-scrim{opacity:1;pointer-events:auto}
+#ipd-zoom{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));z-index:10045;transform:translateX(-50%);padding:7px 14px;border-radius:99px;
+  background:rgba(12,18,26,.9);color:#fff;font:700 12px var(--sans,system-ui);letter-spacing:.6px;pointer-events:none;opacity:0;transition:opacity .18s ease}
+#ipd-zoom.on{opacity:1}
+
+@media (min-width:769px) and (hover:none) and (pointer:coarse){
+
+/* ── 1 · base de toque ── */
+html.ipd{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html.ipd :is(.appnav,header,button,.btn,.hbtn,.tab,.tabs,.vtbtn,.segbtn,.chip-btn,.kpi,.lic-kpi,.obr-card,.spot-top,.task-dh,.drag-handle,.row-dh,.nv-card-dh,
+  .tl-wrap,.nv-tl-wrap,.cal-chip,.ferias-jump,.ovw-card,.mh,.drawer-head,.nav-grp,.mn-foot,.xl-rz,.trow){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.ipd :is(input,textarea,select,[contenteditable="true"]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* arrastar nativo do iPadOS (segurar e "levantar") fica desligado: quem arrasta é o ipd-js, igual com dedo, caneta e trackpad */
+/* dedo e caneta arrastam pela camada daqui; trackpad/mouse segue o arrasto nativo */
+html.ipd:not(.ipd-mouse) [draggable="true"],html.ipd:not(.ipd-mouse) .task{-webkit-user-drag:none}
+
+/* ── 2 · áreas seguras (app na Tela de Início: a barra de status fica por cima) ── */
+html.ipd body{padding-left:calc(100px + env(safe-area-inset-left,0px))}
+html.ipd .wrap{padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) 18px}
+html.ipd #toast-container{right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--ipd-kb,0px));transition:bottom .25s ease}
+html.ipd .sync-banner{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+
+/* ── 3 · menu lateral: itens de 44px, alça grande, rodapé empilhado ── */
+html.ipd .appnav{left:calc(14px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));touch-action:pan-y}
+html.ipd .appnav .nav-item{height:44px}
+html.ipd .mn-col .mn-sbtn,html.ipd .mn-search{height:44px}
+html.ipd .nav-grp{height:36px}
+html.ipd .mn-hnd{width:34px;height:34px;right:-17px;margin-top:-17px}
+html.ipd .mn-hnd::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+html.ipd .mn-user.on{width:44px;height:44px}
+html.ipd .appnav.mn-col .mn-foot{flex-direction:column;align-items:stretch;margin-left:0;margin-right:0;gap:4px}
+html.ipd .appnav.mn-col .mn-foot .nav-item,html.ipd .appnav.mn-col .mn-user.on{width:100%;height:44px;margin:0}
+html.ipd .appnav.mn-col #nav_admin .nav-ic{font-size:20px}
+html.ipd .appnav:not(.mn-col){box-shadow:0 30px 80px rgba(0,0,0,.5)}
+
+/* ── 4 · cabeçalho e controles: 44px ── */
+html.ipd .hright{gap:8px}
+html.ipd :is(.hbtn,.btn){min-height:44px}
+html.ipd .hbtn{padding:0 14px}
+html.ipd :is(.nv-editbtn,.chip-btn,.recbtn,.vtbtn,.dt-colbtn,.ferias-years-btn,.gar-act,.gar-alert,.spot-add,.segbtn,.nv-addcard,.menu-item){min-height:44px}
+html.ipd .chip-btn{padding-left:13px;padding-right:13px}
+html.ipd .tab{min-height:44px}
+html.ipd :is(.editb,.delb,.spot-btn,.histbtn){width:44px;height:44px;min-width:44px}
+html.ipd .mx{min-width:44px;min-height:44px;display:inline-grid;place-items:center;font-size:21px}
+html.ipd .ferias-jump button{min-height:44px;padding-left:12px;padding-right:12px}
+/* setas de mês/ano (‹ › ◀ ▶) e minisseletor P/PO/IM da Garagem */
+html.ipd :is([id$="_cal_prev"],[id$="_cal_next"],#obr_ano_prev,#obr_ano_next,#nvtl_prev,#nvtl_next,#ppss_dots_prev,#ppss_dots_next){min-width:44px;min-height:44px}
+html.ipd .gar-miniseg button{min-height:40px;min-width:42px;padding-left:11px;padding-right:11px}
+html.ipd #atl_jump,html.ipd #gar_tl_jump{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+html.ipd #atl_jump::-webkit-scrollbar{display:none}
+html.ipd :is(#atl_jump,#gar_tl_jump) button{flex:none;scroll-snap-align:center}
+html.ipd .cal-chip{min-height:30px}
+html.ipd .pessoal-sort-btn{min-height:40px}
+html.ipd .obr-lnk{display:inline-block;padding:12px 8px;margin:-12px -8px}
+html.ipd .ps-dot::after{inset:-18px -1px}
+html.ipd .fleet-led::after{inset:-14px}
+html.ipd #viewLicitacoes td a[target="_blank"]{display:inline-grid;place-items:center;min-width:30px;min-height:30px;position:relative;border-radius:8px}
+html.ipd #viewLicitacoes td a[target="_blank"]::after{content:"";position:absolute;inset:-7px}
+html.ipd :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]):not([type=button]):not([type=submit])):not(:disabled):not([readonly]){min-height:44px}
+html.ipd .mn-search input[type="search"]{min-height:0}
+html.ipd textarea:not(:disabled){min-height:88px}
+html.ipd :is(input[type=checkbox],input[type=radio]):not([switch]){width:22px;height:22px;flex:none}
+html.ipd .toolbar>.chk{min-height:44px}
+/* alças de reordenar: área de 44px sem mudar o desenho */
+html.ipd :is(.drag-handle,.task-dh,.row-dh,.nv-card-dh){position:relative;touch-action:none}
+html.ipd :is(.drag-handle,.task-dh,.row-dh,.nv-card-dh)::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px}
+/* coluna de tabela: alça de largura mais larga; arrasto vertical continua rolando a página */
+html.ipd .xl-rz{width:26px;right:-13px;touch-action:pan-y}
+html.ipd .xl-rz::after{right:13px}
+html.ipd :is(.dt-table,.nv-table) th{position:relative}
+
+/* ── 5 · janelas (modais), gaveta e painel de administração ── */
+html.ipd .mbg{padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px) + var(--ipd-kb,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.ipd .mbg>.modal>.mh{position:relative;touch-action:none;padding-top:20px}
+html.ipd .mbg>.modal>.mh::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:99px;background:color-mix(in srgb,var(--text3,#888) 50%,transparent);pointer-events:none}
+html.ipd .mbg>.modal{transition:transform .32s cubic-bezier(.32,.72,0,1),opacity .25s ease}
+html.ipd .mbg>.modal .mfoot{gap:10px}
+html.ipd .drawer{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--ipd-kb,0px));touch-action:pan-y;transition:transform .28s cubic-bezier(.32,.72,0,1)}
+html.ipd .drawer-head{min-height:56px}
+html.ipd.ipd-lock,html.ipd.ipd-lock body{overflow:hidden}
+html.ipd .xl-menu button{min-height:44px}
+
+/* ── 6 · tabelas, linhas do tempo e roladores ── */
+html.ipd :is(.tl-wrap,.nv-table-wrap,.dt-wrap,.dt-scroll,#obr_board,.tabs,.ferias-jump){overscroll-behavior-x:contain}
+html.ipd #body .tl-wrap{touch-action:pan-x pan-y}
+html.ipd #body :is(.tl-cell,.tl-day-head){width:var(--ipd-acw,32px);min-width:var(--ipd-acw,32px);max-width:var(--ipd-acw,32px)}
+html.ipd #body .tl-row{min-height:40px}
+html.ipd #gar_tl .tl-wrap{touch-action:pan-x pan-y}
+html.ipd #gar_tl :is(.tl-day-head,.tl-cell){width:var(--ipd-gcw,30px)!important;min-width:var(--ipd-gcw,30px)!important;max-width:var(--ipd-gcw,30px)!important}
+html.ipd #gar_tl .tl-cell{height:36px!important}
+html.ipd .nv-tl-strip{height:28px}
+html.ipd .nv-tl-row{padding:5px 0;margin-top:2px}
+html.ipd #obr_board{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+html.ipd #obr_board .obr-col-k{scroll-snap-align:start}
+html.ipd .obr-card{touch-action:manipulation}
+
+html.ipd .drawer-bg,html.ipd .mbg{-webkit-tap-highlight-color:transparent}
+
+/* ── 7 · teclado virtual aberto: nada fixo embaixo atrapalha o campo ── */
+html.ipd.ipd-kb #ipd-sw,html.ipd.ipd-kb .sync-banner{display:none}
+}
+</style>
+<script id="ipd-js">
+/* ═══ iPad · camada de toque (ipd-js) ═════════════════════════════════════════════════════════
+   Liga html.ipd quando a tela é de toque (≥769px, hover:none, pointer:coarse) — iPad Air 5 em
+   retrato (820) e paisagem (1180), Split View/Stage Manager largo. Abaixo de 769px valem as camadas
+   de celular. Nada aqui muda dado: só traduz toque e Apple Pencil para o que o app já entende.
+   1 modo e interruptor (Ferramentas › Modo iPad) · 2 :hover só com trackpad/caneta pairando
+   3 filtro dos eventos de mouse "de compatibilidade" do toque · 4 dica no toque longo e deslize
+   5 arrastar (Agenda e Obras) com dedo, caneta e trackpad · 6 rolagem automática nos arrastos do app
+   7 gestos: mês na Agenda, menu, janelas, gaveta · 8 pinça nas linhas do tempo · 9 teclado virtual
+   10 janela aberta trava o fundo. Caneta: arrasta sem segurar, dica mais rápida, pressão no
+   "levantar" do cartão; pairar (iPad com hover de caneta) mostra dicas. ═══ */
+(function(){
+"use strict";
+if(!window.matchMedia||!document.body)return;
+var TAB=matchMedia("(min-width:769px) and (hover:none) and (pointer:coarse)"),
+    RED=matchMedia("(prefers-reduced-motion:reduce)"),
+    H=document.documentElement,D=document,KEY="aa_ipd_v1",ZKEY="aa_ipd_zoom_v1",off=false;
+try{off=localStorage.getItem(KEY)==="off";}catch(e){}
+var NV=navigator,isIOS=/iP(hone|ad|od)/.test(NV.userAgent)||(/Mac/.test(NV.platform||"")&&NV.maxTouchPoints>1);
+var VV=window.visualViewport||null;
+function on(){return TAB.matches&&!off;}
+function now(){return Date.now();}
+function $(id){return D.getElementById(id);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function cl(t,sel){return t&&t.closest?t.closest(sel):null;}
+function vis(el){return !!(el&&el.isConnected&&(el.offsetWidth||el.offsetHeight||el.getClientRects().length));}
+var FIELD="input,textarea,select,[contenteditable='true'],[contenteditable='']";
+
+/* háptico: iOS 18+ vibra ao alternar um <input switch> (mesmo truque do mx3) */
+function tick(){
+  if(!isIOS||!on())return;
+  setTimeout(function(){try{
+    var l=D.createElement("label"),i=D.createElement("input"),st=function(e){e.stopPropagation();};
+    l.setAttribute("aria-hidden","true");l.style.display="none";i.type="checkbox";i.setAttribute("switch","");i.tabIndex=-1;
+    l.addEventListener("click",st);i.addEventListener("click",st);l.appendChild(i);D.head.appendChild(l);l.click();D.head.removeChild(l);
+  }catch(e){}},0);
+}
+
+/* ════════ 2 · :hover só com trackpad/mouse ou caneta pairando ════════
+   No iPad o toque "gruda" o :hover (botão fica aceso, cartão levantado) e, quando o hover muda o que
+   aparece, o Safari pede dois toques. Reescreve cada seletor com :hover para exigir html.ipd-hov,
+   que só liga com ponteiro de verdade pairando. Sai do modo iPad → seletores voltam ao original. */
+var HV=[];
+function walk(list){
+  if(!list)return;
+  for(var i=0;i<list.length;i++){
+    var r=list[i],s=r.selectorText;
+    if(s&&s.indexOf(":hover")>-1&&s.indexOf("ipd-hov")<0){
+      var n=s.replace(/:hover(?![\w-])/g,":hover:where(.ipd-hov *)");
+      try{r.selectorText=n;}catch(e){}
+      if(r.selectorText!==s)HV.push([r,s]);
+    }
+    if(r.cssRules&&r.cssRules.length)walk(r.cssRules);
+  }
+}
+function hoverOn(){for(var i=0;i<D.styleSheets.length;i++){try{walk(D.styleSheets[i].cssRules);}catch(e){}}}
+function hoverOff(){for(var i=0;i<HV.length;i++){try{HV[i][0].selectorText=HV[i][1];}catch(e){}}HV=[];}
+function setHov(v){if(H.classList.contains("ipd-hov")!==v)H.classList.toggle("ipd-hov",v);}
+
+/* ════════ 3 · ponteiros e eventos de mouse de compatibilidade ════════ */
+var lastType="",lastTouch=0,downs={};
+function nDown(){var n=0;for(var k in downs)if(downs[k]==="touch")n++;return n;}
+addEventListener("pointerdown",function(e){
+  if(!e.isTrusted)return;lastType=e.pointerType;downs[e.pointerId]=e.pointerType;
+  H.classList.toggle("ipd-mouse",e.pointerType==="mouse");
+  if(e.pointerType==="touch"){lastTouch=now();setHov(false);H.classList.remove("ipd-pen");}
+  else if(e.pointerType==="pen")H.classList.add("ipd-pen");
+  else H.classList.remove("ipd-pen");
+},true);
+function upPtr(e){if(!e.isTrusted)return;if(downs[e.pointerId]==="touch")lastTouch=now();delete downs[e.pointerId];}
+addEventListener("pointerup",upPtr,true);addEventListener("pointercancel",upPtr,true);
+addEventListener("pointermove",function(e){
+  if(!e.isTrusted||!on())return;
+  if(e.pointerType==="mouse"||(e.pointerType==="pen"&&!e.buttons)){lastType=e.pointerType;setHov(true);if(e.pointerType==="mouse"&&!H.classList.contains("ipd-mouse"))H.classList.add("ipd-mouse");}
+},{capture:true,passive:true});
+function touchCompat(){return lastType==="touch"&&(nDown()>0||now()-lastTouch<1000);}
+/* o toque gera mouseover/mousemove "de mentira": sem isto o menu mostra a dica do item tocado e ela
+   fica presa, e a timeline da Garagem abre a dica junto com o formulário */
+["mouseover","mouseout","mouseenter","mouseleave","mousemove"].forEach(function(t){
+  addEventListener(t,function(e){if(e.isTrusted&&on()&&touchCompat())e.stopImmediatePropagation();},true);
+});
+/* menu de contexto nativo (segurar) não concorre com o toque longo daqui */
+addEventListener("contextmenu",function(e){
+  if(!e.isTrusted||!on()||lastType==="mouse")return;
+  if(cl(e.target,FIELD))return;
+  e.preventDefault();e.stopImmediatePropagation();
+},true);
+
+/* engole o clique que o navegador dispara depois de um toque longo, arrasto ou gesto */
+var swUntil=0,swX=-1,swY=-1;
+function swallowClick(ms,x,y){swUntil=now()+(ms||650);swX=x==null?-1:x;swY=y==null?-1:y;}
+addEventListener("click",function(e){
+  if(!e.isTrusted||now()>=swUntil)return;
+  if(swX>=0&&Math.hypot(e.clientX-swX,e.clientY-swY)>44)return;   // toque em outro lugar passa
+  e.preventDefault();e.stopImmediatePropagation();swUntil=0;
+},true);
+
+/* rolagem da página bloqueada enquanto um gesto daqui está ativo (listener não passivo) */
+var holdScroll=false;
+D.addEventListener("touchmove",function(e){if(holdScroll&&e.cancelable)e.preventDefault();},{passive:false});
+
+/* ════════ 4 · dica: toque longo, deslizar para ler, caneta pairando ════════ */
+var tipEl=null,tipFor=null;
+function tipText(el){
+  if(!el||!el.getAttribute)return "";
+  var t=el.getAttribute("title")||el.__fxT||el.getAttribute("data-ttl")||el.getAttribute("data-tip")||"";
+  if(!t&&el.classList.contains("nav-item")){var l=el.querySelector(".nav-lbl");t=l?l.textContent:"";}
+  if(!t&&el.getAttribute("aria-label")&&(el.textContent||"").trim().length<3)t=el.getAttribute("aria-label");
+  if(!t&&trunc(el))t=el.textContent;
+  return String(t||"").replace(/\s+\n/g,"\n").trim();
+}
+function trunc(el){
+  if(!el.firstChild||el.children.length>3||el.scrollWidth<=el.clientWidth+1)return false;
+  var cs=getComputedStyle(el);return cs.textOverflow==="ellipsis"||cs.webkitLineClamp>0;
+}
+function tipTarget(t){
+  for(var n=t,i=0;n&&n.nodeType===1&&n!==D.body&&i<6;n=n.parentElement,i++){
+    if(n.matches("a[href],"+FIELD))return null;
+    if(n.matches("#gar_tl .tl-cell[data-vid]"))return n;
+    if(n.hasAttribute("title")||n.__fxT||n.hasAttribute("data-ttl")||n.hasAttribute("data-tip")||n.classList.contains("nav-item"))return n;
+    if(trunc(n))return n;
+  }
+  return null;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function tipShow(el,x,y){
+  if(el&&el.matches&&el.matches("#gar_tl .tl-cell[data-vid]")){ // a Garagem tem dica própria: só aponta a célula
+    tipHide();try{el.dispatchEvent(new MouseEvent("mouseover",{bubbles:true,cancelable:true,clientX:x,clientY:y,relatedTarget:tipFor}));}catch(e){}
+    tipFor=el;return true;
+  }
+  var t=tipText(el);if(!t){tipHide();return false;}
+  if(!tipEl){tipEl=D.createElement("div");tipEl.id="ipd-tip";tipEl.setAttribute("role","tooltip");tipEl.setAttribute("aria-hidden","true");D.body.appendChild(tipEl);}
+  garTipOff();
+  var lines=t.split("\n");tipEl.innerHTML=esc(lines[0])+(lines.length>1?"<small>"+esc(lines.slice(1).join("\n"))+"</small>":"");
+  tipFor=el;
+  var w=tipEl.offsetWidth,h=tipEl.offsetHeight,top0=VV?VV.offsetTop:0,vh=VV?VV.height:innerHeight;
+  var px=clamp(x-w/2,10,innerWidth-w-10),py=y-h-30;   // acima do dedo; se não couber, abaixo
+  if(py<top0+8)py=y+34;
+  py=clamp(py,top0+8,top0+vh-h-8);
+  tipEl.style.setProperty("--x",Math.round(px)+"px");tipEl.style.setProperty("--y",Math.round(py)+"px");
+  tipEl.classList.add("on");return true;
+}
+function garTipOff(){var g=$("garTlTip");if(g&&g._off)g._off();}
+function tipHide(){if(tipEl)tipEl.classList.remove("on");garTipOff();tipFor=null;}
+addEventListener("scroll",function(){if(tipFor&&!lp)tipHide();},{passive:true,capture:true});
+
+/* ════════ 4b · toque longo ════════ */
+var lp=null,lastRz=null;
+function cancelLP(){if(lp){clearTimeout(lp.timer);lp=null;}}
+function lpKind(t,type){
+  if(cl(t,FIELD+",.xl-menu,.mb,.mb-dock"))return null;
+  var h=cl(t,".task .task-dh");if(h)return {k:"drag",src:h.closest(".task"),now:true};
+  var c=cl(t,"#obr_board .obr-card");if(c)return {k:"drag",src:c};
+  if(cl(t,".xl-rz"))return {k:"rz",el:cl(t,".xl-rz")};
+  var th=cl(t,"th");if(th&&cl(th,"table.dt-table,table.nv-table")&&th.parentElement&&th.parentElement.parentElement&&th.parentElement.parentElement.tagName==="THEAD")return {k:"th",el:th};
+  return {k:"tip"};
+}
+addEventListener("pointerdown",function(e){
+  if(!e.isTrusted||!on()||e.pointerType==="mouse"||!e.isPrimary)return;
+  cancelLP();
+  if(drag||scrub||ms||ds||ns)return;
+  var t=e.target,k=lpKind(t,e.pointerType);if(!k)return;
+  var pen=e.pointerType==="pen";
+  lp={k:k,x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType,t:t,fired:false,p:e.pressure};
+  if(k.k==="drag"&&k.now){lp.timer=0;return;}             // alça: arrasta ao mover, sem segurar
+  if(k.k==="drag"&&pen){lp.timer=0;return;}                // caneta: arrasta o cartão ao mover
+  var delay=k.k==="drag"?380:(pen?300:480);
+  lp.timer=setTimeout(fireLP,delay);
+},true);
+function fireLP(){
+  var L=lp;if(!L)return;L.fired=true;L.timer=0;
+  if(L.k.k==="drag"){if(!dragBegin(L.k.src,L.x,L.y,L))lp=null;return;}
+  if(L.k.k==="th"||L.k.k==="rz"){
+    var el=L.k.el;lp=null;
+    try{el.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:L.x,clientY:L.y,button:2,buttons:2}));}catch(e){}
+    tick();swallowClick(900,L.x,L.y);return;
+  }
+  var tg=tipTarget(D.elementFromPoint(L.x,L.y)||L.t);
+  if(!tg){lp=null;return;}
+  scrubBegin(tg,L);
+}
+addEventListener("pointermove",function(e){
+  if(!e.isTrusted||!lp||e.pointerId!==lp.id)return;
+  var dx=e.clientX-lp.x,dy=e.clientY-lp.y,d=Math.hypot(dx,dy);
+  if(!lp.fired){
+    if(lp.k.k==="drag"&&lp.timer===0){                   // alça ou caneta: começa ao mover 4px
+      if(d>4){lp.fired=true;if(!dragBegin(lp.k.src,lp.x,lp.y,lp))lp=null;}
+      return;
+    }
+    if(d>(lp.type==="pen"?6:10))cancelLP();
+    return;
+  }
+},{capture:true,passive:true});
+function lpEnd(e){
+  if(!lp||e.pointerId!==lp.id)return;
+  var L=lp;lp=null;clearTimeout(L.timer);
+  if(e.type==="pointerup"&&!L.fired&&L.k.k==="rz"){        // toque duplo na alça da coluna = autoajustar
+    var el=L.k.el;
+    if(lastRz&&lastRz.el===el&&now()-lastRz.t<380){lastRz=null;try{el.dispatchEvent(new MouseEvent("dblclick",{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}));}catch(x){}tick();}
+    else lastRz={el:el,t:now()};
+  }
+}
+addEventListener("pointerup",lpEnd,true);addEventListener("pointercancel",lpEnd,true);
+
+/* ════════ 4c · deslizar para ler (scrub) ════════ */
+var scrub=null;
+function scrubBegin(tg,L){
+  scrub={id:L.id,cur:null,type:L.type};holdScroll=true;H.classList.add("ipd-scrubbing");
+  scrubAt(L.x,L.y,tg);tick();
+}
+function scrubAt(x,y,force){
+  scrub.x=x;scrub.y=y;
+  var tg=force||tipTarget(D.elementFromPoint(x,y));
+  if(tg!==scrub.cur){
+    if(scrub.cur)scrub.cur.classList.remove("ipd-scrub");
+    scrub.cur=tg;
+    if(tg){tg.classList.add("ipd-scrub");tipShow(tg,x,y);if(!force)tick();}
+    else tipHide();
+  }else if(tg&&tipEl&&tipEl.classList.contains("on"))tipShow(tg,x,y);
+}
+function scrubEnd(){
+  if(!scrub)return;
+  if(scrub.cur)scrub.cur.classList.remove("ipd-scrub");
+  var sx=scrub.x,sy=scrub.y;
+  scrub=null;holdScroll=false;H.classList.remove("ipd-scrubbing");
+  var t=tipEl;setTimeout(function(){if(!scrub&&t===tipEl)tipHide();},900);
+  swallowClick(650,sx,sy);
+}
+addEventListener("pointermove",function(e){if(scrub&&e.isTrusted&&e.pointerId===scrub.id)scrubAt(e.clientX,e.clientY);},{capture:true,passive:true});
+function scrubUp(e){if(scrub&&e.pointerId===scrub.id)scrubEnd();}
+addEventListener("pointerup",scrubUp,true);addEventListener("pointercancel",scrubUp,true);
+
+/* caneta pairando (iPad com hover de Apple Pencil): dica depois de 300ms parada sobre o alvo */
+var penT=0,penEl=null;
+addEventListener("pointermove",function(e){
+  if(!e.isTrusted||!on()||e.pointerType!=="pen"||e.buttons||lp||drag||scrub)return;
+  var tg=tipTarget(e.target);
+  if(tg===penEl)return;
+  penEl=tg;clearTimeout(penT);
+  if(!tg){tipHide();return;}
+  if(tg.matches("#gar_tl .tl-cell[data-vid]"))return;  // a Garagem já recebe o mouseover da caneta
+  var x=e.clientX,y=e.clientY;penT=setTimeout(function(){if(penEl===tg)tipShow(tg,x,y);},300);
+},{capture:true,passive:true});
+addEventListener("pointerleave",function(e){if(e.pointerType==="pen"&&(e.target===H||e.target===D)){clearTimeout(penT);penEl=null;if(!scrub)tipHide();}},true);
+addEventListener("pointerout",function(e){if(e.pointerType==="pen"&&!e.relatedTarget){clearTimeout(penT);penEl=null;if(!scrub)tipHide();}},true);
+
+/* ════════ 5 · arrastar (HTML5 drag & drop do app) com dedo, caneta e trackpad ════════
+   Agenda: tarefa pela alça ⠿ (mesmo dia). Obras: cartão entre etapas (segurar ~0,4s; caneta já
+   arrasta). Dispara dragstart/dragenter/dragover/drop/dragend com um DataTransfer próprio, então
+   as regras do app (o que aceita, o que grava) valem iguais. */
+function DT(){this._d={};this.dropEffect="move";this.effectAllowed="all";this.files=[];this.items=[];this.types=[];}
+DT.prototype.setData=function(t,v){t=String(t).toLowerCase();if(t==="text")t="text/plain";this._d[t]=String(v);if(this.types.indexOf(t)<0)this.types.push(t);};
+DT.prototype.getData=function(t){t=String(t).toLowerCase();if(t==="text")t="text/plain";return this._d[t]||"";};
+DT.prototype.clearData=function(t){if(t==null){this._d={};this.types=[];}else{delete this._d[t];this.types=this.types.filter(function(x){return x!==t;});}};
+DT.prototype.setDragImage=function(){};
+function fireDrag(el,type,x,y,dt,rel){
+  var ev;try{ev=new Event(type,{bubbles:true,cancelable:true,composed:true});}catch(e){ev=D.createEvent("Event");ev.initEvent(type,true,true);}
+  var pr={dataTransfer:dt,clientX:x,clientY:y,pageX:x+scrollX,pageY:y+scrollY,screenX:x,screenY:y,offsetX:0,offsetY:0,relatedTarget:rel||null,button:0,buttons:1,ipdTouch:true};
+  for(var k in pr){try{Object.defineProperty(ev,k,{value:pr[k]});}catch(e){}}
+  el.dispatchEvent(ev);return ev;
+}
+var drag=null;
+function dragBegin(src,x,y,L){
+  if(!src||!src.isConnected)return false;
+  var r=src.getBoundingClientRect(),dt=new DT();
+  if(src.classList.contains("task"))src.setAttribute("draggable","true");
+  var st=fireDrag(src,"dragstart",x,y,dt);
+  if(st.defaultPrevented){if(src.classList.contains("task"))src.removeAttribute("draggable");return false;}
+  var host=D.body,g=src.cloneNode(true);
+  g.removeAttribute("id");g.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id");});
+  g.classList.remove("ipd-src","drag","over");g.classList.add("ipd-ghost");g.setAttribute("aria-hidden","true");
+  g.style.width=r.width+"px";g.style.height=r.height+"px";
+  g.style.setProperty("--ox",(x-r.left)+"px");g.style.setProperty("--oy",(y-r.top)+"px");
+  host.appendChild(g);
+  drag={src:src,dt:dt,g:g,offX:x-r.left,offY:y-r.top,x:x,y:y,x0:x,y0:y,over:null,ok:false,fx:0,fy:0,id:L.id,type:L.type,p:L.type==="pen"?(L.p||.5):.5};
+  place();var gr=g.getBoundingClientRect();          // ancestral com transform desloca o fixed: corrige pela diferença
+  drag.fx=(x-drag.offX)-gr.left;drag.fy=(y-drag.offY)-gr.top;place();
+  src.classList.add("ipd-src");holdScroll=true;H.classList.add("ipd-dragging");
+  if(!RED.matches)try{g.animate([{transform:g.style.transform.replace(/scale\([^)]*\)/,"scale(1)")},{transform:g.style.transform}],{duration:160,easing:"cubic-bezier(.34,1.4,.64,1)"});}catch(e){}
+  tick();dragOver(x,y);return true;
+}
+function place(){
+  var d=drag,s=1.035+(d.type==="pen"?(d.p-.5)*.05:0);
+  d.g.style.transform="translate3d("+Math.round(d.x-d.offX+d.fx)+"px,"+Math.round(d.y-d.offY+d.fy)+"px,0) scale("+s.toFixed(3)+") rotate(.8deg)";
+  d.g.style.setProperty("--ipd-p",d.p.toFixed(2));
+}
+function dragOver(x,y){
+  var d=drag,el=D.elementFromPoint(x,y);
+  if(el&&d.g.contains(el))el=null;
+  if(el!==d.over){
+    if(d.over&&d.over.isConnected)fireDrag(d.over,"dragleave",x,y,d.dt,el);
+    if(el)fireDrag(el,"dragenter",x,y,d.dt,d.over);
+    var was=d.ok;d.over=el;
+    if(el){var ev=fireDrag(el,"dragover",x,y,d.dt);d.ok=ev.defaultPrevented;}else d.ok=false;
+    if(d.ok&&!was)tick();
+  }else if(el){var ev2=fireDrag(el,"dragover",x,y,d.dt);d.ok=ev2.defaultPrevented;}
+  d.g.classList.toggle("ipd-no",!d.ok);
+}
+function dragFinish(cancel){
+  var d=drag;if(!d)return;
+  var dropped=false;
+  if(Math.hypot(d.x-d.x0,d.y-d.y0)<8)cancel=true;           // levantou e soltou no lugar: só devolve
+  try{if(!cancel&&d.over&&d.ok&&d.over.isConnected){dragOver(d.x,d.y);if(d.ok){fireDrag(d.over,"drop",d.x,d.y,d.dt);dropped=true;}}}catch(e){}
+  drag=null;holdScroll=false;H.classList.remove("ipd-dragging");
+  if(!dropped&&d.over&&d.over.isConnected)fireDrag(d.over,"dragleave",d.x,d.y,d.dt,null);
+  if(d.src.isConnected)fireDrag(d.src,"dragend",d.x,d.y,d.dt);
+  D.body.classList.remove("is-dragging");
+  d.src.classList.remove("ipd-src");
+  if(dropped)tick();
+  var g=d.g;
+  if(!dropped&&!RED.matches&&d.src.isConnected){
+    var r=d.src.getBoundingClientRect();
+    try{var a=g.animate([{transform:g.style.transform,opacity:.97},{transform:"translate3d("+Math.round(r.left+d.fx)+"px,"+Math.round(r.top+d.fy)+"px,0) scale(1)",opacity:.4}],{duration:220,easing:"cubic-bezier(.32,.72,0,1)"});a.onfinish=function(){g.remove();};}catch(e){g.remove();}
+  }else g.remove();
+  swallowClick(650,d.x,d.y);
+}
+addEventListener("pointermove",function(e){
+  if(!drag||!e.isTrusted||e.pointerId!==drag.id)return;
+  drag.x=e.clientX;drag.y=e.clientY;if(drag.type==="pen"&&e.pressure)drag.p=e.pressure;
+  place();dragOver(drag.x,drag.y);autoKick();
+},{capture:true,passive:true});
+addEventListener("pointerup",function(e){if(drag&&e.pointerId===drag.id)dragFinish(false);},true);
+addEventListener("pointercancel",function(e){if(drag&&e.pointerId===drag.id)dragFinish(true);},true);
+addEventListener("keydown",function(e){if(drag&&e.key==="Escape")dragFinish(true);},true);
+
+/* ════════ 6 · rolagem automática perto das bordas (arrastos daqui e os do app por alça) ════════ */
+var asRaf=0,rd=null;
+function hScrollAt(x,y){
+  for(var n=D.elementFromPoint(x,y);n&&n!==D.body;n=n.parentElement){
+    if(n.scrollWidth>n.clientWidth+2){var o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return n;}
+  }
+  return null;
+}
+function autoKick(){if(!asRaf)asRaf=requestAnimationFrame(autoStep);}
+function autoStep(){
+  asRaf=0;var p=drag||rd;if(!p)return;
+  var E=86,top=(VV?VV.offsetTop:0)+E,bot=(VV?VV.offsetTop+VV.height:innerHeight)-E,vy=0,vx=0,hs=null;
+  if(p.y<top)vy=-Math.ceil((top-p.y)/5);else if(p.y>bot)vy=Math.ceil((p.y-bot)/5);
+  hs=hScrollAt(p.x,p.y);
+  if(hs){var r=hs.getBoundingClientRect();
+    if(p.x<r.left+64&&hs.scrollLeft>0)vx=-Math.ceil((r.left+64-p.x)/4);
+    else if(p.x>r.right-64&&hs.scrollLeft<hs.scrollWidth-hs.clientWidth-1)vx=Math.ceil((p.x-(r.right-64))/4);}
+  if(vy){var y0=scrollY;scrollBy(0,clamp(vy,-26,26));if(scrollY===y0)vy=0;}
+  if(vx)hs.scrollLeft+=clamp(vx,-24,24);
+  if(vy||vx){
+    if(drag){place();dragOver(drag.x,drag.y);}
+    else if(rd&&rd.el.isConnected){try{rd.el.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,cancelable:true,clientX:rd.x,clientY:rd.y,pointerId:rd.id,pointerType:rd.type,isPrimary:true,buttons:1}));}catch(e){}}
+    asRaf=requestAnimationFrame(autoStep);
+  }
+}
+addEventListener("pointerdown",function(e){
+  if(!e.isTrusted||!on()||e.pointerType==="mouse")return;
+  var h=cl(e.target,".drag-handle,.row-dh,.nv-card-dh");
+  rd=h?{el:h,x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType,live:false}:null;
+},true);
+addEventListener("pointermove",function(e){
+  if(!rd||!e.isTrusted||e.pointerId!==rd.id)return;
+  rd.x=e.clientX;rd.y=e.clientY;
+  if(D.body.classList.contains("is-dragging")){if(!rd.live){rd.live=true;tick();}autoKick();}
+},{capture:true,passive:true});
+function rdEnd(e){if(rd&&e.pointerId===rd.id){if(rd.live)tick();rd=null;}}
+addEventListener("pointerup",rdEnd,true);addEventListener("pointercancel",rdEnd,true);
+
+/* ════════ 7 · gestos ════════ */
+/* 7a · Agenda: deslizar para o lado troca o mês (lista, calendário e timeline; não no heatmap anual) */
+var swg=null,swEl=null;
+function adjTab(dir){var a=D.querySelector("#tabs .tab.active");if(!a)return null;return D.querySelector('#tabs .tab[data-m="'+(+a.dataset.m+dir)+'"]');}
+function hScroller(t,stop){for(var n=t;n&&n!==stop;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){var o=getComputedStyle(n).overflowX;if(o==="auto"||o==="scroll")return true;}}return false;}
+function swPaint(){
+  if(!swg||!swg.mode)return;
+  if(!swEl){swEl=D.createElement("div");swEl.id="ipd-sw";swEl.setAttribute("aria-hidden","true");D.body.appendChild(swEl);}
+  var dir=swg.dx<0?1:-1,tgt=adjTab(dir),ad=Math.abs(swg.dx),armed=!!tgt&&ad>92;
+  if(swg.dir!==dir){swg.dir=dir;swEl.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(dir>0?"M9 6l6 6-6 6":"M15 6l-6 6 6 6")+'"/></svg>'+(tgt?"<b>"+esc(tgt.textContent.trim())+"</b>":"<b>—</b>");}
+  swg.armed=armed;swg.tgt=tgt;swEl.classList.toggle("armed",armed);
+  var tr=Math.min(ad,140)*.5,x=dir>0?innerWidth-tr-8:tr-44,y=clamp(swg.cy-26,90,innerHeight-160);
+  swEl.style.transform="translate3d("+Math.round(x)+"px,"+Math.round(y)+"px,0) scale("+(armed?1.08:1)+")";
+  swEl.style.opacity=String(Math.min(1,ad/50));
+}
+function swOut(){if(swEl){swEl.style.opacity="0";swEl.classList.remove("armed");}}
+D.addEventListener("touchstart",function(e){
+  swg=null;
+  if(!on()||e.touches.length!==1||drag||scrub)return;
+  var body=$("body"),v=$("viewAgenda"),t=e.target;
+  if(!body||!v||v.style.display==="none"||!body.contains(t))return;
+  if(D.querySelector('.vtbtn.active[data-v="hm-ano"]'))return;
+  if(cl(t,FIELD+",button,a,.task-dh,.tl-wrap")||hScroller(t,body))return;
+  var p=e.touches[0];swg={x:p.clientX,y:p.clientY,cy:p.clientY,dx:0,mode:0,dir:0,armed:false};
+},{passive:true});
+D.addEventListener("touchmove",function(e){
+  if(!swg)return;var p=e.touches[0],dx=p.clientX-swg.x,dy=p.clientY-swg.y;
+  if(!swg.mode){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){swg=null;return;}
+    if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)*1.5){swg.mode=1;cancelLP();}else return;
+  }
+  swg.dx=dx;swg.cy=p.clientY;swg.lx=p.clientX;requestAnimationFrame(swPaint);
+},{passive:true});
+D.addEventListener("touchend",function(){
+  if(!swg)return;var g=swg;swg=null;if(!g.mode)return;
+  swOut();
+  if(g.armed&&g.tgt&&g.tgt.isConnected){
+    g.tgt.click();tick();swallowClick(400,g.lx,g.cy);
+    var sc=$("scope");if(sc){var y=sc.getBoundingClientRect().top+scrollY-80;if(scrollY>y+10)scrollTo({top:y,behavior:RED.matches?"auto":"smooth"});}
+  }
+},{passive:true});
+D.addEventListener("touchcancel",function(){swg=null;swOut();},{passive:true});
+
+/* 7b · menu lateral: deslizar abre/fecha; aberto por cima do conteúdo, toque fora fecha */
+var nav=$("appnav"),hnd=$("mn_hnd"),scrim=null,ns=null;
+function navOpen(){return !!nav&&!nav.classList.contains("mn-col");}
+function navOverlay(){return innerWidth<1700;}
+function navSet(open){if(nav&&hnd&&navOpen()!==open)hnd.click();}
+function navSync(){H.classList.toggle("ipd-navopen",on()&&navOpen()&&navOverlay());}
+if(nav){
+  scrim=D.createElement("div");scrim.id="ipd-scrim";scrim.setAttribute("aria-hidden","true");D.body.appendChild(scrim);
+  scrim.addEventListener("click",function(e){e.preventDefault();navSet(false);});
+  new MutationObserver(navSync).observe(nav,{attributes:true,attributeFilter:["class"]});
+  nav.addEventListener("click",function(e){
+    if(!on()||!navOverlay())return;
+    var it=cl(e.target,".nav-item");if(it&&navOpen())setTimeout(function(){navSet(false);},90);
+  });
+  nav.addEventListener("pointerdown",function(e){
+    if(!e.isTrusted||!on()||e.pointerType==="mouse"||!e.isPrimary)return;
+    if(cl(e.target,FIELD))return;
+    ns={x:e.clientX,y:e.clientY,id:e.pointerId,done:false,armed:false};
+  });
+  nav.addEventListener("pointermove",function(e){
+    if(!ns||e.pointerId!==ns.id||ns.done)return;
+    var dx=e.clientX-ns.x,dy=e.clientY-ns.y;
+    if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){ns=null;return;}
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
+      ns.done=true;cancelLP();
+      if(dx>0&&!navOpen()){navSet(true);tick();swallowClick(650,e.clientX,e.clientY);}
+      else if(dx<0&&navOpen()){navSet(false);tick();swallowClick(650,e.clientX,e.clientY);}
+    }
+  });
+  var nsEnd=function(e){if(ns&&e.pointerId===ns.id)ns=null;};
+  addEventListener("pointerup",nsEnd,true);addEventListener("pointercancel",nsEnd,true);
+}
+/* toque fora do menu aberto, inclusive deslizar para a esquerda sobre o véu, fecha */
+addEventListener("resize",function(){navSync();});
+
+/* 7c · janela (modal): arrastar o topo para baixo fecha */
+var ms=null;
+function mClose(bg){
+  var x=bg.querySelector(".mh .mx")||bg.querySelector("[data-close]")||bg.querySelector(".mx");
+  if(x)x.click();else bg.click();
+}
+addEventListener("pointerdown",function(e){
+  if(!e.isTrusted||!on()||e.pointerType==="mouse"||!e.isPrimary)return;
+  var mh=cl(e.target,".mbg.open>.modal>.mh");
+  if(!mh||cl(e.target,"button,a,"+FIELD))return;
+  var modal=mh.parentElement;
+  ms={mh:mh,modal:modal,bg:modal.parentElement,y0:e.clientY,x0:e.clientX,t0:now(),id:e.pointerId,dy:0,live:false};
+  try{mh.setPointerCapture(e.pointerId);}catch(x){}
+},true);
+addEventListener("pointermove",function(e){
+  if(!ms||e.pointerId!==ms.id)return;
+  var dy=e.clientY-ms.y0;
+  if(!ms.live){if(dy>6&&dy>Math.abs(e.clientX-ms.x0)){ms.live=true;cancelLP();ms.modal.style.transition="none";}else return;}
+  ms.dy=Math.max(0,dy);ms.modal.style.transform="translate3d(0,"+Math.round(ms.dy<0?0:ms.dy*.92)+"px,0)";
+  ms.modal.style.opacity=String(clamp(1-ms.dy/900,.55,1));
+},{capture:true,passive:true});
+function msEnd(e){
+  if(!ms||e.pointerId!==ms.id)return;
+  var m=ms;ms=null;if(!m.live)return;
+  var v=m.dy/Math.max(1,now()-m.t0),go=e.type==="pointerup"&&(m.dy>140||(m.dy>48&&v>.65));
+  m.modal.style.transition="";
+  if(go){
+    tick();swallowClick(650,e.clientX,e.clientY);
+    m.modal.style.transform="translate3d(0,"+Math.round(innerHeight*.9)+"px,0)";m.modal.style.opacity="0";
+    setTimeout(function(){mClose(m.bg);setTimeout(function(){m.modal.style.transform="";m.modal.style.opacity="";},60);},200);
+  }else{m.modal.style.transform="";m.modal.style.opacity="";}
+}
+addEventListener("pointerup",msEnd,true);addEventListener("pointercancel",msEnd,true);
+
+/* 7d · gaveta lateral (detalhes PPSS/Garagem): deslizar para a direita fecha */
+var ds=null;
+addEventListener("pointerdown",function(e){
+  if(!e.isTrusted||!on()||e.pointerType==="mouse"||!e.isPrimary)return;
+  var dr=cl(e.target,".drawer-bg.open .drawer");if(!dr||cl(e.target,FIELD))return;
+  ds={dr:dr,bg:dr.parentElement,x0:e.clientX,y0:e.clientY,t0:now(),id:e.pointerId,dx:0,live:false};
+},true);
+addEventListener("pointermove",function(e){
+  if(!ds||e.pointerId!==ds.id)return;
+  var dx=e.clientX-ds.x0,dy=e.clientY-ds.y0;
+  if(!ds.live){if(dx>10&&dx>Math.abs(dy)*1.4){ds.live=true;cancelLP();ds.dr.style.transition="none";}else{if(Math.abs(dy)>14)ds=null;return;}}
+  ds.dx=Math.max(0,dx);ds.dr.style.transform="translate3d("+Math.round(ds.dx)+"px,0,0)";
+},{capture:true,passive:true});
+function dsEnd(e){
+  if(!ds||e.pointerId!==ds.id)return;
+  var d=ds;ds=null;if(!d.live)return;
+  var v=d.dx/Math.max(1,now()-d.t0),go=e.type==="pointerup"&&(d.dx>120||(d.dx>40&&v>.6));
+  d.dr.style.transition="";swallowClick(650,e.clientX,e.clientY);
+  if(go){tick();var x=d.bg.querySelector(".mx")||$("detailDrawerClose");d.dr.style.transform="";if(x)x.click();else d.bg.classList.remove("open");}
+  else d.dr.style.transform="";
+}
+addEventListener("pointerup",dsEnd,true);addEventListener("pointercancel",dsEnd,true);
+
+/* ════════ 8 · pinça nas linhas do tempo da Garagem e da Agenda: largura do dia ════════ */
+var ZOOM={gar:30,ag:32};
+try{var zs=JSON.parse(localStorage.getItem(ZKEY)||"null");if(zs){if(zs.gar)ZOOM.gar=clamp(+zs.gar,16,64);if(zs.ag)ZOOM.ag=clamp(+zs.ag,22,64);}}catch(e){}
+function zoomApply(){
+  var g=$("gar_tl"),b=$("body");
+  if(g)g.style.setProperty("--ipd-gcw",ZOOM.gar+"px");
+  if(b)b.style.setProperty("--ipd-acw",ZOOM.ag+"px");
+}
+var pz=null,zEl=null;
+function zLabel(txt){if(!zEl){zEl=D.createElement("div");zEl.id="ipd-zoom";zEl.setAttribute("aria-hidden","true");D.body.appendChild(zEl);}zEl.textContent=txt;zEl.classList.add("on");}
+D.addEventListener("touchstart",function(e){
+  if(!on()||e.touches.length!==2){return;}
+  var w=cl(e.target,"#gar_tl .tl-wrap,#body .tl-wrap");if(!w)return;
+  cancelLP();if(scrub)scrubEnd();
+  var a=e.touches[0],b=e.touches[1],gar=!!cl(w,"#gar_tl"),lab=w.querySelector(".tl-label-col"),r=w.getBoundingClientRect();
+  pz={w:w,gar:gar,d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,c0:gar?ZOOM.gar:ZOOM.ag,
+      ax:(a.clientX+b.clientX)/2-r.left-(lab?lab.offsetWidth:0),sl0:w.scrollLeft};
+  pz.day=(pz.sl0+pz.ax)/pz.c0;
+},{passive:true});
+D.addEventListener("touchmove",function(e){
+  if(!pz||e.touches.length!==2)return;
+  if(e.cancelable)e.preventDefault();
+  var a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  var c=clamp(Math.round(pz.c0*d/pz.d0),pz.gar?16:22,64);
+  if(pz.gar){if(c===ZOOM.gar)return;ZOOM.gar=c;}else{if(c===ZOOM.ag)return;ZOOM.ag=c;}
+  zoomApply();pz.w.scrollLeft=Math.max(0,pz.day*c-pz.ax);
+  zLabel("Dia: "+c+"px · "+Math.round(c/(pz.gar?30:32)*100)+"%");
+},{passive:false});
+["gesturestart","gesturechange"].forEach(function(t){
+  D.addEventListener(t,function(e){if(pz||(on()&&cl(e.target,"#gar_tl .tl-wrap,#body .tl-wrap")))e.preventDefault();},{passive:false});
+});
+D.addEventListener("touchend",function(e){
+  if(!pz||e.touches.length>=2)return;pz=null;
+  try{localStorage.setItem(ZKEY,JSON.stringify(ZOOM));}catch(x){}
+  if(zEl)setTimeout(function(){zEl.classList.remove("on");},450);
+},{passive:true});
+
+/* ════════ 9 · teclado virtual: espaço embaixo das janelas e campo focado visível ════════ */
+var kbOpen=false;
+function kbSync(){
+  if(!VV)return;
+  var kb=Math.max(0,Math.round(innerHeight-VV.height-VV.offsetTop)),o=on()&&kb>110;
+  H.style.setProperty("--ipd-kb",(o?kb:0)+"px");
+  if(o!==kbOpen){kbOpen=o;H.classList.toggle("ipd-kb",o);if(o&&D.activeElement)setTimeout(function(){seeField(D.activeElement);},60);}
+}
+if(VV){VV.addEventListener("resize",kbSync);VV.addEventListener("scroll",kbSync);}
+function scrollParent(el){
+  for(var n=el.parentElement;n&&n!==D.body&&n!==H;n=n.parentElement){
+    var o=getComputedStyle(n).overflowY;if((o==="auto"||o==="scroll")&&n.scrollHeight>n.clientHeight+2)return n;
+  }
+  return null;
+}
+function seeField(el){
+  if(!on()||!el||!el.matches||!el.matches(FIELD)||!vis(el))return;
+  var top=(VV?VV.offsetTop:0)+16,bot=(VV?VV.offsetTop+VV.height:innerHeight)-16,r=el.getBoundingClientRect();
+  if(r.top>=top&&r.bottom<=bot)return;
+  var want=r.bottom>bot?(r.bottom-bot)+Math.min(80,(bot-top)/4):(r.top-top),sp=scrollParent(el);
+  if(sp)sp.scrollTop+=want;else scrollBy(0,want);
+}
+D.addEventListener("focusin",function(e){
+  if(!on())return;var t=e.target;if(!t.matches||!t.matches(FIELD))return;
+  setTimeout(function(){kbSync();seeField(t);},380);
+});
+
+/* ════════ 10 · janela aberta trava a rolagem do fundo ════════ */
+var lkRaf=0;
+function lockSync(){lkRaf=0;H.classList.toggle("ipd-lock",on()&&!!D.querySelector(".mbg.open,.drawer-bg.open,#aa_admin.on"));}
+function lockSoon(){if(!lkRaf)lkRaf=requestAnimationFrame(lockSync);}
+["click","keyup","pointerup","transitionend"].forEach(function(t){addEventListener(t,lockSoon,true);});
+setInterval(function(){if(on())lockSync();},1200);
+
+/* ════════ 1 · modo e interruptor ════════ */
+var drop=$("menuToolsDrop"),tb=null;
+if(drop){
+  var sep=D.createElement("div");sep.className="menu-divider";sep.id="ipd_toggle_sep";
+  tb=D.createElement("button");tb.className="menu-item";tb.id="ipd_toggle";tb.type="button";
+  drop.appendChild(sep);drop.appendChild(tb);
+  tb.addEventListener("click",function(){
+    off=!off;try{off?localStorage.setItem(KEY,"off"):localStorage.removeItem(KEY);}catch(e){}
+    sync();
+  });
+}
+function paintToggle(){
+  if(!tb)return;var show=TAB.matches;
+  tb.style.display=show?"":"none";var s=$("ipd_toggle_sep");if(s)s.style.display=show?"":"none";
+  tb.textContent=off?"📱 Modo iPad (toque): desligado":"📱 Modo iPad (toque): ligado";
+  tb.title=off?"Liga alvos de toque maiores, gestos e Apple Pencil":"Volta ao layout de computador neste aparelho";
+}
+var wasOn=null;
+function sync(){
+  var o=on();
+  H.classList.toggle("ipd",o);
+  paintToggle();
+  if(o===wasOn)return;wasOn=o;
+  if(o){hoverOn();setHov(false);zoomApply();if(navOpen()&&navOverlay())navSet(false);}
+  else{hoverOff();H.classList.remove("ipd-hov","ipd-navopen","ipd-lock","ipd-kb","ipd-pen","ipd-mouse");cancelLP();if(scrub)scrubEnd();if(drag)dragFinish(true);tipHide();H.style.removeProperty("--ipd-kb");}
+  navSync();lockSync();
+}
+if(TAB.addEventListener)TAB.addEventListener("change",sync);else if(TAB.addListener)TAB.addListener(sync);
+/* folhas de estilo que o app cria depois (motion, fx) também perdem o :hover grudento */
+var stT=0;
+new MutationObserver(function(ml){
+  if(!on())return;
+  for(var i=0;i<ml.length;i++)for(var j=0;j<ml[i].addedNodes.length;j++){var n=ml[i].addedNodes[j];
+    if(n.nodeName==="STYLE"||n.nodeName==="LINK"){clearTimeout(stT);stT=setTimeout(hoverOn,50);return;}}
+}).observe(D.head,{childList:true});
+new MutationObserver(function(ml){
+  if(!on())return;
+  for(var i=0;i<ml.length;i++)for(var j=0;j<ml[i].addedNodes.length;j++){var n=ml[i].addedNodes[j];
+    if(n.nodeName==="STYLE"){clearTimeout(stT);stT=setTimeout(hoverOn,50);return;}}
+}).observe(D.body,{childList:true});
+sync();
+setTimeout(function(){if(on())hoverOn();},1500);
+window.__ipd={on:on,sync:sync,zoom:ZOOM,state:function(){return {lp:lp&&lp.k.k,fired:lp&&lp.fired,drag:!!drag,scrub:!!scrub,ms:!!ms,ds:!!ds,ns:!!ns,pz:!!pz,swg:!!swg};}};
+})();
+</script>
+<!-- /ipd -->
 </body></html>
