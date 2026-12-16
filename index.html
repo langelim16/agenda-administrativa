@@ -2379,6 +2379,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 .obr-toolbar{flex-wrap:wrap}
 .obr-tb-sep{flex:1}
 .obr-alerts{margin-top:2px}
+@media(min-width:901px){#obr_kpis.kpis{grid-template-columns:repeat(7,minmax(0,1fr))}}
 #obr_kpis .kpi.obr-pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--kpi-c) 70%,transparent);animation:obrPulse 2.2s ease-in-out infinite}
 @keyframes obrPulse{0%,100%{opacity:.15}50%{opacity:1}}
 .obr-lnk{background:none;border:none;padding:0;font:inherit;color:var(--c-blue);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -2555,6 +2556,19 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
   .obr-li{flex-direction:column;align-items:stretch}.obr-li-side{align-items:flex-start;text-align:left}
   .obr-ei{grid-template-columns:52px 1fr 30px}.obr-ei input[data-f=resp]{grid-column:2}
   .obr-tb-sep{display:none}
+  /* cronograma cabe inteiro em 390px: rótulo estreito, meses com inicial */
+  .obr-crono-card{overflow-x:visible;padding:8px 6px 12px}
+  .obr-cr{min-width:0;--lab:104px}
+  .obr-cr-m{font-size:0;padding:6px 0}.obr-cr-m::first-letter{font-size:var(--fs-micro)}
+  .obr-cr-lab{padding:4px 6px 4px 2px}.obr-cr-lab b{font-size:var(--fs-micro)}
+  .obr-cr-pill{min-width:0;padding:0 2px;font-size:9px}
+  .obr-cr-pill.pv{min-width:9px;height:9px;padding:0;font-size:0}
+  .obr-cr-pill.ev{min-width:12px;height:12px}
+  .obr-cr-pill.pp,.obr-cr-pill.pc{width:86%;height:12px;font-size:0}
+  .obr-cr-now span{font-size:9px;padding:0 4px}
+  #obr_stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #obr_stats .stats-card{min-width:0;min-height:0;height:auto;flex:none}
+  #obr_stats .stats-card:nth-child(n+3){grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
   #obr_kpis .kpi.obr-pulse::after,.obr-card[data-g="seg"] .obr-grav::before{animation:none}
@@ -15796,9 +15810,7 @@ function pdfTextRuns(buf){
     render:refreshPessoal});
 })();
 
-})();
-</script>
-<script id="obras-js">
+/* ── Obras OM: dentro do closure principal (usa pushKV, gtj, esc, toast, pushUndo…) ── */
 /* ═══════════════════════════════════════════════════════════
    ABA: OBRAS OM — manutenção da OM (Divisão de Administração)
    Ocorrências/obras em quadro por etapa, plano de preventivas, plano anual de pintura,
@@ -16491,6 +16503,8 @@ function pdfTextRuns(buf){
     loaded:function(){return obrLoaded;},
     reload:carregar,
     render:function(){render();}});
+})();
+
 })();
 </script>
 
