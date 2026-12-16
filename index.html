@@ -451,6 +451,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .hbtn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);border-radius:var(--r-md);padding:6px 11px;font-size:var(--fs-sm);white-space:nowrap}
 .hbtn:hover{background:rgba(255,255,255,.2);color:#fff}
 .hbtn.add-year{background:rgba(85,122,102,.3);border-color:rgba(85,122,102,.6)}
+#ay_body p{color:var(--text2);font-size:var(--fs-ui);line-height:1.6;margin:0 0 10px}
+.ay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
+.ay-grid span{background:var(--c-50);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 4px;text-align:center;font-size:var(--fs-label);color:var(--text2);text-transform:uppercase;letter-spacing:.3px}
+.ay-grid b{display:block;font-size:20px;color:var(--text);letter-spacing:0}
+#ay_body .ay-tot{font-weight:600;color:var(--text)}
+.ay-skip{font-size:var(--fs-sm);color:var(--text2)}
+.ay-skip summary{cursor:pointer;color:var(--ink-amber,var(--c-amber))}
+.ay-skip ul{margin:6px 0 0 18px;max-height:160px;overflow:auto}
 .profilebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-blue);border-radius:var(--r-lg);box-shadow:var(--sh-xs)}
 .plbl{font-size:var(--fs-label);letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-blue);font-weight:600;white-space:nowrap}
 .profilebar select{background:var(--bg);border:1px solid var(--border2);color:var(--text);border-radius:var(--r-md);padding:6px 9px;font-size:var(--fs-ui);font-weight:600;outline:none;flex:1;min-width:180px}
@@ -1790,7 +1798,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 <div class="ag-yearbar">
   <span class="ag-year-lbl">Ano</span>
   <select class="yearsel ag-yearsel" id="yearsel" style="font-size:15px"><option value="2026" selected="">2026</option></select>
-  <button class="hbtn add-year ag-hbtn" id="addyearbtn" style="display:none">+ Ano</button><button class="hbtn ag-hbtn" id="delyearbtn" title="Excluir ano selecionado" style="display:none">✕ Ano</button>
+  <button class="hbtn add-year ag-hbtn" id="addyearbtn" title="Abrir o próximo ano com as tarefas recorrentes">+ Ano</button><button class="hbtn ag-hbtn" id="delyearbtn" title="Excluir ano selecionado" style="display:none">✕ Ano</button>
 </div>
 <div class="tabs" id="tabs"><button class="tab" data-m="1">JAN</button><button class="tab" data-m="2">FEV</button><button class="tab" data-m="3">MAR</button><button class="tab" data-m="4">ABR</button><button class="tab" data-m="5">MAI</button><button class="tab active" data-m="6">JUN</button><button class="tab" data-m="7">JUL</button><button class="tab" data-m="8">AGO</button><button class="tab" data-m="9">SET</button><button class="tab" data-m="10">OUT</button><button class="tab" data-m="11">NOV</button><button class="tab" data-m="12">DEZ</button></div>
 <div class="kpis" id="kpis"><div class="kpi k-purple" data-k="all"><div class="kpi-n">25</div><div class="kpi-t">Tarefas</div><div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:100%"></div></div></div></div><div class="kpi k-red" data-k="venc"><div class="kpi-n">16</div><div class="kpi-t">Vencidas</div><div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:64%"></div></div></div></div><div class="kpi k-amber" data-k="prox"><div class="kpi-n">3</div><div class="kpi-t">Vencem ≤7d</div><div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:12%"></div></div></div></div><div class="kpi k-blue" data-k="fut"><div class="kpi-n">1</div><div class="kpi-t">A vencer</div><div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:4%"></div></div></div></div><div class="kpi k-teal" data-k="ok"><div class="kpi-n">3</div><div class="kpi-t">Concluídas 12%</div><div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:12%"></div></div></div></div><div class="kpi k-grey" data-k="nav"><div class="kpi-n">17</div><div class="kpi-t">Subsídios pend.</div></div></div>
@@ -3610,6 +3618,7 @@ NhiBTenCastelo"></textarea></div></div>
 
 <div class="mbg" id="rbg"><div class="modal wide"><div class="mh noprint"><h3>Passagem de Função</h3><button class="mx" id="r_close">✕</button></div><div class="mbody"><div class="report" id="reportBody"></div></div><div class="mfoot noprint"><button class="bcancel left" id="r_close2">Fechar</button><button class="bsave" id="r_print">🖨 Imprimir</button></div></div></div>
 
+<div class="mbg" id="aybg"><div class="modal"><div class="mh"><h3 id="ay_title">Abrir ano</h3><button class="mx" id="ay_close">✕</button></div><div class="mbody" id="ay_body"></div><div class="mfoot"><button class="bcancel" id="ay_cancel">Cancelar</button><button class="bsave" id="ay_confirm">Abrir ano</button></div></div></div>
 <div class="mbg" id="delbg"><div class="modal"><div class="mh"><h3 style="color:var(--ink-red)">⚠ Confirmar</h3><button class="mx" id="del_close">✕</button></div><div class="mbody"><p id="del_msg" style="color:var(--text2);font-size:var(--fs-ui);line-height:1.6"></p></div><div class="mfoot"><button class="bcancel" id="del_cancel">Cancelar</button><button class="brestore danger" id="del_confirm">Confirmar</button></div></div></div>
 
 <div class="mbg" id="recdlg"><div class="modal" style="max-width:420px"><div class="mh"><h3>🔁 <span>Tarefa recorrente</span></h3><button class="mx" id="recdlg_close">✕</button></div><div class="mbody"><p id="recdlg_msg" style="color:var(--text2);font-size:var(--fs-ui);line-height:1.55;margin:0 0 18px"></p><div style="display:flex;flex-direction:column;gap:10px"><button class="recdlg-opt" id="recdlg_one"><span class="ro-icon">📌</span><span class="ro-text"><b>Somente esta ocorrência</b><small>As demais instâncias não serão afetadas</small></span></button><button class="recdlg-opt success" id="recdlg_past"><span class="ro-icon">⬅</span><span class="ro-text"><b>Esta e as passadas</b><small>Afeta esta e todas as ocorrências de meses anteriores</small></span></button><button class="recdlg-opt primary" id="recdlg_future"><span class="ro-icon">🔁</span><span class="ro-text"><b>Esta e as futuras</b><small>Afeta esta e todas as ocorrências seguintes</small></span></button><button class="recdlg-opt" id="recdlg_all"><span class="ro-icon">⚡</span><span class="ro-text"><b>Todas as ocorrências</b><small>Afeta todas as instâncias desta tarefa</small></span></button></div></div><div class="mfoot"><button class="bcancel" id="recdlg_cancel">Cancelar</button></div></div></div>
@@ -7321,7 +7330,23 @@ function applyTabHeaders(){
 document.querySelectorAll(".theme-toggle-btn").forEach(function(b){b.onclick=async function(){theme=theme==="light"?"dark":"light";(window.aaMancha||function(o,f){f();})(b,applyTheme);await svs(K.th,theme);};});
 
 /* ── ADICIONAR ANO ── */
-document.getElementById("addyearbtn").onclick=async function(){
+document.getElementById("addyearbtn").onclick=function(){
+  var next=activeYears[activeYears.length-1]+1,prev=next-1,cnt={MENSAL:0,SEMANAL:0,ANUAL:0,DIVERSO:0},skip=[];
+  allBase().forEach(function(t){var te=eff(t);if(!(te.kind in cnt))return;
+    var hasPrev=te.kind!=="DIVERSO"||(te.dates||[]).some(function(d){return d.y===prev;});if(!hasPrev)return;
+    if(repeatsInto(te,t,next))cnt[te.kind]++;else skip.push(te.tarefa);});
+  var tot=cnt.MENSAL+cnt.SEMANAL+cnt.ANUAL+cnt.DIVERSO;
+  document.getElementById("ay_title").textContent="Abrir "+next;
+  document.getElementById("ay_body").innerHTML='<p>Copia para <b>'+next+'</b> as tarefas recorrentes de '+prev+', cada uma no mesmo mês e regra de data. Esporádicas não são copiadas.</p>'+
+    '<div class="ay-grid"><span><b>'+cnt.MENSAL+'</b>Mensais</span><span><b>'+cnt.SEMANAL+'</b>Semanais</span><span><b>'+cnt.ANUAL+'</b>Anuais</span><span><b>'+cnt.DIVERSO+'</b>Diversas</span></div>'+
+    '<p class="ay-tot">'+tot+' tarefa(s) recorrente(s) em '+next+'.</p>'+
+    (skip.length?'<details class="ay-skip"><summary>'+skip.length+' não serão copiadas (sem “Repetir anualmente” ou série encerrada)</summary><ul>'+skip.map(function(n){return"<li>"+esc(n)+"</li>";}).join("")+'</ul></details>':"");
+  document.getElementById("aybg").classList.add("open");
+};
+function aayClose(){document.getElementById("aybg").classList.remove("open");}
+document.getElementById("ay_close").onclick=aayClose;document.getElementById("ay_cancel").onclick=aayClose;
+document.getElementById("ay_confirm").onclick=async function(){
+  aayClose();
   var next=activeYears[activeYears.length-1]+1;
   if(activeYears.length>=MAX_YEARS){var old=activeYears[0];confirmDel("Limite de "+MAX_YEARS+" anos. Para adicionar "+next+", o ano "+old+" será removido. Confirmar?",async function(){activeYears.shift();Object.keys(ovStatus).filter(function(k){return k.indexOf("|"+old+"|")>=0||k.endsWith("|"+old);}).forEach(function(k){delete ovStatus[k];});await svs(K.st,ovStatus);await addYear(next);toast(old+" removido. "+next+" adicionado.","info");});return;}
   await addYear(next);toast("✓ "+next+" adicionado.","ok");
@@ -7497,18 +7522,17 @@ async function excluirMesesAnteriores(t){
   if(changed){await svs(K.st,ovStatus);}
 }
 
+// repeteAnual: base default true, userTasks usam o campo; série encerrada (fimSerie) antes do ano não renasce
+function repeatsInto(te,t,Y){var r=te.repeteAnual!==undefined?te.repeteAnual:!isUsr(t);if(te.fimSerie&&te.fimSerie<=Y+"-01-01")r=false;return!!r;}
 async function addYear(Y){
+  if(activeYears.indexOf(Y)>=0){curYear=Y;renderAll();return;} // ano já existe: nada a copiar
   activeYears.push(Y);activeYears.sort(function(a,b){return a-b;});curYear=Y;
   var changed=false,ieChanged=false;
   var newStatus=Object.assign({},ovStatus);
 
   allBase().forEach(function(t){
     var te=eff(t);
-    var isBase=!isUsr(t);
-    // repeteAnual: base tasks default true, userTasks usam o campo
-    var shouldRepeat=te.repeteAnual!==undefined?te.repeteAnual:isBase;
-    // série encerrada ("esta e as futuras"/"todas" excluídas) antes do ano novo: não renasce
-    if(te.fimSerie&&te.fimSerie<=Y+"-01-01")shouldRepeat=false;
+    var shouldRepeat=repeatsInto(te,t,Y);
 
     if(te.kind==="MENSAL"||te.kind==="SEMANAL"||te.kind==="ANUAL"){
       if(!shouldRepeat){
@@ -7535,7 +7559,7 @@ async function addYear(Y){
       // Clonar datas do ano anterior para o novo ano
       var prevDates=(te.dates||[]).filter(function(d){return d.y===Y-1;});
       if(!prevDates.length)return;
-      var newDates=prevDates.map(function(d){return{y:Y,m:d.m,d:d.d};});
+      var newDates=prevDates.map(function(d){return{y:Y,m:d.m,d:Math.min(d.d,new Date(Y,d.m,0).getDate())};});
       var allDates=(te.dates||[]).concat(newDates);
       // a data clonada herda a edição "esta e as futuras" (_fut) da data de origem
       var pfx=(te.kind==="DIVERSO"?"o":"esp")+"|"+te.id+"|",n0=(te.dates||[]).length,c=0;
