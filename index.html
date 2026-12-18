@@ -2450,7 +2450,7 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 .obr-toolbar{flex-wrap:wrap}
 .obr-tb-sep{flex:1}
 .obr-alerts{margin-top:2px}
-@media(min-width:901px){#obr_kpis.kpis{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:901px){#obr_kpis.kpis{grid-template-columns:repeat(8,minmax(0,1fr))}}
 #obr_kpis .kpi.obr-pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--kpi-c) 70%,transparent);animation:obrPulse 2.2s ease-in-out infinite}
 @keyframes obrPulse{0%,100%{opacity:.15}50%{opacity:1}}
 .obr-lnk{background:none;border:none;padding:0;font:inherit;color:var(--c-blue);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -2617,12 +2617,54 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 .obr-calc{font-size:var(--fs-sm);color:var(--text2);background:var(--c-purple2);border-radius:var(--r-md);padding:9px 11px;display:flex;flex-direction:column;gap:4px}
 .obr-warn{color:var(--ink-amber);font-weight:700}
 
+/* navegação entre as partes da aba (Lixo · Entulho · Obras · Faxina · Pintura) */
+.obr-nav{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.obr-nav button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);border-radius:99px;padding:5px 12px;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:border-color .18s ease,color .18s ease,box-shadow .2s ease}
+.obr-nav button:hover,.obr-nav button:focus-visible{border-color:var(--c-blue);color:var(--text);box-shadow:0 6px 16px -12px var(--c-blue)}
+.obr-nav b{min-width:20px;height:18px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;font-size:var(--fs-micro);background:var(--c-100);color:var(--text2)}
+.obr-nav b.warn{background:var(--c-amber2);color:var(--ink-amber)}
+.obr-nav b.bad{background:var(--c-red2);color:var(--ink-red)}
+.obr-nav b.ok{background:var(--c-teal2);color:var(--ink-teal)}
+.obr-part{scroll-margin-top:72px}
+.obr-part-d{font-size:var(--fs-data);color:var(--text3);margin:-4px 0 8px}
+
+/* rotinas: faxina diária, lixo, rotinas de pintura */
+.obr-rot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.obr-rot{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1.5px solid var(--border);border-top:4px solid var(--st);border-radius:14px;padding:10px 12px;cursor:pointer;transition:box-shadow .2s ease,border-color .2s ease}
+.obr-rot:hover,.obr-rot:focus-visible{box-shadow:0 8px 22px -14px color-mix(in srgb,var(--st) 85%,transparent);border-color:color-mix(in srgb,var(--st) 40%,var(--border));outline:none}
+.obr-rot-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.obr-rot-h b{font-size:var(--fs-ui);color:var(--text);line-height:1.3}
+.obr-rot-h .obr-st{white-space:nowrap}
+.obr-rot small{font-size:var(--fs-data);color:var(--text3)}
+.obr-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0 2px}
+.obr-day{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--fs-micro);color:var(--text3)}
+.obr-day i{width:100%;height:8px;border-radius:4px;background:var(--border)}
+.obr-day.f i{background:var(--c-teal)}
+.obr-day.m i{background:var(--c-red)}
+.obr-day.p i{background:var(--c-amber)}
+.obr-day.n i{background:transparent;border:1px dashed var(--border2)}
+.obr-day.t{color:var(--text);font-weight:800}
+.obr-rot-f{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.obr-rot-f .gar-act{font-size:var(--fs-label);padding:3px 8px}
+.obr-exec{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--border);font-size:var(--fs-sm);color:var(--text2)}
+.obr-exec span{font-size:var(--fs-label);color:var(--text3)}
+.obr-exec .mx{width:24px;height:24px;font-size:12px}
+.obr-dias{display:flex;gap:4px;flex-wrap:wrap}
+.obr-dias label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);border:1.5px solid var(--border);border-radius:99px;padding:3px 9px;cursor:pointer}
+.obr-dias input{margin:0}
+.obr-board.ent{grid-template-columns:repeat(3,minmax(220px,1fr))}
+.obr-board.ent .obr-card{cursor:pointer}
+.obr-cr-pill.pr{background:var(--c-purple);min-width:14px;height:14px;padding:0 4px}
+
 [data-theme="dark"] .obr-col-k{background:color-mix(in srgb,var(--surface) 80%,#000)}
 [data-theme="dark"] .obr-cr-pill.pp,[data-theme="dark"] .obr-cr-pill.pv{filter:brightness(1.15)}
 
 @media(max-width:1100px){.obr-split{grid-template-columns:1fr}}
 @media(max-width:768px){
   .obr-board{grid-template-columns:repeat(5,82%)}
+  .obr-board.ent{grid-template-columns:repeat(3,82%)}
+  .obr-exec{grid-template-columns:78px 1fr 26px}
+  .obr-rot-grid{grid-template-columns:1fr}
   .obr-pint-sum{grid-template-columns:repeat(2,1fr)}
   .obr-li{flex-direction:column;align-items:stretch}.obr-li-side{align-items:flex-start;text-align:left}
   .obr-ei{grid-template-columns:52px 1fr 30px}.obr-ei input[data-f=resp]{grid-column:2}
@@ -2647,8 +2689,10 @@ window.aaMob=function(){return matchMedia("(hover:none) and (pointer:coarse)").m
 }
 html.fx-off #obr_kpis .kpi.obr-pulse::after,html.fx-off .obr-card[data-g="seg"] .obr-grav::before{animation:none}
 </style>
-<!-- Obras OM — manutenção da OM: ocorrências (corretivas/obras), preventivas, pintura anual e preparo de eventos.
-     Chaves próprias criadas na primeira gravação: aa_obras_os_v1, aa_obras_prev_v1, aa_obras_pint_v1, aa_obras_evt_v1, aa_obras_locais_v1. -->
+<!-- Obras OM — tarefas da Divisão de Administração: Lixo, Entulho, Obras (ocorrências/corretivas), Faxina diária e
+     Pintura (plano anual + rotinas), mais preventivas e preparo de eventos.
+     Chaves próprias criadas na primeira gravação: aa_obras_os_v1, aa_obras_prev_v1, aa_obras_pint_v1, aa_obras_evt_v1,
+     aa_obras_locais_v1, aa_obras_faxina_v1, aa_obras_lixo_v1, aa_obras_entulho_v1, aa_obras_pintrot_v1. -->
 <div class="wrap" role="main" id="viewObras" style="display:none;">
 <header>
   <div class="brand">
@@ -2672,13 +2716,15 @@ html.fx-off #obr_kpis .kpi.obr-pulse::after,html.fx-off .obr-card[data-g="seg"] 
   <span class="obr-tb-sep"></span>
   <button class="nv-editbtn" data-obr="quadro">📋 Quadro do dia</button>
   <button class="nv-editbtn" data-obr="csv">⤓ Exportar CSV</button>
+  <button class="nv-editbtn" data-obr="csv-reg" title="Registros de faxina, lixo, entulho e pintura">⤓ Registros CSV</button>
 </div>
 
 <div class="kpis" id="obr_kpis"></div>
 <div class="gar-alerts obr-alerts" id="obr_alerts" hidden=""></div>
 <div id="obr_onboard"></div>
+<nav class="obr-nav" id="obr_nav" aria-label="Partes da aba Obras"></nav>
 
-<div class="dt-section-head">
+<div class="dt-section-head obr-part" id="obr_p_obras">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Ocorrências e obras</h3><span class="lic-count" id="obr_os_count"></span></div>
   <div class="nv-toolbar">
     <button class="nv-editbtn" id="obr_clear" style="display:none">✕ Limpar filtros</button>
@@ -2692,6 +2738,27 @@ html.fx-off #obr_kpis .kpi.obr-pulse::after,html.fx-off .obr-card[data-g="seg"] 
 </div>
 <div class="cv"><div class="obr-board" id="obr_board"></div></div>
 
+<div class="dt-section-head obr-part" id="obr_p_faxina" style="margin-top:20px">
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Faxina diária</h3><span class="lic-count" id="obr_faxina_count"></span></div>
+  <div class="nv-toolbar"><button class="nv-editbtn" data-obr="fax-hoje">✓ Concluir faxina de hoje</button><button class="nv-editbtn blue" data-rot-new="faxina">🧹 + Ambiente</button></div>
+</div>
+<div class="obr-part-d">Ambientes, dias, turno e equipe. Faixa: últimos 7 dias (verde feita · vermelho sem registro · âmbar pendente hoje).</div>
+<div id="obr_faxina"></div>
+
+<div class="dt-section-head obr-part" id="obr_p_lixo" style="margin-top:20px">
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Lixo</h3><span class="lic-count" id="obr_lixo_count"></span></div>
+  <div class="nv-toolbar"><button class="nv-editbtn blue" data-rot-new="lixo">🗑 + Rotina de lixo</button></div>
+</div>
+<div class="obr-part-d">Recolhimento, coleta municipal, recicláveis e resíduos perigosos, com registro de cada execução.</div>
+<div id="obr_lixo"></div>
+
+<div class="dt-section-head obr-part" id="obr_p_entulho" style="margin-top:20px">
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Entulho</h3><span class="lic-count" id="obr_ent_count"></span></div>
+  <div class="nv-toolbar"><button class="nv-editbtn blue" data-obr="novo-ent">🧱 + Entulho</button></div>
+</div>
+<div class="obr-part-d">Do acúmulo à retirada: classe (CONAMA 307), volume, caçamba/MTR. Fica vermelho parado há mais de 15 dias ou com prazo vencido.</div>
+<div class="cv"><div class="obr-board ent" id="obr_ent"></div></div>
+
 <div class="dt-section-head" style="margin-top:20px">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Cronograma anual</h3></div>
   <div class="nv-toolbar">
@@ -2704,6 +2771,7 @@ html.fx-off #obr_kpis .kpi.obr-pulse::after,html.fx-off .obr-card[data-g="seg"] 
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-purple)"></span>Pintura planejada</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-teal)"></span>Pintura concluída</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-blue)"></span>Preventiva prevista</span>
+  <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-purple);border-radius:50%"></span>Rotina de pintura</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-amber)"></span>Evento</span>
   <span class="tl-leg-item"><span class="tl-leg-dot" style="background:var(--c-red)"></span>Prazo de ocorrência</span>
   <span class="tl-leg-item" style="font-style:italic">Faixa sombreada: período chuvoso em Belém (dez a mai)</span>
@@ -2721,11 +2789,16 @@ html.fx-off #obr_kpis .kpi.obr-pulse::after,html.fx-off .obr-card[data-g="seg"] 
   </section>
 </div>
 
-<div class="dt-section-head" style="margin-top:20px">
+<div class="dt-section-head obr-part" id="obr_p_pint" style="margin-top:20px">
   <div class="dt-title-wrap"><h3 class="dt-table-title">Plano de pintura</h3><span class="lic-count" id="obr_pint_count"></span></div>
   <div class="nv-toolbar"><button class="nv-editbtn" id="obr_atas_tinta">💲 Ver atas de tinta</button></div>
 </div>
 <div id="obr_pint"></div>
+<div class="dt-section-head" style="margin-top:14px">
+  <div class="dt-title-wrap"><h3 class="dt-table-title">Rotinas de pintura</h3><span class="lic-count" id="obr_pintrot_count"></span></div>
+  <div class="nv-toolbar"><button class="nv-editbtn blue" data-rot-new="pintrot">🖌 + Rotina de pintura</button></div>
+</div>
+<div id="obr_pintrot"></div>
 
 <div class="dt-section-head" style="margin-top:20px"><h3 class="dt-table-title">Indicadores</h3></div>
 <div class="stats-grid" id="obr_stats"></div>
@@ -16213,12 +16286,15 @@ function pdfTextRuns(buf){
    ABA: OBRAS OM — manutenção da OM (Divisão de Administração)
    Ocorrências/obras em quadro por etapa, plano de preventivas, plano anual de pintura,
    eventos com preparo em contagem regressiva e cronograma anual que junta tudo.
+   Tarefas da div-administração com parte própria: Lixo, Entulho, Obras, Faxina diária e Pintura.
    Chaves próprias (criadas na primeira gravação): aa_obras_os_v1, aa_obras_prev_v1,
-   aa_obras_pint_v1, aa_obras_evt_v1, aa_obras_locais_v1.
+   aa_obras_pint_v1, aa_obras_evt_v1, aa_obras_locais_v1, aa_obras_faxina_v1, aa_obras_lixo_v1,
+   aa_obras_entulho_v1, aa_obras_pintrot_v1.
    ═══════════════════════════════════════════════════════════ */
 (function(){
-  var KEYS={os:"aa_obras_os_v1",prev:"aa_obras_prev_v1",pint:"aa_obras_pint_v1",evt:"aa_obras_evt_v1",loc:"aa_obras_locais_v1"};
-  var S={os:[],prev:[],pint:[],evt:[],loc:[]};
+  var KEYS={os:"aa_obras_os_v1",prev:"aa_obras_prev_v1",pint:"aa_obras_pint_v1",evt:"aa_obras_evt_v1",loc:"aa_obras_locais_v1",
+    faxina:"aa_obras_faxina_v1",lixo:"aa_obras_lixo_v1",ent:"aa_obras_entulho_v1",pintrot:"aa_obras_pintrot_v1"};
+  var S={os:[],prev:[],pint:[],evt:[],loc:[],faxina:[],lixo:[],ent:[],pintrot:[]};
   var obrLoaded=false,obrInitP=null,pessoas=[];
   var flt={q:"",tipo:"",grav:"",local:"",kpi:""};
   var anoCrono=new Date().getFullYear();
@@ -16290,13 +16366,13 @@ function pdfTextRuns(buf){
     var a=JSON.parse(antes);
     for(var k in KEYS){if(JSON.stringify(a[k])!==JSON.stringify(S[k]))await pushKV("obrPush",KEYS[k],S[k]);}
   }
-  async function commit(rotulo,fn,auditId){
+  async function commit(rotulo,fn,auditId,scope){
     var antes=snap();
     fn();
     if(snap()===antes)return;
     await gravarDif(antes);
     pushUndo(rotulo,function(){return obrSetState(JSON.parse(antes));});
-    try{auditPushOne("obras",auditId||"obras",rotulo);}catch(e){}
+    try{auditPushOne(scope||"obras",auditId||"obras",rotulo);}catch(e){}
     render();
   }
   async function carregar(){
@@ -16316,7 +16392,7 @@ function pdfTextRuns(buf){
   /* ── regras derivadas ── */
   function locais(){
     var set={};S.loc.forEach(function(l){if(l)set[l]=1;});
-    S.os.forEach(function(o){if(o.local)set[o.local]=1;});S.prev.forEach(function(p){if(p.local)set[p.local]=1;});S.pint.forEach(function(p){if(p.local)set[p.local]=1;});
+    ["os","prev","pint","faxina","lixo","ent","pintrot"].forEach(function(k){S[k].forEach(function(p){if(p.local)set[p.local]=1;});});
     return Object.keys(set).sort(function(a,b){return a.localeCompare(b,"pt-BR");});
   }
   function prevProx(p){return p.ultima?addD(p.ultima,+p.per||30):"";}
@@ -16366,6 +16442,16 @@ function pdfTextRuns(buf){
     }
     var pm=S.pint.filter(function(p){return +p.mes===mes+1&&pintSt(p,ano)!=="concluida";});
     if(pm.length)a.push({c:"var(--c-purple)",t:plural(pm.length,"área de pintura prevista","áreas de pintura previstas")+" para "+MESES[mes].toLowerCase(),act:"goto:obr_pint"});
+    [["faxina","ambiente de faxina","ambientes de faxina"],["lixo","rotina de lixo","rotinas de lixo"]].forEach(function(z){
+      var f=S[z[0]].filter(function(r){return rotSt(r).falt;});
+      if(f.length)a.push({c:"var(--c-red)",t:plural(f.length,z[1],z[2])+" sem registro em dia previsto na última semana",act:"goto:obr_p_"+z[0]});
+      var p=rotHoje(z[0]).pend.length;
+      if(p)a.push({c:"var(--c-blue)",t:plural(p,z[1]+" pendente",z[2]+" pendentes")+" hoje",act:"goto:obr_p_"+z[0]});
+    });
+    var ep=S.ent.filter(entParado);
+    if(ep.length)a.push({c:"var(--c-red)",t:plural(ep.length,"entulho parado","entulhos parados")+" (mais de 15 dias ou prazo vencido): "+fmtN(ep.reduce(function(s,x){return s+entResta(x);},0),1)+" m³",act:"goto:obr_p_entulho"});
+    var pr=S.pintrot.filter(function(r){var k=rotSt(r).k;return k==="atr"||k==="hoje";});
+    if(pr.length)a.push({c:"var(--c-purple)",t:plural(pr.length,"rotina de pintura vencida","rotinas de pintura vencidas"),act:"goto:obr_p_pint"});
     return a;
   }
 
@@ -16378,6 +16464,7 @@ function pdfTextRuns(buf){
     var prox=evtFut()[0];
     var ano=new Date().getFullYear(),m2t=0,m2c=0;S.pint.forEach(function(p){m2t+=num(p.m2);if(pintSt(p,ano)==="concluida")m2c+=num(p.m2);});
     var pc=m2t?Math.round(m2c*100/m2t):0;
+    var rf=rotHoje("faxina"),rl=rotHoje("lixo"),rh={n:rf.n+rl.n,f:rf.f+rl.f};
     function kpi(k,cls,n,t,extra){return'<div class="kpi '+cls+(flt.kpi===k&&k?" active":"")+'" data-k="'+k+'" role="button" tabindex="0"><div class="kpi-n">'+n+'</div><div class="kpi-t">'+t+'</div>'+(extra||"")+'</div>';}
     el.innerHTML=kpi("","k-purple",ab.length,"Abertas")+
       kpi("seg",seg?"k-red obr-pulse":"k-teal",seg,"Segurança abertas")+
@@ -16385,12 +16472,14 @@ function pdfTextRuns(buf){
       kpi("mat",mat?"k-amber":"k-grey",mat,"Aguardando material")+
       kpi("prev",pv?"k-amber":"k-teal",pv,"Preventivas ≤ 15 dias")+
       kpi("evt",prox?(dias(prox.data)<=7?"k-amber":"k-blue"):"k-grey",prox?"D-"+dias(prox.data):"—",prox?esc(prox.nome):"Próximo evento")+
-      kpi("pint","k-gold",pc+"%","Pintura "+ano,'<div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:'+pc+'%"></div></div></div>');
+      kpi("pint","k-gold",pc+"%","Pintura "+ano,'<div class="kpi-bar"><div class="kpi-prog"><div class="kpi-prog-fill" style="width:'+pc+'%"></div></div></div>')+
+      kpi("rot",rh.n?(rh.f===rh.n?"k-teal":"k-amber"):"k-grey",rh.n?rh.f+"/"+rh.n:"—","Faxina e lixo hoje");
     el.querySelectorAll(".kpi").forEach(function(b){
       function go(){var k=b.dataset.k;
         if(k==="prev"){$o("obr_prev").scrollIntoView({behavior:"smooth",block:"start"});return;}
         if(k==="evt"){$o("obr_evt").scrollIntoView({behavior:"smooth",block:"start"});return;}
         if(k==="pint"){$o("obr_pint").scrollIntoView({behavior:"smooth",block:"start"});return;}
+        if(k==="rot"){$o("obr_p_faxina").scrollIntoView({behavior:"smooth",block:"start"});return;}
         flt.kpi=(flt.kpi===k?"":k);renderKpis();renderBoard();}
       b.onclick=go;b.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
     });
@@ -16414,10 +16503,10 @@ function pdfTextRuns(buf){
   /* ── boas-vindas (aba vazia) ── */
   function renderOnboard(){
     var el=$o("obr_onboard");if(!el)return;
-    var vazio=!S.os.length&&!S.prev.length&&!S.pint.length&&!S.evt.length;
+    var vazio=!S.os.length&&!S.prev.length&&!S.pint.length&&!S.evt.length&&!S.faxina.length&&!S.lixo.length&&!S.ent.length&&!S.pintrot.length;
     if(!vazio){el.innerHTML="";return;}
     el.innerHTML='<div class="obr-onb"><div class="obr-onb-txt"><b>Comece pelo plano de preventivas</b><span>Carrego 16 manutenções de rotina com periodicidade usual (calhas, caixas d\'água, ar-condicionado, gerador, extintores…). Você ajusta ou apaga o que não se aplica, e informa a data da última execução de cada uma.</span></div>'+
-      '<div class="obr-onb-acts"><button class="nv-editbtn blue" data-obr="plano-base">Carregar plano-base</button><button class="nv-editbtn" data-obr="nova-os">Registrar uma ocorrência</button><button class="nv-editbtn" data-obr="chuva">Checklist do período chuvoso</button></div></div>';
+      '<div class="obr-onb-acts"><button class="nv-editbtn blue" data-obr="plano-base">Carregar plano-base</button><button class="nv-editbtn" data-obr="nova-os">Registrar uma ocorrência</button><button class="nv-editbtn" data-obr="modelos">Carregar modelos de faxina, lixo e pintura</button><button class="nv-editbtn" data-obr="chuva">Checklist do período chuvoso</button></div></div>';
   }
 
   /* ── quadro por etapa (kanban) ── */
@@ -16511,6 +16600,11 @@ function pdfTextRuns(buf){
       var m=prevMeses(p,anoCrono),c={};Object.keys(m).forEach(function(k){c[k]={cls:"pv",t:m[k]>1?m[k]+"×":"",n:m[k]};});
       row("Preventivas",p.item,"a cada "+(+p.per||30)+" dias",c,"prev:"+p.id);
     });
+    S.pintrot.slice().sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),"pt-BR");}).forEach(function(r){
+      if(r.modo!=="per")return;
+      var m=prevMeses({ultima:rotUlt(r),per:r.per},anoCrono),c={};Object.keys(m).forEach(function(k){c[k]={cls:"pr",t:m[k]>1?m[k]+"×":"",n:m[k]};});
+      row("Rotinas de pintura",r.nome,"a cada "+(+r.per||30)+" dias",c,"prot:"+r.id);
+    });
     S.evt.filter(function(e){return e.data&&isoD(e.data).getFullYear()===anoCrono;}).sort(function(a,b){return a.data.localeCompare(b.data);}).forEach(function(e){
       var c={};c[isoD(e.data).getMonth()]={cls:"ev",t:brc(e.data),dia:isoD(e.data).getDate()};
       row("Eventos",e.nome,br(e.data),c,"evt:"+e.id);
@@ -16524,12 +16618,12 @@ function pdfTextRuns(buf){
     rows.forEach(function(r){
       if(r.g!==g){g=r.g;h+='<div class="obr-cr-grp">'+g+'</div>';}
       h+='<div class="obr-cr-row"'+(r.a?' data-act="'+r.a+'"':"")+'><div class="obr-cr-lab"><b>'+esc(r.l)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':"")+'</div><div class="obr-cr-grid">';
-      for(var i=0;i<12;i++){var c=r.c[i];h+='<div class="obr-cr-c'+(CHUVA.indexOf(i)>=0?" rain":"")+'">'+(c?'<span class="obr-cr-pill '+c.cls+'" title="'+esc(r.l+" — "+MESES[i]+(c.t?": "+c.t:""))+'">'+(c.cls==="ev"?c.dia:c.cls==="os"?c.t:c.cls==="pv"?(c.n>1?c.n:""):"")+'</span>':"")+'</div>';}
+      for(var i=0;i<12;i++){var c=r.c[i];h+='<div class="obr-cr-c'+(CHUVA.indexOf(i)>=0?" rain":"")+'">'+(c?'<span class="obr-cr-pill '+c.cls+'" title="'+esc(r.l+" — "+MESES[i]+(c.t?": "+c.t:""))+'">'+(c.cls==="ev"?c.dia:c.cls==="os"?c.t:(c.cls==="pv"||c.cls==="pr")?(c.n>1?c.n:""):"")+'</span>':"")+'</div>';}
       h+='</div></div>';
     });
     h+=(pos>=0?'<div class="obr-cr-now" style="--pn:'+(pos/100).toFixed(4)+'"><span>Hoje</span></div>':"")+'</div>';
     el.innerHTML=h;
-    el.querySelectorAll(".obr-cr-row[data-act]").forEach(function(r){r.onclick=function(){var p=r.dataset.act.split(":");if(p[0]==="pint")fichaPint(p[1]);else if(p[0]==="prev")fichaPrev(p[1]);else if(p[0]==="evt")fichaEvt(p[1]);};});
+    el.querySelectorAll(".obr-cr-row[data-act]").forEach(function(r){r.onclick=function(){var p=r.dataset.act.split(":");if(p[0]==="pint")fichaPint(p[1]);else if(p[0]==="prev")fichaPrev(p[1]);else if(p[0]==="evt")fichaEvt(p[1]);else if(p[0]==="prot")fichaRot("pintrot",p[1]);};});
   }
 
   /* ── preventivas ── */
@@ -16602,18 +16696,20 @@ function pdfTextRuns(buf){
     $o("obr_pint_count").textContent=plural(l.length,"área","áreas")+" · "+fmtN(tm,0)+" m² · "+ano;
     el.innerHTML='<div class="obr-pint-sum"><div><b>'+fmtN(tm,0)+' m²</b><small>área total</small></div><div><b>'+fmtN(tl,0)+' L</b><small>tinta estimada</small></div><div><b>'+Math.ceil(tl/18)+'</b><small>latas de 18 L</small></div><div><b>'+(tm?Math.round(cm*100/tm):0)+'%</b><small>concluído em '+ano+'</small></div></div>'+
     '<div class="obr-pint-grid">'+l.map(function(p){
-      var st=pintSt(p,ano),lt=pintLitros(p);
+      var st=pintSt(p,ano),lt=pintLitros(p),ex=pintExecAno(p,ano),ux=ex.slice().sort(function(a,b){return String(b.data).localeCompare(String(a.data));})[0],m2x=ex.reduce(function(s,e){return s+num(e.m2);},0);
       return'<div class="obr-pint" data-pint="'+p.id+'" data-st="'+st+'"><div class="obr-swatch" style="--sw:'+esc(p.hex||"#c9c4b8")+'"></div>'+
         '<div class="obr-pint-b"><b>'+esc(p.area||"Área")+'</b><small>'+esc([p.local,lbl(SUPERF,p.sup)].filter(Boolean).join(" · "))+'</small>'+
         '<div class="obr-pint-n"><span>'+fmtN(num(p.m2),0)+' m²</span><span>'+fmtN(lt,1)+' L</span><span>'+(+p.mes?MESES[+p.mes-1]:"sem mês")+'</span>'+(p.tinta?'<span>'+esc(p.tinta)+'</span>':"")+'</div>'+
-        '<div class="obr-seg">'+PINT_ST.map(function(s){return'<button data-ps="'+s[0]+'" class="'+(s[0]===st?"on":"")+'">'+s[1]+'</button>';}).join("")+'</div></div></div>';
+        '<div class="obr-seg">'+PINT_ST.map(function(s){return'<button data-ps="'+s[0]+'" class="'+(s[0]===st?"on":"")+'">'+s[1]+'</button>';}).join("")+'</div>'+
+        '<div class="obr-rot-f"><small>'+(ux?"Execução "+brc(ux.data)+(ux.resp?" · "+esc(ux.resp):"")+(m2x?" · "+fmtN(m2x,0)+" m² em "+ano:""):"Sem execução em "+ano)+'</small><button class="gar-act" data-pe="1">Registrar execução</button></div></div></div>';
     }).join("")+'</div>';
     el.querySelectorAll(".obr-pint").forEach(function(c){
       c.onclick=function(e){
         var b=up(e.target,"data-ps",c),p=byId(S.pint,c.dataset.pint);if(!p)return;
+        if(up(e.target,"data-pe",c)){e.stopPropagation();fichaExecPint(p.id);return;}
         if(!b){fichaPint(p.id);return;}
         e.stopPropagation();var v=b.dataset.ps;
-        commit("Pintura "+p.area+": "+lbl(PINT_ST,v)+" ("+ano+")",function(){p.st=p.st||{};p.st[ano]=v;if(v==="concluida"){p.feito=p.feito||{};p.feito[ano]=hoje();}},p.id);
+        commit("Pintura "+p.area+": "+lbl(PINT_ST,v)+" ("+ano+")",function(){p.st=p.st||{};p.st[ano]=v;if(v==="concluida"){p.feito=p.feito||{};p.feito[ano]=hoje();}},p.id,"obras_pintura");
       };
     });
   }
@@ -16635,6 +16731,8 @@ function pdfTextRuns(buf){
       '<div class="stats-card"><div class="obr-st-k">Preventivas em dia</div><div class="obr-st-n">'+(S.prev.length?Math.round(pvOk*100/S.prev.length)+"%":"—")+'</div><div class="obr-st-s">'+pvOk+" de "+S.prev.length+'</div></div>'+
       '<div class="stats-card"><div class="obr-st-k">Custo</div><div class="obr-st-n" style="font-size:20px">'+brl(ce)+'</div><div class="obr-st-s">estimado em aberto · '+brl(cr)+' realizado em '+ano+'</div></div>'+
       '<div class="stats-card"><div class="obr-st-k">Abertas por gravidade</div>'+GRAVS.map(function(g){return bar(g[1],pg[g[0]]||0,ab.length,g[2]);}).join("")+'</div>'+
+      (function(){var w=semanaRot(),ev=S.ent.filter(function(x){return x.etapa==="retirado"&&String(x.retirado).slice(0,4)===ano;}).reduce(function(s,x){return s+entRet(x);},0);
+        return'<div class="stats-card"><div class="obr-st-k">Faxina e lixo nos últimos 7 dias</div><div class="obr-st-n">'+(w.tot?Math.round(w.ok*100/w.tot)+"%":"—")+'</div><div class="obr-st-s">'+w.ok+" de "+w.tot+' execuções previstas · '+fmtN(ev,1)+' m³ de entulho retirados em '+ano+'</div></div>';})()+
       '<div class="stats-card"><div class="obr-st-k">Locais com mais ocorrências</div>'+(top.length?top.map(function(k){return bar(k,porLoc[k],mx,"var(--c-purple)");}).join(""):'<div class="obr-st-s">Sem dados ainda</div>')+'</div>';
   }
 
@@ -16753,17 +16851,19 @@ function pdfTextRuns(buf){
       fld("Tinta / cor",inp("nf_tinta",d.tinta,"text",' placeholder="Ex.: acrílica fosca branco gelo"'))+
       fld("Cor de referência",inp("nf_hex",d.hex,"color"))+
       fld("Observações",'<textarea id="nf_obs">'+esc(d.obs||"")+'</textarea>',true)+
-      '<div class="obr-calc full" id="nf_calc"></div></div>';
+      '<div class="obr-calc full" id="nf_calc"></div></div>'+
+      (novo?"":'<div class="obr-log"><div class="obr-sub">Execuções registradas <small>('+(p.exec||[]).length+')</small></div>'+listaExec(p.exec)+'</div>');
     var bts=[];
-    if(!novo)bts.push(excluirBtn("",function(){commit("Excluir área de pintura: "+p.area,function(){S.pint=S.pint.filter(function(x){return x.id!==p.id;});},p.id);fechar();}));
+    if(!novo)bts.push(excluirBtn("",function(){commit("Excluir área de pintura: "+p.area,function(){S.pint=S.pint.filter(function(x){return x.id!==p.id;});},p.id,"obras_pintura");fechar();}));
     bts.push({t:"Cancelar",cls:"bcancel",fn:fechar});
+    if(!novo)bts.push({t:"Registrar execução",cls:"bcancel",fn:function(){fichaExecPint(p.id);}});
     bts.push({t:novo?"Adicionar":"Salvar",cls:"bsave",fn:function(){
       if(!val("nf_area")){$o("nf_area").focus();return;}
       var x=p||{id:nid("pt"),st:{}};
       commit((novo?"Nova":"Editar")+" área de pintura: "+val("nf_area"),function(){
         x.area=val("nf_area");x.local=val("nf_loc");x.sup=val("nf_sup");x.m2=val("nf_m2");x.demaos=val("nf_dem");x.rend=val("nf_rend");x.mes=val("nf_mes");x.tinta=val("nf_tinta");x.hex=val("nf_hex");x.obs=val("nf_obs");
         if(novo)S.pint.push(x);
-      },x.id);fechar();
+      },x.id,"obras_pintura");fechar();
     }});
     modal(novo?"Nova área de pintura":"Área de pintura",corpo,bts);
     function calc(){
@@ -16771,6 +16871,7 @@ function pdfTextRuns(buf){
       $o("nf_calc").innerHTML='<b>'+fmtN(l,1)+' L</b> de tinta · '+Math.ceil(l/3.6)+' galões de 3,6 L ou '+Math.ceil(l/18)+' latas de 18 L'+(m&&CHUVA.indexOf(m-1)>=0&&/ext|met|meio|piso/.test(val("nf_sup"))?'<span class="obr-warn">Área externa em mês chuvoso: chuva atrasa a cura e a pintura costuma ser refeita. Prefira jun a nov.</span>':"");
     }
     ["nf_m2","nf_dem","nf_rend","nf_mes","nf_sup"].forEach(function(k){$o(k).addEventListener("input",calc);$o(k).addEventListener("change",calc);});
+    if(!novo)ligaExcluirExec(function(){var y=byId(S.pint,p.id);return y&&y.exec||[];},"Pintura "+p.area,"obras_pintura",p.id,function(){fichaPint(p.id);});
     $o("nf_sup").addEventListener("change",function(){var s=SUPERF.find(function(x){return x[0]===val("nf_sup");});if(s)$o("nf_rend").value=s[2];calc();});
     calc();
   }
@@ -16845,6 +16946,19 @@ function pdfTextRuns(buf){
     if(!ev.length)L.push("- nenhum");ev.forEach(function(e){var pr=evtProg(e),at=evtAtras(e);L.push("- "+e.nome+" · "+br(e.data)+" (D-"+dias(e.data)+") · preparo "+pr.f+"/"+pr.n+(at.length?" · atrasados: "+at.map(function(i){return i.txt;}).join("; "):""));});
     var mes=new Date().getMonth(),pm=S.pint.filter(function(p){return +p.mes===mes+1;});
     L.push("");L.push("5. Pintura prevista para "+MESES[mes].toLowerCase()+":");if(!pm.length)L.push("- nada previsto");pm.forEach(function(p){L.push("- "+p.area+" · "+fmtN(num(p.m2),0)+" m² · "+lbl(PINT_ST,pintSt(p,new Date().getFullYear())));});
+    var pr=S.pintrot.filter(function(r){var k=rotSt(r).k;return k==="atr"||k==="hoje";});
+    if(pr.length){L.push("   Rotinas de pintura vencidas:");pr.forEach(function(r){L.push("   - "+r.nome+(r.local?" ("+r.local+")":"")+" · "+rotSt(r).t);});}
+    var h=hoje();
+    [["6. Faxina diária de hoje","faxina"],["7. Lixo de hoje","lixo"]].forEach(function(z){
+      var l=S[z[1]].filter(function(r){return rotPrev(r,h)||rotFeito(r,h);});
+      L.push("");L.push(z[0]+" ("+l.filter(function(r){return rotFeito(r,h);}).length+"/"+l.length+"):");
+      if(!l.length)L.push("- nada previsto");
+      l.forEach(function(r){var x=(r.exec||[]).filter(function(e){return e.data===h;}).pop();L.push("- "+(x?"[feito] ":"[pendente] ")+r.nome+(r.local?" ("+r.local+")":"")+(x&&x.resp?" · "+x.resp:r.resp?" · "+r.resp:"")+(x&&x.obs?" · "+x.obs:""));});
+    });
+    var en=S.ent.filter(function(x){return x.etapa!=="retirado";});
+    L.push("");L.push("8. Entulho aguardando retirada ("+fmtN(en.reduce(function(s,x){return s+entResta(x);},0),1)+" m³):");
+    if(!en.length)L.push("- nenhum");
+    en.forEach(function(x){L.push("- "+x.desc+(x.local?" ("+x.local+")":"")+" · "+fmtN(entResta(x),1)+" m³ · "+lbl(ENT_ET,x.etapa)+(x.gerado?" · há "+plural(entIdade(x),"dia","dias"):"")+(x.prazo?" · retirar até "+br(x.prazo):""));});
     return L.join("\n");
   }
   function abrirQuadro(){
@@ -16860,10 +16974,373 @@ function pdfTextRuns(buf){
     var linhas=[cab.join(";")].concat(S.os.map(function(o){return[o.titulo,lbl(TIPOS,o.tipo),lbl(GRAVS,o.grav),lbl(ETAPAS,o.etapa),o.local,o.resp,o.relator,br(o.aberta),br(o.prazo),br(o.concl),o.custoEst,o.custoReal,o.material,lbl(FIN,o.fin||""),o.obs].map(c).join(";");}));
     trigDL("obras_om_"+hoje()+".csv","﻿"+linhas.join("\n"),"text/csv;charset=utf-8");
   }
+  function exportarRegistros(){
+    var cab=["Parte","Item","Local","Data","Responsável","Quantidade","Documento","Observação","Lançado por","Lançado em"];
+    function c(v){v=String(v==null?"":v);return/[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+    var rows=[];
+    ["faxina","lixo","pintrot"].forEach(function(t){S[t].forEach(function(r){(r.exec||[]).forEach(function(x){rows.push([ROT[t].nome,r.nome,r.local,x.data,x.resp,x.qtd,"",x.obs,x.by,x.ts]);});});});
+    S.ent.forEach(function(e){(e.exec||[]).forEach(function(x){rows.push(["Entulho (retirada)",e.desc,e.local,x.data,x.resp,x.qtd?x.qtd+" m³":"",x.doc,x.obs,x.by,x.ts]);});});
+    S.pint.forEach(function(p){(p.exec||[]).forEach(function(x){rows.push(["Pintura (plano anual)",p.area,p.local,x.data,x.resp,[x.m2?x.m2+" m²":"",x.qtd].filter(Boolean).join(" · "),"",x.obs,x.by,x.ts]);});});
+    if(!rows.length){toast("Ainda não há registros de execução.","info");return;}
+    rows.sort(function(a,b){return String(b[3]).localeCompare(String(a[3]));});
+    trigDL("obras_om_registros_"+hoje()+".csv","\ufeff"+[cab.join(";")].concat(rows.map(function(r){r[3]=br(r[3]);r[9]=r[9]?fmtDT(r[9]):"";return r.map(c).join(";");})).join("\n"),"text/csv;charset=utf-8");
+  }
   function verAtasTinta(){
     var nb=document.querySelector('.nav-item[data-view="licitacoes"]');if(!nb)return;nb.click();
     setTimeout(function(){var b=$o("lic_busca");if(b){b.value="tinta";b.dispatchEvent(new Event("input",{bubbles:true}));b.scrollIntoView({behavior:"smooth",block:"center"});}},350);
   }
+
+  /* ═══ ROTINAS DA DIVISÃO: faxina diária, lixo e rotinas de pintura ═══
+     Mesmo modelo para as três: cada item tem programação (dias da semana ou "a cada N dias") e um
+     registro de execução (exec: data, responsável, quantidade, observação, quem lançou e quando).
+     Chaves: aa_obras_faxina_v1, aa_obras_lixo_v1, aa_obras_pintrot_v1. Cada lançamento vai também para a
+     trilha aa_audit_v1 (scope obras_faxina, obras_lixo, obras_pintura). */
+  var DSEM=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+  var TURNOS=[["manha","Manhã"],["tarde","Tarde"],["manha_tarde","Manhã e tarde"],["noite","Noite"]];
+  var RESIDUOS=[["comum","Comum (não reciclável)"],["organico","Orgânico (rancho)"],["reciclavel","Reciclável"],["perigoso","Perigoso (lâmpada, pilha, óleo)"],["saude","Ambulatorial / saúde"]];
+  var DESTINOS=[["interno","Contêiner interno"],["municipal","Coleta municipal"],["cooperativa","Cooperativa / reciclagem"],["empresa","Empresa contratada"]];
+  var UTIL=[1,2,3,4,5];
+  var ROT={
+    faxina:{nome:"Faxina diária",item:"ambiente",el:"obr_faxina",cnt:"obr_faxina_count",scope:"obras_faxina",modo:"sem",
+      qtd:"",ph:"Ex.: banheiros do 1º pavimento",
+      vazio:"Cadastre os ambientes que recebem faxina (banheiros, rancho, corredores, gabinetes, alojamentos), com os dias, o turno e a equipe. A equipe marca o que foi feito a cada dia, e o registro fica com data, responsável e observação.",
+      base:[
+        {nome:"Banheiros e vestiários",local:"Todos os pavimentos",turno:"manha_tarde",dias:UTIL,checklist:"Lavar pisos, louças e metais\nRepor papel, sabonete e álcool\nEsvaziar lixeiras\nLimpar espelhos"},
+        {nome:"Rancho e copa",local:"Rancho",turno:"manha_tarde",dias:UTIL,checklist:"Mesas, bancadas e pisos após cada refeição\nPias e ralos\nLixo orgânico para o contêiner"},
+        {nome:"Corredores, escadas e recepção",local:"Prédio principal",turno:"manha",dias:UTIL,checklist:"Varrer e passar pano\nCorrimãos, maçanetas e portas de vidro\nEsvaziar lixeiras"},
+        {nome:"Gabinete do Comandante e salas de chefia",local:"Prédio principal",turno:"manha",dias:UTIL,checklist:"Tirar pó de mesas e armários\nPassar pano no piso\nEsvaziar lixeiras"},
+        {nome:"Salas administrativas",local:"Prédio principal",turno:"manha",dias:UTIL,checklist:"Tirar pó das mesas\nVarrer e passar pano\nEsvaziar lixeiras"},
+        {nome:"Alojamentos",local:"Alojamentos",turno:"manha",dias:UTIL,checklist:"Arrumação dos beliches e armários\nVarrer e passar pano\nBanheiros do alojamento"},
+        {nome:"Áreas externas e entrada (varrição)",local:"Áreas externas",turno:"manha",dias:[1,3,5],checklist:"Varrer calçadas e pátio\nRecolher folhas e lixo do gramado\nEsvaziar lixeiras externas"}
+      ]},
+    lixo:{nome:"Lixo",item:"rotina",el:"obr_lixo",cnt:"obr_lixo_count",scope:"obras_lixo",modo:"sem",
+      qtd:"Quantidade (sacos, kg ou contêineres)",ph:"Ex.: recolher lixeiras internas para o contêiner",
+      vazio:"Cadastre as rotinas de lixo da OM: recolhimento das lixeiras, lixo do rancho, dias da coleta municipal, recicláveis e resíduos perigosos (lâmpadas, pilhas, óleo). Cada recolhimento fica registrado com data, responsável, quantidade e observação.",
+      base:[
+        {nome:"Recolher lixeiras internas para o contêiner",local:"Todos os pavimentos",residuo:"comum",destino:"interno",dias:UTIL,hora:"16:00"},
+        {nome:"Lixo orgânico do rancho",local:"Rancho",residuo:"organico",destino:"interno",dias:UTIL,hora:"14:00"},
+        {nome:"Contêineres na rua para a coleta municipal",local:"Ponto de coleta",residuo:"comum",destino:"municipal",dias:[1,3,5],hora:""},
+        {nome:"Recicláveis (papel, plástico, metal)",local:"Depósito de recicláveis",residuo:"reciclavel",destino:"cooperativa",dias:[3],hora:""},
+        {nome:"Lavagem dos contêineres e do abrigo de lixo",local:"Ponto de coleta",residuo:"comum",destino:"interno",modo:"per",per:7},
+        {nome:"Resíduos perigosos (lâmpadas, pilhas, baterias, óleo)",local:"Depósito de perigosos",residuo:"perigoso",destino:"empresa",modo:"per",per:30}
+      ]},
+    pintrot:{nome:"Rotinas de pintura",item:"rotina",el:"obr_pintrot",cnt:"obr_pintrot_count",scope:"obras_pintura",modo:"per",
+      qtd:"Área ou material (m², L)",ph:"Ex.: retoque do meio-fio do portão principal",
+      vazio:"Cadastre os retoques que voltam sempre (meio-fio, mastro, faixas de piso, portões, paredes de corredor) com a periodicidade. O app mostra o que está vencido e guarda cada execução com data, responsável e observação.",
+      base:[
+        {nome:"Retoque do meio-fio",local:"Vias internas",per:90,tinta:"Tinta para meio-fio branca"},
+        {nome:"Mastro e base da bandeira",local:"Área da formatura",per:180,tinta:"Esmalte sintético branco"},
+        {nome:"Faixas e demarcação de piso",local:"Estacionamento e garagem",per:180,tinta:"Tinta para piso amarela"},
+        {nome:"Portões e grades",local:"Portões",per:180,tinta:"Esmalte sintético + fundo anticorrosivo"},
+        {nome:"Paredes de corredores (marcas e manchas)",local:"Corredores",per:90,tinta:"Acrílica fosca"},
+        {nome:"Placas, lixeiras e contêineres",local:"Áreas externas",per:365,tinta:""}
+      ]}
+  };
+  function wd(s){var d=isoD(s);return d?d.getDay():-1;}
+  function rotUlt(r){var u="";(r.exec||[]).forEach(function(x){if(x.data>u)u=x.data;});return u;}
+  function rotUltX(r){var u=null;(r.exec||[]).forEach(function(x){if(!u||x.data>u.data||(x.data===u.data&&String(x.ts)>String(u.ts)))u=x;});return u;}
+  function rotFeito(r,d){return(r.exec||[]).some(function(x){return x.data===d;});}
+  function rotPrev(r,d){return r.modo!=="per"&&(r.dias||[]).indexOf(wd(d))>=0;}
+  function rotFalt(r){var h=hoje(),n=0;for(var i=1;i<=7;i++){var d=addD(h,-i);if(r.desde&&d<r.desde)break;if(rotPrev(r,d)&&!rotFeito(r,d))n++;}return n;}
+  function rotSt(r){
+    if(r.modo==="per"){
+      var u=rotUlt(r);if(!u)return{k:"sem",t:"Sem registro",c:"var(--c-amber)",d:null};
+      var px=addD(u,+r.per||30),d=dias(px);
+      if(d<0)return{k:"atr",t:"Atrasada "+plural(-d,"dia","dias"),c:"var(--c-red)",d:d,px:px};
+      if(d===0)return{k:"hoje",t:"Vence hoje",c:"var(--c-amber)",d:0,px:px};
+      if(d<=7)return{k:"breve",t:"Em "+plural(d,"dia","dias"),c:"var(--c-amber)",d:d,px:px};
+      return{k:"ok",t:"Em "+plural(d,"dia","dias"),c:"var(--c-teal)",d:d,px:px};
+    }
+    var h=hoje(),f=rotFalt(r);
+    if(!(r.dias||[]).length)return{k:"sem",t:"Sem dias definidos",c:"var(--text3)",falt:0};
+    if(rotFeito(r,h))return{k:"feita",t:"Feita hoje",c:"var(--c-teal)",falt:f};
+    if(rotPrev(r,h))return{k:"hoje",t:"Pendente hoje",c:f?"var(--c-red)":"var(--c-amber)",falt:f};
+    if(f)return{k:"atr",t:plural(f,"falta","faltas")+" na semana",c:"var(--c-red)",falt:f};
+    return{k:"ok",t:"Sem previsão hoje",c:"var(--c-teal)",falt:0};
+  }
+  function rotProg(r){
+    if(r.modo==="per")return"a cada "+(+r.per||30)+" dias";
+    var d=(r.dias||[]).slice().sort();
+    var t=d.length===7?"todos os dias":d.join()==="1,2,3,4,5"?"seg a sex":d.map(function(i){return DSEM[i].toLowerCase();}).join(", ");
+    return(t||"sem dias")+(r.hora?" às "+r.hora:"");
+  }
+  function rotMeta(t,r){
+    var a=[r.local,rotProg(r)];
+    if(t==="faxina")a.push(r.turno?lbl(TURNOS,r.turno):"");
+    if(t==="lixo"){a.push(r.residuo?lbl(RESIDUOS,r.residuo):"");a.push(r.destino?lbl(DESTINOS,r.destino):"");}
+    if(t==="pintrot")a.push(r.tinta);
+    a.push(r.resp?"👤 "+r.resp:"");
+    return a.filter(Boolean).join(" · ");
+  }
+  function rotHoje(t){var h=hoje(),l=S[t].filter(function(r){return rotPrev(r,h);});return{n:l.length,f:l.filter(function(r){return rotFeito(r,h);}).length,pend:l.filter(function(r){return!rotFeito(r,h);})};}
+  function novaExec(data,resp,qtd,obs){return{id:nid("ex"),data:data,resp:resp||"",qtd:qtd||"",obs:obs||"",ts:new Date().toISOString(),by:quem()};}
+  function rotuloExec(t,r,x){return ROT[t].nome+": "+r.nome+" — executada em "+br(x.data)+(x.resp?" por "+x.resp:"")+(x.qtd?" · "+x.qtd:"")+(x.obs?" · "+x.obs:"");}
+
+  function renderRot(t){
+    var C=ROT[t],el=$o(C.el);if(!el)return;
+    var peso={atr:0,hoje:1,sem:2,breve:3,feita:4,ok:5};
+    var l=S[t].slice().sort(function(a,b){var sa=rotSt(a),sb=rotSt(b);return(peso[sa.k]-peso[sb.k])||((sa.d==null?999:sa.d)-(sb.d==null?999:sb.d))||String(a.nome).localeCompare(String(b.nome),"pt-BR");});
+    var cn=$o(C.cnt);
+    if(cn){
+      if(!l.length)cn.textContent="";
+      else if(C.modo==="sem"){var hj=rotHoje(t);cn.textContent=plural(l.length,C.item,C.item==="rotina"?"rotinas":C.item+"s")+" · hoje "+hj.f+" de "+hj.n;}
+      else{var na=l.filter(function(r){var k=rotSt(r).k;return k==="atr"||k==="hoje";}).length;cn.textContent=plural(l.length,"rotina","rotinas")+(na?" · "+na+" vencida"+(na>1?"s":""):"");}
+    }
+    if(!l.length){el.innerHTML='<div class="obr-empty obr-box">'+esc(C.vazio)+' <button class="obr-lnk" data-rot-base="'+t+'">Carregar modelo</button> ou <button class="obr-lnk" data-rot-new="'+t+'">cadastrar</button>.</div>';return;}
+    var h=hoje();
+    el.innerHTML='<div class="obr-rot-grid">'+l.map(function(r){
+      var s=rotSt(r),u=rotUltX(r),viz="";
+      if(r.modo==="per"){var per=+r.per||30,ult=rotUlt(r),fr=ult?Math.max(0,Math.min(100,Math.round((-dias(ult))*100/per))):100;viz='<div class="obr-meter" title="Ciclo consumido"><div style="width:'+fr+'%"></div></div><small>'+(ult?"Próxima "+brc(s.px):"Informe a última execução")+'</small>';}
+      else{viz='<div class="obr-days" aria-label="Últimos 7 dias">';for(var i=6;i>=0;i--){var d=addD(h,-i),c=rotFeito(r,d)?"f":!rotPrev(r,d)?"n":i===0?"p":(r.desde&&d<r.desde)?"n":"m";viz+='<span class="obr-day '+c+(i===0?" t":"")+'" title="'+DSEM[wd(d)]+" "+brc(d)+": "+({f:"feita",m:"sem registro",p:"pendente",n:"sem previsão"})[c]+'"><i></i>'+DSEM[wd(d)].charAt(0)+'</span>';}viz+='</div>';}
+      return'<div class="obr-rot" data-rid="'+r.id+'" tabindex="0" style="--st:'+s.c+'">'+
+        '<div class="obr-rot-h"><b>'+esc(r.nome)+'</b><span class="obr-st">'+esc(s.t)+'</span></div>'+
+        '<small>'+esc(rotMeta(t,r))+'</small>'+viz+
+        '<div class="obr-rot-f"><small>'+(u?"Última: "+brc(u.data)+(u.resp?" · "+esc(u.resp):"")+(u.obs?' · <i>'+esc(u.obs)+'</i>':""):"Nenhuma execução registrada")+'</small>'+
+        '<span class="obr-li-acts">'+(rotFeito(r,h)?"":'<button class="gar-act pri" data-ra="feita" title="Registrar execução hoje">✓ Feito hoje</button>')+'<button class="gar-act" data-ra="reg" title="Registrar com data, responsável e observação">Registrar…</button></span></div></div>';
+    }).join("")+'</div>';
+    el.onclick=function(e){
+      var c=up(e.target,"data-rid",el);if(!c)return;var r=byId(S[t],c.dataset.rid);if(!r)return;
+      var b=up(e.target,"data-ra",c);
+      if(!b){fichaRot(t,r.id);return;}
+      e.stopPropagation();
+      if(b.dataset.ra==="feita"){var x=novaExec(hoje(),r.resp||quem());commit(rotuloExec(t,r,x),function(){r.exec=r.exec||[];r.exec.push(x);},r.id,C.scope).then(function(){toast("✓ "+r.nome+": registrado hoje","ok");});}
+      else fichaExec(t,r.id);
+    };
+    el.onkeydown=function(e){if(e.key!=="Enter")return;var c=up(e.target,"data-rid",el);if(c&&e.target===c)fichaRot(t,c.dataset.rid);};
+  }
+
+  function fichaExec(t,id,volta){
+    var C=ROT[t],r=byId(S[t],id);if(!r)return;
+    var corpo=dl("obr_dl_pes",pessoas)+'<div class="mgrid">'+
+      fld("Data",inp("xf_data",hoje(),"date"))+
+      fld("Responsável",inp("xf_resp",r.resp||quem(),"text",' list="obr_dl_pes"'))+
+      (C.qtd?fld(C.qtd,inp("xf_qtd","","text"),true):"")+
+      fld("Observação",'<textarea id="xf_obs" placeholder="Ex.: faltou material de limpeza; lixeira do 2º andar quebrada"></textarea>',true)+'</div>';
+    modal("Registrar — "+r.nome,corpo,[{t:"Cancelar",cls:"bcancel",fn:function(){if(volta)fichaRot(t,id);else fechar();}},{t:"Registrar",cls:"bsave",fn:function(){
+      var d=val("xf_data");if(!d){$o("xf_data").focus();return;}
+      if(d>hoje()){toast("A data não pode ser futura.","err");return;}
+      var x=novaExec(d,val("xf_resp"),C.qtd?val("xf_qtd"):"",val("xf_obs"));
+      commit(rotuloExec(t,r,x),function(){r.exec=r.exec||[];r.exec.push(x);},r.id,C.scope).then(function(){toast("✓ Registrado: "+r.nome+" em "+brc(d),"ok");if(volta)fichaRot(t,id);});
+      if(!volta)fechar();
+    }}]);
+  }
+
+  function listaExec(arr,unid){
+    var l=(arr||[]).slice().sort(function(a,b){return String(b.data).localeCompare(String(a.data))||String(b.ts).localeCompare(String(a.ts));}).slice(0,40);
+    if(!l.length)return'<div class="obr-empty" style="padding:6px 0">Nenhuma execução registrada.</div>';
+    return l.map(function(x){return'<div class="obr-exec" data-xid="'+x.id+'"><div><b>'+br(x.data)+'</b><span>'+(x.ts?"lançado "+fmtDT(x.ts):"")+'</span></div><div>'+(x.resp?"👤 "+esc(x.resp):"<i>sem responsável</i>")+(x.m2?" · "+esc(x.m2)+" m²":"")+(x.qtd?" · "+esc(x.qtd)+(unid||""):"")+(x.doc?" · "+esc(x.doc):"")+(x.obs?'<span>'+esc(x.obs)+'</span>':"")+(x.by&&x.by!==x.resp?'<span>por '+esc(x.by)+'</span>':"")+'</div><button class="mx" data-xdel="'+x.id+'" title="Excluir este registro" aria-label="Excluir registro">✕</button></div>';}).join("");
+  }
+  function ligaExcluirExec(lista,rotulo,scope,id,depois,ajuste){
+    var box=document.querySelector("#obrBg .mbody");if(!box)return;
+    box.querySelectorAll("[data-xdel]").forEach(function(b){var arm=false;b.onclick=function(){
+      if(!arm){arm=true;b.textContent="?";b.title="Clique de novo para excluir";return;}
+      var arr=lista(),x=arr.find(function(e){return e.id===b.dataset.xdel;});if(!x)return;
+      commit(rotulo+" — registro de "+br(x.data)+" excluído",function(){var i=arr.indexOf(x);if(i>=0)arr.splice(i,1);if(ajuste)ajuste();},id,scope).then(depois);
+    };});
+  }
+
+  function fichaRot(t,id){
+    var C=ROT[t],r=id?byId(S[t],id):null,novo=!r;
+    var d=r||{modo:C.modo,dias:UTIL.slice(),per:t==="pintrot"?90:7,turno:"manha",residuo:"comum",destino:"interno"};
+    var diasHtml='<div class="obr-dias" id="rf_dias">'+[1,2,3,4,5,6,0].map(function(i){return'<label><input type="checkbox" value="'+i+'"'+((d.dias||[]).indexOf(i)>=0?" checked":"")+'>'+DSEM[i]+'</label>';}).join("")+'</div>';
+    var corpo=dl("obr_dl_loc",locais())+dl("obr_dl_pes",pessoas)+'<div class="mgrid">'+
+      fld(t==="faxina"?"Ambiente":"Rotina",inp("rf_nome",d.nome,"text",' placeholder="'+esc(C.ph)+'"'),true)+
+      fld("Local",inp("rf_loc",d.local,"text",' list="obr_dl_loc"'))+
+      fld(t==="faxina"?"Equipe / responsável":"Responsável",inp("rf_resp",d.resp,"text",' list="obr_dl_pes"'))+
+      fld("Programação",'<select id="rf_modo"><option value="sem"'+(d.modo!=="per"?" selected":"")+'>Dias da semana</option><option value="per"'+(d.modo==="per"?" selected":"")+'>A cada N dias</option></select>')+
+      '<div class="fld" id="rf_per_w"><label>A cada (dias)</label>'+inp("rf_per",d.per||30,"number",' min="1"')+'</div>'+
+      '<div class="fld full" id="rf_dias_w"><label>Dias</label>'+diasHtml+'</div>'+
+      (t==="faxina"?fld("Turno",'<select id="rf_turno">'+opts(TURNOS,d.turno)+'</select>')+fld("O que fazer (um item por linha)",'<textarea id="rf_ck" style="min-height:90px">'+esc(d.checklist||"")+'</textarea>',true):"")+
+      (t==="lixo"?fld("Resíduo",'<select id="rf_res">'+opts(RESIDUOS,d.residuo)+'</select>')+fld("Destino",'<select id="rf_dest">'+opts(DESTINOS,d.destino)+'</select>')+fld("Horário",inp("rf_hora",d.hora,"time")):"")+
+      (t==="pintrot"?fld("Tinta / material",inp("rf_tinta",d.tinta,"text",' placeholder="Ex.: esmalte sintético branco"')):"")+
+      fld("Observações",'<textarea id="rf_obs">'+esc(d.obs||"")+'</textarea>',true)+'</div>'+
+      (novo?"":'<div class="obr-log"><div class="obr-sub">Execuções registradas <small>('+(r.exec||[]).length+')</small></div>'+listaExec(r.exec)+'</div>');
+    var bts=[];
+    if(!novo)bts.push(excluirBtn("",function(){commit("Excluir "+C.item+" ("+C.nome+"): "+r.nome,function(){S[t]=S[t].filter(function(x){return x.id!==r.id;});},r.id,C.scope);fechar();}));
+    bts.push({t:"Cancelar",cls:"bcancel",fn:fechar});
+    if(!novo)bts.push({t:"Registrar execução",cls:"bcancel",fn:function(){fichaExec(t,r.id,true);}});
+    bts.push({t:novo?"Cadastrar":"Salvar",cls:"bsave",fn:function(){
+      if(!val("rf_nome")){$o("rf_nome").focus();return;}
+      var modo=val("rf_modo"),ds=[];document.querySelectorAll("#rf_dias input:checked").forEach(function(c){ds.push(+c.value);});
+      if(modo==="sem"&&!ds.length){toast("Marque pelo menos um dia.","err");return;}
+      var x=r||{id:nid(t.slice(0,3)),desde:hoje(),exec:[]};
+      commit((novo?(C.item==="rotina"?"Nova ":"Novo "):"Editar ")+C.item+" ("+C.nome+"): "+val("rf_nome"),function(){
+        x.nome=val("rf_nome");x.local=val("rf_loc");x.resp=val("rf_resp");x.modo=modo;x.dias=ds;x.per=Math.max(1,parseInt(val("rf_per"),10)||30);x.obs=val("rf_obs");
+        if(t==="faxina"){x.turno=val("rf_turno");x.checklist=val("rf_ck");}
+        if(t==="lixo"){x.residuo=val("rf_res");x.destino=val("rf_dest");x.hora=val("rf_hora");}
+        if(t==="pintrot")x.tinta=val("rf_tinta");
+        if(novo)S[t].push(x);
+      },x.id,C.scope);fechar();
+    }});
+    modal(novo?(C.item==="rotina"?"Nova ":"Novo ")+C.item+" — "+C.nome:C.nome+" — "+r.nome,corpo,bts,true);
+    function vis(){var p=val("rf_modo")==="per";$o("rf_per_w").style.display=p?"":"none";$o("rf_dias_w").style.display=p?"none":"";}
+    $o("rf_modo").onchange=vis;vis();
+    if(!novo)ligaExcluirExec(function(){var y=byId(S[t],r.id);return y&&y.exec||[];},C.nome+": "+r.nome,C.scope,r.id,function(){fichaRot(t,r.id);});
+  }
+
+  function carregarRotBase(t,silencioso){
+    var C=ROT[t],ex={};S[t].forEach(function(r){ex[String(r.nome).toLowerCase()]=1;});
+    var novos=C.base.filter(function(b){return!ex[b.nome.toLowerCase()];});
+    if(!novos.length){if(!silencioso)toast("O modelo de "+C.nome.toLowerCase()+" já está todo cadastrado.","info");return 0;}
+    novos.forEach(function(b){S[t].push(Object.assign({id:nid(t.slice(0,3)),modo:C.modo,dias:[],per:30,resp:"",obs:"",desde:hoje(),exec:[]},JSON.parse(JSON.stringify(b))));});
+    return novos.length;
+  }
+  function carregarModelo(t){
+    var n=0;commit("Carregar modelo: "+ROT[t].nome,function(){n=carregarRotBase(t);},t+"_modelo",ROT[t].scope).then(function(){if(n)toast("✓ "+plural(n,"item carregado","itens carregados")+" em "+ROT[t].nome+". Ajuste locais, dias e responsáveis.","ok");});
+  }
+  function carregarTodosModelos(){
+    var n=0;commit("Carregar modelos de faxina, lixo e pintura",function(){n=carregarRotBase("faxina",1)+carregarRotBase("lixo",1)+carregarRotBase("pintrot",1);},"modelos","obras").then(function(){toast(n?"✓ "+plural(n,"rotina carregada","rotinas carregadas")+". Ajuste locais, dias e responsáveis.":"Os modelos já estão cadastrados.",n?"ok":"info");});
+  }
+  function concluirFaxinaHoje(){
+    var h=hoje(),pend=rotHoje("faxina").pend;
+    if(!pend.length){toast(S.faxina.length?"Nada pendente na faxina de hoje.":"Cadastre os ambientes de faxina primeiro.","info");return;}
+    commit("Faxina diária: "+plural(pend.length,"ambiente concluído","ambientes concluídos")+" em "+br(h)+" ("+pend.map(function(r){return r.nome;}).join("; ")+")",function(){pend.forEach(function(r){r.exec=r.exec||[];r.exec.push(novaExec(h,r.resp||quem()));});},"faxina_"+h,"obras_faxina")
+      .then(function(){toast("✓ Faxina de hoje registrada ("+pend.length+")","ok");});
+  }
+
+  /* ═══ ENTULHO — da geração à retirada (chave aa_obras_entulho_v1, trilha scope obras_entulho) ═══
+     Classes da Resolução CONAMA 307. Cada retirada (caçamba) é registrada com data, responsável,
+     volume, nº da caçamba/MTR e observação; o item só vai para "Retirado" quando o volume acaba. */
+  var ENT_ET=[["acumulado","Acumulado no local"],["solicitado","Retirada solicitada"],["retirado","Retirado"]];
+  var ENT_CL=[["A","Classe A — alvenaria, concreto, telha"],["B","Classe B — madeira, metal, plástico"],["C","Classe C — gesso e não recicláveis"],["D","Classe D — perigoso (tinta, solvente, amianto)"],["verde","Poda e jardinagem"],["inserv","Inservível / volumoso"]];
+  function entCor(c){return c==="D"?"var(--c-red)":c==="A"?"var(--c-amber)":c==="verde"?"var(--c-teal)":c==="inserv"?"var(--c-purple)":"var(--c-blue)";}
+  function entRet(x){return(x.exec||[]).reduce(function(s,e){return s+num(e.qtd);},0);}
+  function entResta(x){return Math.max(0,num(x.vol)-entRet(x));}
+  function entIdade(x){return x.gerado?-dias(x.gerado):0;}
+  function entParado(x){return x.etapa!=="retirado"&&((x.prazo&&dias(x.prazo)<0)||entIdade(x)>15);}
+  function renderEnt(){
+    var el=$o("obr_ent");if(!el)return;var lim=addD(hoje(),-60);
+    var ab=S.ent.filter(function(x){return x.etapa!=="retirado";}),vol=ab.reduce(function(s,x){return s+entResta(x);},0);
+    $o("obr_ent_count").textContent=S.ent.length?plural(ab.length,"no local","no local")+" · "+fmtN(vol,1)+" m³ a retirar":"";
+    if(!S.ent.length){el.innerHTML='<div class="obr-empty obr-box" style="grid-column:1/-1">Registre o entulho gerado por obras, reformas, poda e descarte de inservíveis: classe, volume e local. Acompanhe até a retirada, com cada caçamba registrada (data, responsável, volume, nº da caçamba ou MTR). <button class="obr-lnk" data-obr="novo-ent">Registrar entulho</button></div>';return;}
+    el.innerHTML=ENT_ET.map(function(c){
+      var it=S.ent.filter(function(x){return x.etapa===c[0]&&(c[0]!=="retirado"||(x.retirado||"")>=lim);}).sort(function(a,b){return String(a.gerado||"").localeCompare(String(b.gerado||""));});
+      return'<div class="obr-col-k" data-etapa="'+(c[0]==="retirado"?"concluida":c[0])+'"><div class="obr-col-h"><span>'+c[1]+(c[0]==="retirado"?' <small>(60 dias)</small>':"")+'</span><b>'+it.length+'</b></div><div class="obr-col-b">'+
+        (it.map(function(x){
+          var id=entIdade(x),pz=x.prazo?dias(x.prazo):null,rs=entResta(x);
+          var tag=x.etapa==="retirado"?'<span class="obr-pz ok">✓ '+brc(x.retirado)+'</span>':
+            (pz!==null&&pz<0?'<span class="obr-pz bad">Prazo vencido '+(-pz)+'d</span>':pz!==null?'<span class="obr-pz'+(pz<=3?" warn":"")+'">Retirar até '+brc(x.prazo)+'</span>':"")+
+            (x.gerado?'<span class="obr-pz'+(id>15?" bad":id>7?" warn":"")+'">há '+plural(id,"dia","dias")+'</span>':"");
+          return'<article class="obr-card" data-ent="'+x.id+'" tabindex="0" style="--g-c:'+entCor(x.classe)+'">'+
+            '<div class="obr-card-top"><span class="obr-grav">'+esc(lbl(ENT_CL,x.classe).split(" — ")[0])+'</span><span class="obr-tag">'+fmtN(x.etapa==="retirado"?entRet(x):rs,1)+' m³</span></div>'+
+            '<div class="obr-card-t">'+esc(x.desc||"Entulho")+'</div>'+
+            '<div class="obr-card-m">'+(x.local?"📍 "+esc(x.local):"")+(x.origem?'<span>🏗 '+esc(x.origem)+'</span>':"")+(x.empresa?'<span>🚛 '+esc(x.empresa)+'</span>':"")+'</div>'+
+            '<div class="obr-card-f">'+tag+'</div>'+
+            (x.etapa==="acumulado"?'<div class="obr-card-f"><button class="gar-act" data-ea="sol">Solicitar retirada</button><button class="gar-act pri" data-ea="ret">Registrar retirada</button></div>':x.etapa==="solicitado"?'<div class="obr-card-f"><button class="gar-act pri" data-ea="ret">Registrar retirada</button></div>':"")+
+          '</article>';
+        }).join("")||'<div class="obr-empty">—</div>')+'</div></div>';
+    }).join("");
+    el.onclick=function(e){
+      var cd=up(e.target,"data-ent",el);if(!cd)return;var x=byId(S.ent,cd.dataset.ent);if(!x)return;
+      var b=up(e.target,"data-ea",cd);
+      if(!b){fichaEnt(x.id);return;}
+      e.stopPropagation();
+      if(b.dataset.ea==="sol")commit("Entulho: retirada solicitada — "+x.desc,function(){x.etapa="solicitado";x.solicitado=hoje();x.log=x.log||[];x.log.push({ts:new Date().toISOString(),by:quem(),txt:"Retirada solicitada"});},x.id,"obras_entulho");
+      else fichaRetirada(x.id);
+    };
+    el.onkeydown=function(e){if(e.key==="Enter"){var cd=up(e.target,"data-ent",el);if(cd&&e.target===cd)fichaEnt(cd.dataset.ent);}};
+  }
+  function fichaRetirada(id,volta){
+    var x=byId(S.ent,id);if(!x)return;
+    var corpo=dl("obr_dl_pes",pessoas)+'<div class="mgrid">'+
+      fld("Data da retirada",inp("rt_data",hoje(),"date"))+
+      fld("Responsável",inp("rt_resp",x.resp||quem(),"text",' list="obr_dl_pes"'))+
+      fld("Volume retirado (m³)",inp("rt_vol",entResta(x)?fmtN(entResta(x),2):"","text",' inputmode="decimal"'))+
+      fld("Caçamba / MTR / nota",inp("rt_doc","","text",' placeholder="Ex.: caçamba 5 m³ nº 1234, MTR 000123"'))+
+      fld("Empresa / transportador",inp("rt_emp",x.empresa,"text"))+
+      fld("Observação",'<textarea id="rt_obs"></textarea>',true)+'</div>'+
+      '<div class="obr-empty" style="margin-top:6px">Volume estimado '+fmtN(num(x.vol),1)+' m³ · já retirado '+fmtN(entRet(x),1)+' m³.</div>';
+    modal("Registrar retirada — "+(x.desc||"entulho"),corpo,[{t:"Cancelar",cls:"bcancel",fn:function(){if(volta)fichaEnt(id);else fechar();}},{t:"Registrar retirada",cls:"bsave",fn:function(){
+      var d=val("rt_data"),v=num(val("rt_vol"));
+      if(!d){$o("rt_data").focus();return;}
+      if(!(v>0)){$o("rt_vol").focus();toast("Informe o volume retirado.","err");return;}
+      var e=novaExec(d,val("rt_resp"),String(v).replace(".",","),val("rt_obs"));e.doc=val("rt_doc");
+      commit("Entulho: retirada de "+fmtN(v,2)+" m³ — "+x.desc+" ("+br(d)+(e.resp?", "+e.resp:"")+(e.doc?", "+e.doc:"")+")",function(){
+        x.exec=x.exec||[];x.exec.push(e);if(val("rt_emp"))x.empresa=val("rt_emp");
+        if(entResta(x)<=0.001||!num(x.vol)){x.etapa="retirado";x.retirado=d;}
+        x.log=x.log||[];x.log.push({ts:e.ts,by:quem(),txt:"Retirada de "+fmtN(v,2)+" m³"});
+      },x.id,"obras_entulho").then(function(){toast(x.etapa==="retirado"?"✓ Entulho retirado":"✓ Retirada registrada · restam "+fmtN(entResta(x),1)+" m³","ok");if(volta)fichaEnt(id);});
+      if(!volta)fechar();
+    }}]);
+  }
+  function fichaEnt(id,pre){
+    var x=id?byId(S.ent,id):null,novo=!x;
+    var d=x||Object.assign({classe:"A",etapa:"acumulado",gerado:hoje()},pre||{});
+    var obras=S.os.filter(function(o){return o.tipo==="obra"||o.tipo==="corretiva"||o.tipo==="melhoria";}).map(function(o){return o.titulo;}).filter(Boolean);
+    var corpo=dl("obr_dl_loc",locais())+dl("obr_dl_pes",pessoas)+dl("obr_dl_orig",obras)+'<div class="mgrid">'+
+      fld("O que é",inp("tf_desc",d.desc,"text",' placeholder="Ex.: restos de alvenaria da reforma do alojamento"'),true)+
+      fld("Classe",'<select id="tf_cl">'+opts(ENT_CL,d.classe)+'</select>')+
+      fld("Volume estimado (m³)",inp("tf_vol",d.vol,"text",' inputmode="decimal" placeholder="Ex.: 4"'))+
+      fld("Local onde está",inp("tf_loc",d.local,"text",' list="obr_dl_loc"'))+
+      fld("Origem (obra / serviço)",inp("tf_orig",d.origem,"text",' list="obr_dl_orig"'))+
+      fld("Gerado em",inp("tf_ger",d.gerado,"date"))+
+      fld("Retirar até",inp("tf_pz",d.prazo,"date"))+
+      fld("Responsável",inp("tf_resp",d.resp,"text",' list="obr_dl_pes"'))+
+      fld("Empresa / caçambeira",inp("tf_emp",d.empresa,"text"))+
+      fld("Etapa",'<select id="tf_et">'+opts(ENT_ET,d.etapa)+'</select>')+
+      fld("Observações",'<textarea id="tf_obs">'+esc(d.obs||"")+'</textarea>',true)+'</div>'+
+      (novo?"":'<div class="obr-log"><div class="obr-sub">Retiradas registradas <small>('+fmtN(entRet(x),1)+' de '+fmtN(num(x.vol),1)+' m³)</small></div>'+listaExec(x.exec," m³")+'</div>')+
+      (x&&(x.log||[]).length?'<div class="obr-log"><div class="obr-sub">Histórico</div>'+x.log.slice().reverse().map(function(l){return'<div class="obr-log-i"><span>'+fmtDT(l.ts)+(l.by?" · "+esc(l.by):"")+'</span>'+esc(l.txt)+'</div>';}).join("")+'</div>':"");
+    var bts=[];
+    if(!novo)bts.push(excluirBtn("",function(){commit("Excluir entulho: "+x.desc,function(){S.ent=S.ent.filter(function(y){return y.id!==x.id;});},x.id,"obras_entulho");fechar();}));
+    bts.push({t:"Cancelar",cls:"bcancel",fn:fechar});
+    if(!novo&&x.etapa!=="retirado")bts.push({t:"Registrar retirada",cls:"bcancel",fn:function(){fichaRetirada(x.id,true);}});
+    bts.push({t:novo?"Registrar":"Salvar",cls:"bsave",fn:function(){
+      if(!val("tf_desc")){$o("tf_desc").focus();return;}
+      var y=x||{id:nid("en"),exec:[],log:[{ts:new Date().toISOString(),by:quem(),txt:"Registrado"}]},et=val("tf_et");
+      commit((novo?"Novo entulho: ":"Editar entulho: ")+val("tf_desc"),function(){
+        y.desc=val("tf_desc");y.classe=val("tf_cl");y.vol=val("tf_vol");y.local=val("tf_loc");y.origem=val("tf_orig");y.gerado=val("tf_ger")||hoje();y.prazo=val("tf_pz");y.resp=val("tf_resp");y.empresa=val("tf_emp");y.obs=val("tf_obs");
+        if(y.etapa!==et){y.log=y.log||[];if(!novo)y.log.push({ts:new Date().toISOString(),by:quem(),txt:"Etapa: "+lbl(ENT_ET,y.etapa)+" → "+lbl(ENT_ET,et)});y.etapa=et;if(et==="solicitado"&&!y.solicitado)y.solicitado=hoje();if(et==="retirado"&&!y.retirado)y.retirado=hoje();if(et!=="retirado")y.retirado="";}
+        if(novo)S.ent.push(y);
+      },y.id,"obras_entulho");fechar();
+    }});
+    modal(novo?"Registrar entulho":"Entulho",corpo,bts,true);
+    if(!novo)ligaExcluirExec(function(){var y=byId(S.ent,x.id);return y&&y.exec||[];},"Entulho: "+x.desc,"obras_entulho",x.id,function(){fichaEnt(x.id);},function(){var y=byId(S.ent,x.id);if(y&&y.etapa==="retirado"&&num(y.vol)&&entResta(y)>0.001){y.etapa="solicitado";y.retirado="";}});
+  }
+
+  /* ── execução de área do plano de pintura (fica em aa_obras_pint_v1, campo exec) ── */
+  function pintExecAno(p,ano){return(p.exec||[]).filter(function(e){return String(e.data).slice(0,4)===String(ano);});}
+  function fichaExecPint(id){
+    var p=byId(S.pint,id);if(!p)return;
+    var feito=pintExecAno(p,anoCrono).reduce(function(s,e){return s+num(e.m2);},0);
+    var corpo=dl("obr_dl_pes",pessoas)+'<div class="mgrid">'+
+      fld("Data",inp("pe_data",hoje(),"date"))+
+      fld("Responsável",inp("pe_resp",quem(),"text",' list="obr_dl_pes"'))+
+      fld("Área pintada (m²)",inp("pe_m2",Math.max(0,num(p.m2)-feito)?fmtN(Math.max(0,num(p.m2)-feito),0):"","text",' inputmode="decimal"'))+
+      fld("Tinta usada (L)",inp("pe_l","","text",' inputmode="decimal"'))+
+      fld("Observação",'<textarea id="pe_obs" placeholder="Ex.: faltou terminar o lado do portão; chuva interrompeu"></textarea>',true)+'</div>'+
+      '<div class="obr-empty" style="margin-top:6px">Área total '+fmtN(num(p.m2),0)+' m² · já registrado em '+anoCrono+': '+fmtN(feito,0)+' m².</div>';
+    modal("Registrar pintura — "+(p.area||"área"),corpo,[{t:"Cancelar",cls:"bcancel",fn:function(){fichaPint(id);}},{t:"Registrar",cls:"bsave",fn:function(){
+      var d=val("pe_data");if(!d){$o("pe_data").focus();return;}
+      var e=novaExec(d,val("pe_resp"),val("pe_l")?val("pe_l")+" L":"",val("pe_obs"));e.m2=val("pe_m2");
+      var ano=+d.slice(0,4);
+      commit("Pintura "+(p.area||"")+": "+(e.m2?e.m2+" m² ":"")+"executados em "+br(d)+(e.resp?" por "+e.resp:"")+(e.obs?" · "+e.obs:""),function(){
+        p.exec=p.exec||[];p.exec.push(e);p.st=p.st||{};
+        var tot=pintExecAno(p,ano).reduce(function(s,x){return s+num(x.m2);},0);
+        if(num(p.m2)&&tot>=num(p.m2)){p.st[ano]="concluida";p.feito=p.feito||{};p.feito[ano]=d;}
+        else if((p.st[ano]||"planejada")!=="concluida")p.st[ano]="execucao";
+      },p.id,"obras_pintura").then(function(){toast("✓ Pintura registrada","ok");fichaPint(id);});
+    }}]);
+  }
+
+  /* ── navegação entre as cinco partes ── */
+  function renderNav(){
+    var el=$o("obr_nav");if(!el)return;
+    var lx=rotHoje("lixo"),fx=rotHoje("faxina");
+    var ent=S.ent.filter(function(x){return x.etapa!=="retirado";}),entP=ent.filter(entParado).length;
+    var ab=S.os.filter(aberta).length;
+    var pr=S.pintrot.filter(function(r){var k=rotSt(r).k;return k==="atr"||k==="hoje";}).length;
+    function b(id,ic,t,n,cls,title){return'<button type="button" data-goto="'+id+'" title="'+esc(title)+'">'+ic+" "+t+' <b class="'+cls+'">'+n+'</b></button>';}
+    function hj(x){return x.n?x.f+"/"+x.n:"—";}
+    function hc(x,t){return!x.n?"":x.f===x.n?"ok":S[t].some(function(r){return rotSt(r).falt;})?"bad":"warn";}
+    el.innerHTML=b("obr_p_lixo","🗑","Lixo",hj(lx),hc(lx,"lixo"),"Rotinas de lixo feitas hoje / previstas hoje")+
+      b("obr_p_entulho","🧱","Entulho",ent.length,entP?"bad":ent.length?"warn":"","Entulhos aguardando retirada")+
+      b("obr_p_obras","🏗","Obras",ab,S.os.some(atrasada)?"bad":"","Ocorrências e obras abertas")+
+      b("obr_p_faxina","🧹","Faxina diária",hj(fx),hc(fx,"faxina"),"Ambientes com faxina feita hoje / previstos hoje")+
+      b("obr_p_pint","🎨","Pintura",pr||S.pint.length+S.pintrot.length,pr?"bad":"",pr?"Rotinas de pintura vencidas":"Áreas e rotinas de pintura cadastradas");
+    el.querySelectorAll("[data-goto]").forEach(function(x){x.onclick=function(){var t=$o(x.dataset.goto);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};});
+  }
+  function semanaRot(){var h=hoje(),tot=0,ok=0;["faxina","lixo"].forEach(function(t){S[t].forEach(function(r){for(var i=1;i<=7;i++){var d=addD(h,-i);if(r.desde&&d<r.desde)break;if(rotPrev(r,d)){tot++;if(rotFeito(r,d))ok++;}}});});return{tot:tot,ok:ok};}
 
   /* ── render geral + init ── */
   function renderFiltros(){
@@ -16874,15 +17351,18 @@ function pdfTextRuns(buf){
   }
   function render(){
     if(!obrLoaded)return;
-    renderFiltros();renderKpis();renderAlertas();renderOnboard();renderBoard();renderCrono();renderPrev();renderEvt();renderPint();renderStats();
+    renderFiltros();renderKpis();renderAlertas();renderOnboard();renderNav();renderBoard();renderRot("faxina");renderRot("lixo");renderEnt();renderCrono();renderPrev();renderEvt();renderPint();renderRot("pintrot");renderStats();
   }
   renderObras=render;
   obrInit=function(){return obrInitP||(obrInitP=(async function(){
     await carregar();
     var v=$o("viewObras");
     v.addEventListener("click",function(e){
+      var rn=up(e.target,"data-rot-new",v);if(rn){fichaRot(rn.getAttribute("data-rot-new"),null);return;}
+      var rb=up(e.target,"data-rot-base",v);if(rb){carregarModelo(rb.getAttribute("data-rot-base"));return;}
       var b=up(e.target,"data-obr",v);if(!b)return;
       var a=b.getAttribute("data-obr");
+      if(a==="novo-ent"){fichaEnt(null);return;}if(a==="modelos"){carregarTodosModelos();return;}if(a==="fax-hoje"){concluirFaxinaHoje();return;}if(a==="csv-reg"){exportarRegistros();return;}
       if(a==="nova-os")fichaOS(null);else if(a==="nova-prev")fichaPrev(null);else if(a==="nova-pint")fichaPint(null);else if(a==="novo-evt")fichaEvt(null);
       else if(a==="locais")fichaLocais();else if(a==="quadro")abrirQuadro();else if(a==="csv")exportarCSV();else if(a==="plano-base")carregarPlanoBase();else if(a==="chuva")fichaEvt(null,"chuva");
     });
