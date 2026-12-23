@@ -19498,18 +19498,18 @@ function parseNum(txt){
 function fmtN(v,i){return v.toLocaleString("pt-BR",{minimumFractionDigits:i.dec,maximumFractionDigits:i.dec,useGrouping:i.grp});}
 function count(el,key,mode,delay){
   if(!el)return;var tn=el.firstChild;if(!tn||tn.nodeType!==3||el.childNodes.length!==1)return;
-  var fin=tn.nodeValue,i=parseNum(fin);if(!i)return;
+  var fin=tn.__mxv===tn.nodeValue?tn.__mxf:tn.nodeValue,i=parseNum(fin);if(!i)return;/* chamada no meio da contagem: vale o valor final, não o da tela */
   var prev=memo[key];memo[key]=i.v;
   if(calm())return;
   var from=mode==="zero"?0:prev;
   if(from===undefined||from===i.v||!inView(el))return;
   var D=i.v>=1000?950:760,t0=now()+(delay||0),id=(el.__mxc=(el.__mxc||0)+1);
-  tn.nodeValue=i.pre+fmtN(from,i)+i.suf;
+  tn.nodeValue=i.pre+fmtN(from,i)+i.suf;tn.__mxf=fin;tn.__mxv=tn.nodeValue;
   (function step(){
     if(!tn.isConnected||el.__mxc!==id){return;}
     var k=Math.max(0,Math.min(1,(now()-t0)/D)),e=1-Math.pow(1-k,4),v=from+(i.v-from)*e;
     if(!i.dec)v=Math.round(v);
-    tn.nodeValue=k>=1?fin:i.pre+fmtN(v,i)+i.suf;
+    tn.nodeValue=k>=1?fin:i.pre+fmtN(v,i)+i.suf;tn.__mxv=tn.nodeValue;
     if(k<1)requestAnimationFrame(step);
   })();
 }
