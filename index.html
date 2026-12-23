@@ -21538,12 +21538,12 @@ function pillSoon(now){if(!pill)return;if(now)pill._now=1;if(!pillRaf)pillRaf=re
 function pillGo(){
   pillRaf=0;var now=pill._now;pill._now=0;
   var a=list.querySelector(".nav-item.active");
-  if(!live()||!a||a.classList.contains("mn-hide")||!a.offsetHeight){list.classList.remove("fx-pilled");pill.style.opacity="0";pillY=null;return;}
+  if(!live()||!a||a.classList.contains("mn-hide")||!a.offsetHeight){if(list.classList.contains("fx-pilled"))list.classList.remove("fx-pilled");pill.style.opacity="0";pillY=null;return;}
   var y=a.offsetTop,h=a.offsetHeight;
   if(pillY===null||now||RED.matches){pill.style.transition="none";pill.style.height=h+"px";pill.style.transform="translateY("+y+"px)";void pill.offsetWidth;pill.style.transition="";}
   else if(y!==pillY){pill.style.height=h+"px";pill.style.transform="translateY("+y+"px)";
     anim(pill,[{scale:"1 1"},{scale:".98 1.1",offset:.4},{scale:"1 1"}],{duration:500,easing:EASE});}
-  pillY=y;pill.style.opacity="1";list.classList.add("fx-pilled");
+  pillY=y;pill.style.opacity="1";if(!list.classList.contains("fx-pilled"))list.classList.add("fx-pilled");/* o MutationObserver vigia esta classe: só escrever quando muda */
 }
 DESK.addEventListener&&DESK.addEventListener("change",function(){hideTip();spotOff();pillSoon(true);});
 
