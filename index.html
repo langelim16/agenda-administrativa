@@ -3708,7 +3708,7 @@ NhiBTenCastelo"></textarea></div></div>
 var clgInit,renderClgTables,renderClgCards;
 var clgT1; // exposto ao módulo Horas (horasComissaoMes cruza consumo de ODM por meio/mês)
 var clgParseLanc; // idem: horasComissaoMes lê o log de auditoria do CLG
-var clgGetState,clgSetState,navGetState,navSetState,horasGetState,horasSetState,horasInit,renderHoras,importInit;
+var clgGetState,clgSetState,navAplicarAgendadas,navGetState,navSetState,horasGetState,horasSetState,horasInit,renderHoras,importInit;
 var clgImportBind;   // liga o bloco CLG da aba Importar (definido no módulo CLG, chamado pelo importInit)
 var navGetComissoes; // tabela Comissões do CONDEF p/ o importador de CLG (dias de comissão por nº PMPE)
 var pessoalInit,renderPessoal,pessoalGetState,pessoalSetState;
@@ -4862,7 +4862,8 @@ var _uidSeq=1;
 function genUid(prefix){return prefix+"_"+Date.now().toString(36)+"_"+(_uidSeq++);}
 /* Datas dd/mm[/aaaa] → Date (helpers compartilhados pelas abas de controle) */
 function parseBRDate(s){
-  var m=String(s||"").trim().match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  s=String(s||"").trim().replace(/^(\d{4})-(\d{2})-(\d{2}).*$/,"$3/$2/$1"); // o campo de data das tabelas grava aaaa-mm-dd
+  var m=s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
   if(!m)return null;
   var d=+m[1],mo=+m[2]-1,y=m[3]?+m[3]:(new Date()).getFullYear();
   if(y<100)y+=2000;
@@ -7879,6 +7880,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     splashStep(80,"Carregando militares…");
     if(typeof pessoalInit==="function")await pessoalInit();
     splashStep(92,"Renderizando telas…");
+    await navAplicarAgendadas();
     applyTheme();applyHdr();renderAll();abrirInicio();
     splashStep(100,"Pronto");
     aaRoll();
@@ -7920,6 +7922,25 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     loaded:function(){return navLoaded;},
     reload:async function(){await navLoadComissoes();await navLoad();await navLoadPpss();},
     render:function(){renderNavios();renderNaviosCards();}});
+  // Alterações agendadas cuja data chegou entram na tabela. Devolve se aplicou alguma.
+  function navAplicaPendentes(ships){
+    var hoje=dstr(TODAY),n=0;
+    ships.forEach(function(sh){
+      (sh.condefHist||[]).filter(function(e){return e.pendente&&e.vigencia<=hoje;})
+        .sort(function(a,b){return a.vigencia<b.vigencia?-1:1;})
+        .forEach(function(e){
+          if(clockBad())return;
+          if(!sh.ppssLinks)sh.ppssLinks=sh.ppssLink?{0:sh.ppssLink}:{};
+          navApplyAlt(sh,e);n++;
+        });
+    });
+    return n>0;
+  }
+  // Na abertura do app, sem esperar a aba CONDEF: a tela Hoje e o conector leem a tabela gravada.
+  navAplicarAgendadas=async function(){
+    try{var s=await gtj(NAVIOS_KEY);if(Array.isArray(s)&&navAplicaPendentes(s))await svs(NAVIOS_KEY,s);}
+    catch(e){console.error("navAplicarAgendadas",e);}
+  };
   async function navLoad(){
     var s=null,c=null,nc=null;
     try{s=await gtj(NAVIOS_KEY);}catch(e){}
@@ -7946,12 +7967,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
       if(!sh.ppssLinks){sh.ppssLinks=sh.ppssLink?{0:sh.ppssLink}:{};seeded=true;}
       if(!sh.condefHist)sh.condefHist=[];
     });
-    var hoje=dstr(TODAY);
-    navShips.forEach(function(sh){
-      (sh.condefHist||[]).filter(function(e){return e.pendente&&e.vigencia<=hoje;})
-        .sort(function(a,b){return a.vigencia<b.vigencia?-1:1;})
-        .forEach(function(e){if(clockBad())return;navApplyAlt(sh,e);seeded=true;});
-    });
+    if(navAplicaPendentes(navShips))seeded=true;
     if(seeded)pushKV("navPush",NAVIOS_KEY,navShips);
     navSaveShips();navSaveCards();navSaveCols();
   }
@@ -8202,7 +8218,13 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
     if(d)d.setDate(d.getDate()-1);
     navClearStHistRange(ship,vig,d?dstr(d):null);
   }
+  // Com uma tabela em edição, o Cancelar devolve a cópia de antes: o que fosse lançado no meio sumiria na gravação seguinte.
+  function navEmEdicao(oque){
+    if(GLOBAL_EDIT_LOCK)toast("Salve ou cancele a edição em andamento antes de "+oque+".","info");
+    return !!GLOBAL_EDIT_LOCK;
+  }
   function navOpenAltShipPicker(){
+    if(navEmEdicao("inserir uma alteração"))return;
     var bg=ensureModal("nvAltShipBg","Inserir alteração — selecione o navio");
     var body=bg.querySelector(".mbody");
     var list=navShips;
@@ -8221,6 +8243,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   // do clique oculto na célula Restrição (navOpenRestrLinePicker/navOpenPpssPicker) —
   // zero duplicação de lógica de vínculo.
   function navOpenPpssLinkShipPicker(){
+    if(navEmEdicao("vincular PPSS"))return;
     var bg=ensureModal("nvPpssLinkShipBg","Vincular PPSS — selecione o navio");
     var body=bg.querySelector(".mbody");
     var list=navShips;
@@ -8245,6 +8268,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   // (seleciona o navio, depois o período já lançado) — só cobre períodos retroativos (com
   // vigência/retorno), já que são o que este botão registra na Timeline/Relatório.
   function navOpenEditShipPicker(){
+    if(navEmEdicao("editar os períodos lançados"))return;
     var bg=ensureModal("nvAltShipBg","Editar períodos lançados — selecione o navio");
     var body=bg.querySelector(".mbody");
     var list=navShips.filter(function(s){return(s.condefHist||[]).some(function(h){return h.retroativo||h.pendente;});});
@@ -10690,7 +10714,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
           if(ja)return; // abastecimento do mês já registrado — nada a inferir
           var pos=depoisDoMes(tgt.row.id,prodField);
           if(pos){impClgItens.push({kind:"abast",shipKey:shipKey,prodField:prodField,tab:tgt.tab,rowId:tgt.row.id,meioArtefato:tgt.row.meio,mesLbl:mesLbl,qtd:NaN,sel:false,status:"revisar",info:"não inferido: há lançamento em "+pos.data+", depois deste mês, e o saldo não pode partir do estoque atual — confira o físico ("+clgImpFmtL(fisico)+") e lance manualmente se for o caso"});return;}
-          var capT=tgt.tab==="t1"?clgNum(tgt.row.capacidade):NaN,acimaCap=!isNaN(capT)&&fisico>capT+0.5;
+          var caps=tgt.tab==="t1"?clgCaps(tgt.row):{},capT=caps.tot,acimaCap=capT>0&&fisico>capT+0.5;
           if(acimaCap)impClgItens.forEach(function(o){ // entradas de transferência do mesmo meio no mês
             if(o.mesLbl===mesLbl&&o.kind==="abast"&&o.transf&&o.rowId===tgt.row.id&&o.prodField===prodField&&o.status!=="jalancado"){o.precisaObs=true;o.capInfo=clgImpFmtL(capT);}
           });
@@ -10719,6 +10743,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
             it.info+="; data proposta: fim do mês (confira a data real)";
           }
           if(acimaCap){it.precisaObs=true;it.capInfo=clgImpFmtL(capT);}
+          else if(fisico>caps.ef+0.5)it.info+="; físico acima da capacidade efetiva ("+clgImpFmtL(caps.ef)+" L): marque só se confere";
           // Abastecimento é INFERÊNCIA (não leitura direta da planilha): nunca vem pré-marcado —
           // o usuário confere a memória de cálculo na Situação e marca conscientemente.
           impClgItens.push(it);
@@ -10760,7 +10785,7 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
         var qtdTxt=isNaN(it.qtd)?"—":(it.kind==="abast"?"+":"−")+clgImpFmtL(it.qtd);
         var diasTd=it.kind!=="consumo"?"—":(it.status==="dias"?'<input type="number" min="1" step="1" data-dias="'+i+'" style="width:58px" placeholder="'+(it.diasSug||"?")+'">':(it.dias==null?"—":String(it.dias)));
         var dataTd=dataEdit?'<input type="date" data-abast="'+i+'" value="'+esc(it.dataStr||"")+'">':(it.dataStr?esc(it.dataStr.split("-").reverse().join("/")):"—");
-        var obsTd=it.precisaObs&&selecionavel?'<div style="margin-top:4px">⚠ físico acima da capacidade cadastrada ('+esc(it.capInfo||"")+' L): informe a observação <input data-obs="'+i+'" value="'+esc(it.obs||"")+'" placeholder="Ex.: carotes extras" style="width:220px"></div>':"";
+        var obsTd=it.precisaObs&&selecionavel?'<div style="margin-top:4px">⚠ físico acima da capacidade total ('+esc(it.capInfo||"")+' L): informe a observação <input data-obs="'+i+'" value="'+esc(it.obs||"")+'" placeholder="Ex.: carotes extras" style="width:220px"></div>':"";
         return '<tr><td>'+chk+'</td><td>'+esc(it.mesLbl)+'</td><td>'+esc(it.meioArtefato||it.util||"—")+'</td><td>'+esc(CLG_IMP_PROD_LBL[it.prodField]||it.prodField)+'</td><td>'+esc(lancTxt)+'</td><td style="color:'+(it.kind!=="abast"?"var(--c-red)":"var(--c-teal)")+';white-space:nowrap">'+qtdTxt+'</td><td>'+diasTd+'</td><td style="white-space:nowrap">'+dataTd+'</td><td style="color:'+st.cor+'">'+esc(st.lbl+(it.info?" — "+it.info:""))+obsTd+'</td></tr>';
       }).join("")+'</tbody></table></div>';
     prev.querySelectorAll('input[type="checkbox"][data-i]').forEach(function(c){c.onchange=function(){
@@ -10898,10 +10923,17 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   }
   function clgNum(v){var m=String(v||"").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",",".");var n=parseFloat(m);return isNaN(n)?NaN:n;}
   function clgFmt(n){return String(Math.round(n*100)/100).replace(".",",");}
-  // Capacidade efetiva = 95% da total (folga de expansão do tanque). Acima dela o lançamento pede
-  // confirmação; acima da total é bloqueado.
+  // Capacidade efetiva = 95% da total (folga de expansão do tanque). Acima da efetiva o lançamento pede
+  // confirmação; acima da total exige observação. O título da coluna diz qual das duas `capacidade` guarda:
+  // "Capacidade EFETIVA" vale como está, e a total vem da coluna "CAPACIDADE TOTAL" (sem ela, efetiva ÷ 95%).
   var CLG_CAP_EFETIVA=0.95;
-  function clgCapEfetiva(r){var c=clgNum(r&&r.capacidade);return isNaN(c)||c<=0?NaN:Math.round(c*CLG_CAP_EFETIVA*10)/10;}
+  function clgCaps(r){
+    var c=clgNum(r&&r.capacidade);
+    if(isNaN(c)||c<=0)return{ef:NaN,tot:NaN};
+    if(!clgT1Cols.some(function(x){return x.key==="capacidade"&&/efetiva/i.test(x.title||"");}))return{ef:Math.round(c*CLG_CAP_EFETIVA*10)/10,tot:c};
+    var ct=clgT1Cols.find(function(x){return x.key!=="capacidade"&&/capacidade\s+total/i.test(x.title||"");}),t=ct?clgNum(r[ct.key]):NaN;
+    return{ef:c,tot:t>=c?t:Math.round(c/CLG_CAP_EFETIVA)};
+  }
   // Maior estoque que o meio passa a ter se receber qtd em dataStr: o abastecimento desloca a curva
   // dali em diante, então o pico é o maior valor entre o ponto da data, os posteriores e o atual, + qtd.
   function clgPicoComAbast(row,dataStr,qtd){
@@ -10914,17 +10946,17 @@ document.getElementById("detailDrawerBg").onclick=function(e){if(e.target.id==="
   }
   // {nivel:"total"|"efetiva"|"", msg} — só ODM tem capacidade cadastrada.
   function clgChecaCap(row,dataStr,qtd){
-    var cap=clgNum(row&&row.capacidade),ef=clgCapEfetiva(row);
-    if(isNaN(cap)||cap<=0||!(qtd>0))return{nivel:"",msg:""};
+    var cs=clgCaps(row),cap=cs.tot,ef=cs.ef;
+    if(isNaN(cap)||!(qtd>0))return{nivel:"",msg:""};
     var pico=clgPicoComAbast(row,dataStr,qtd);
     if(pico>cap+0.5)return{nivel:"total",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade total ("+clgImpFmtL(cap)+" L). Para lançar, informe a observação (ex.: carotes extras); ela vai para a coluna Observação do Estoque de ODM."};
-    if(!isNaN(ef)&&pico>ef+0.5)return{nivel:"efetiva",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade efetiva ("+clgImpFmtL(ef)+" L = 95% de "+clgImpFmtL(cap)+" L). Clique em Salvar de novo para confirmar."};
+    if(pico>ef+0.5)return{nivel:"efetiva",pico:pico,msg:"O estoque chegaria a "+clgImpFmtL(pico)+" L, acima da capacidade efetiva ("+clgImpFmtL(ef)+" L; a total é "+clgImpFmtL(cap)+" L). Clique em Salvar de novo para confirmar."};
     return{nivel:"",pico:pico,msg:""};
   }
   // Lançamento acima da capacidade total: a observação vai para a coluna Observação do meio
   // (com a data) e para o registro do lançamento (" · Obs: …"). Gravada junto com o estoque.
   function clgSetObs(row,dataStr,txt){row.obs=dataStr.split("-").reverse().join("/")+": "+txt;}
-  function clgEstoqueSuspeito(r){var est=clgNum(r.estoque),cap=clgNum(r.capacidade);return est<0?"Estoque negativo — confira os lançamentos":(cap>0&&est>cap&&!String(r.obs||"").trim()?"Estoque acima da capacidade sem observação — confira o valor":"");}
+  function clgEstoqueSuspeito(r){var est=clgNum(r.estoque),cap=clgCaps(r).tot;return est<0?"Estoque negativo — confira os lançamentos":(cap>0&&est>cap&&!String(r.obs||"").trim()?"Estoque acima da capacidade total sem observação — confira o valor":"");}
   function clgEstoqueAlert(r){
     // Sinaliza a situação de estoque como as demais abas (quadro de situação):
     // abaixo/no Não Aspirável = crítico (row-bad, vermelho); abaixo/no ROP
@@ -17180,6 +17212,8 @@ function pessoalAnosGravados(){
     var ks={ships:"aa_navios_ships_v1",com:"aa_navios_comissoes_v1",t1:"aa_clg_t1_v1",ppss:"aa_ppss_v1",vtr:"aa_vtr_v1",man:"aa_vtr_manut_v1",cond:"aa_vtr_cond_v1",uso:"aa_vtr_uso_v1",os:"aa_obras_os_v1",prev:"aa_obras_prev_v1",evt:"aa_obras_evt_v1",mil:"aa_pessoal_v1"};
     var o={},ns=Object.keys(ks);
     (await Promise.all(ns.map(function(n){return arr(ks[n]);}))).forEach(function(v,i){o[ns[i]]=v;});
+    // data editada na tabela vem em aaaa-mm-dd: aqui todas saem em dd/mm/aaaa (texto do aviso e chave da caixa de entrada)
+    o.com.forEach(function(c){["inicio","fim"].forEach(function(k){c[k]=String(c[k]||"").replace(/^(\d{4})-(\d{2})-(\d{2}).*$/,"$3/$2/$1");});});
     var cy=TODAY.getMonth()===11?CUR_YEAR:CUR_YEAR-1;
     o.fer=(await arr("aa_pessoal_ferias_"+cy+"_v1")).concat(await arr("aa_pessoal_ferias_"+(cy+1)+"_v1"));
     // Lançamento de ano anterior que ainda não terminou (passa de 30/11) também vale. O ano de hoje vem antes: é dele a data de volta.
@@ -17194,19 +17228,38 @@ function pessoalAnosGravados(){
   }
   function milNome(D,n){var r=D.mil.find(function(x){return x.nome===n;});return r?((r.posto||"")+" "+r.nome).trim():n;}
 
-  /* Comissão prevista ou em andamento cujo CLG autorizado passa do que há a bordo (estoque − não aspirável). */
+  /* Litros de ODM do texto "ODM: 25.000L / OL: 260L / GAS: 350L". Número sozinho, sem produto escrito, é ODM. */
+  function odmAut(t){
+    t=String(t==null?"":t);
+    var m=/\bODM\s*[:=-]?[\s.]*(\d[\d.,]*)/i.exec(t)||/(\d[\d.,]*)\s*(?:L|litros)?\s*(?:de\s+)?ODM\b/i.exec(t);
+    if(!m&&!/\b(ODR|OL|GAS|QAV)\b/i.test(t))m=/^\s*(\d[\d.,]*)\s*(?:L|litros)?\.?\s*$/i.exec(t);
+    return m?num(m[1]):NaN;
+  }
+  /* Comissão prevista ou em andamento cujo ODM autorizado passa do que há a bordo (estoque − não aspirável).
+     Com a nota "compartilhado entre", que o importador do PMPE escreve, o autorizado é o total do evento: compara com
+     a soma dos navios da mesma comissão, num aviso só. Navio sem linha no estoque: não compara. */
   function comissoesSemClg(com,t1){
-    return com.filter(function(c){var i=daysUntil(c.inicio);return(c.status==="Prevista"||c.status==="Em andamento"||!c.status)&&num(c.clg)>0&&(daysUntil(c.fim)===null||daysUntil(c.fim)>=0)&&(i===null||i<=45);}).map(function(c){
-      var r=t1.find(function(x){return nn(x.meio)===nn(c.meio);});if(!r)return null;
-      var disp=(num(r.estoque)||0)-(num(r.naoAsp)||0),aut=num(c.clg);
-      return disp<aut?{c:c,disp:Math.max(0,disp),aut:aut,falta:aut-Math.max(0,disp)}:null;
+    var visto={};
+    function ev(c){return[c.comissao,daysUntil(c.inicio),c.clg].join("|");}
+    return com.filter(function(c){var i=daysUntil(c.inicio);return(c.status==="Prevista"||c.status==="Em andamento"||!c.status)&&odmAut(c.clg)>0&&(daysUntil(c.fim)===null||daysUntil(c.fim)>=0)&&(i===null||i<=45);}).map(function(c){
+      var g=[c],k=ev(c);
+      if(/compartilhado entre/i.test(c.clg)){
+        if(visto[k])return null;visto[k]=1;
+        g=com.filter(function(x){return x.status!=="Cancelada"&&ev(x)===k;});
+      }
+      var disp=0,falta1=false,aut=odmAut(c.clg);
+      g.forEach(function(x){
+        var r=t1.find(function(y){return nn(y.meio)===nn(x.meio);});if(!r){falta1=true;return;}
+        disp+=Math.max(0,(num(r.estoque)||0)-(num(r.naoAsp)||0));
+      });
+      return!falta1&&disp<aut?{c:c,nomes:g.map(function(x){return x.meio;}).join(" e "),n:g.length,disp:disp,aut:aut,falta:aut-disp}:null;
     }).filter(Boolean);
   }
   comissaoAviso=async function(){
     var leg=$h("nv_comissao_legend");if(!leg)return;
     var el=$h("nv_comissao_clg");if(!el){el=document.createElement("div");el.id="nv_comissao_clg";leg.insertAdjacentElement("afterend",el);}
     var l=comissoesSemClg(await arr("aa_navios_comissoes_v1"),await arr("aa_clg_t1_v1"));
-    el.innerHTML=l.map(function(x){return'<div class="hj-strip">⛽ <b>'+esc(x.c.meio)+' · '+esc(x.c.comissao||"comissão")+'</b> tem '+lit(x.aut)+' autorizados e '+lit(x.disp)+' utilizáveis a bordo. Faltam '+lit(x.falta)+'.</div>';}).join("");
+    el.innerHTML=l.map(function(x){return'<div class="hj-strip">⛽ <b>'+esc(x.nomes)+' · '+esc(x.c.comissao||"comissão")+'</b> '+(x.n>1?"têm juntos":"tem")+' '+lit(x.aut)+' de ODM autorizados e '+lit(x.disp)+' utilizáveis a bordo. Faltam '+lit(x.falta)+'.</div>';}).join("");
   };
 
   function coletar(D){
@@ -17224,7 +17277,7 @@ function pessoalAnosGravados(){
     D.com.forEach(function(c,ix){var i=daysUntil(c.inicio),f=daysUntil(c.fim),nm=c.meio+": "+(c.comissao||"comissão"),go=function(){ir("navios",c.comissao||c.meio);};
       if(f!==null&&f<0&&f>-120&&(c.status==="Prevista"||c.status==="Em andamento"))add("navios","comf"+ix+c.inicio,f,nm+" terminou e segue como “"+c.status+"”","fim "+c.fim,go,3);
       else if(i!==null&&i>=0&&i<=7&&c.status!=="Cancelada")add("navios","comi"+ix+c.inicio,i,nm+" começa","de "+c.inicio+" a "+(c.fim||"?"),go);});
-    comissoesSemClg(D.com,D.t1).forEach(function(x){add("clg","com"+x.c.meio+x.c.inicio,daysUntil(x.c.inicio),x.c.meio+": faltam "+lit(x.falta)+" para "+(x.c.comissao||"a comissão"),"autorizado "+lit(x.aut)+", utilizável a bordo "+lit(x.disp),function(){ir("clg",x.c.meio);},Math.max(2,nivel(daysUntil(x.c.inicio)||0)));});
+    comissoesSemClg(D.com,D.t1).forEach(function(x){add("clg","com"+x.c.meio+x.c.inicio,daysUntil(x.c.inicio),x.nomes+": faltam "+lit(x.falta)+" de ODM para "+(x.c.comissao||"a comissão"),"autorizado "+lit(x.aut)+", utilizável a bordo "+lit(x.disp),function(){ir("clg",x.c.meio);},Math.max(2,nivel(daysUntil(x.c.inicio)||0)));});
     D.t1.forEach(function(r){var e=num(r.estoque),rp=num(r.rop);if(!isNaN(e)&&rp>0&&e<=rp)add("clg","rop"+r.id,null,r.meio+" abaixo do ROP","estoque "+lit(e)+", ROP "+lit(rp),function(){ir("clg",r.meio);},0);});
     D.mot.forEach(function(m){if(m.falta<=0)add("horas",m.meio+m.nome,null,m.meio+": revisão ultrapassada","motor "+m.nome+", "+Math.round(-m.falta).toLocaleString("pt-BR")+" h além",function(){ir("horas",m.meio);},0);
       else if(m.falta<=m.crono*0.1)add("horas",m.meio+m.nome,null,m.meio+": revisão perto","motor "+m.nome+", faltam "+Math.round(m.falta).toLocaleString("pt-BR")+" h",function(){ir("horas",m.meio);},3);});
