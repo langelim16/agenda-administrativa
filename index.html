@@ -7979,10 +7979,13 @@ function mqGeral(){
       if(a.etiqueta&&a.etiqueta.soNaAba||!dona&&!aviso)return;
       var x=o[id]||(o[id]={id:id,nome:mqCurto(id)||a.nome||id,lugar:mqLugar(id),nivel:a.nivel,motivos:[]});
       x.nivel=mqPiorDe(a.nivel,x.nivel);
-      if(aviso)x.motivos.push({aba:aba,rotulo:r.rotulo||aba,nivel:a.nivel,texto:a.texto||"",id:cod});
+      if(aviso)x.motivos.push({aba:aba,rotulo:r.rotulo||aba,nivel:a.nivel,texto:(cod!==id&&a.nome?a.nome+": ":"")+(a.texto||""),id:cod});
     });
   });
-  return Object.keys(o).map(function(k){return o[k];});
+  // com as partes na lista (cada motor), o resumo do navio na mesma aba seria repetição
+  return Object.keys(o).map(function(k){var x=o[k];
+    x.motivos=x.motivos.filter(function(m){return m.id!==k||!x.motivos.some(function(n){return n.aba===m.aba&&n.id!==k;});});
+    return x;});
 }
 function mqResumo(){
   var l={};
@@ -8188,7 +8191,7 @@ function mqPintaPainel(aba){
     if(q&&(foco=p.raiz.querySelector(q)))foco.focus({preventScroll:true});
     var dt=p.raiz.querySelector("details");if(dt)dt.ontoggle=function(){p.lvad=dt.open;};
   }
-  if(!fechado)["cabecalho","rodape"].forEach(function(k){if(p[k])try{r[k](p[k],mqDados(r,t),t);}catch(e){console.error("maquete: "+k+" "+aba,e);}});
+  if(!fechado)["cabecalho","rodape"].forEach(function(k){if(p[k])try{r[k](p[k],mqDados(r,t),t);}catch(e){p[k].textContent="Resumo indisponível: erro ao ler os dados.";console.error("maquete: "+k+" "+aba,e);}});
 }
 function mqOrd(x){var i=MQ_MEIOS.findIndex(function(m){return m[0]===x.id;});return i>=0?i:100+MQ_PIOR.indexOf(x.a.nivel);}
 function mqPreso(){return!!(GLOBAL_EDIT_LOCK||uiBusy());}
@@ -8378,10 +8381,12 @@ var mqCondef=(function(){
     if(a.aplicadas)p.push("alteração agendada já vale: abra o CONDEF para gravar");
     return p.join(" · ");
   }
+  /* A chave das mensagens é {fonte,v,msgs:[…]}; aceita também a lista solta. */
+  function mensagens(v){v=v&&!Array.isArray(v)?v.msgs:v;return Array.isArray(v)?v:[];}
   /* Mensagem lida no SIGAD e ainda não aplicada na tabela. A sigla não muda sozinha: a tabela é a única fonte da condição. */
   function naoAplicada(n,msgs){
     var ult=null;
-    (Array.isArray(msgs)?msgs:[]).forEach(function(m){if(m&&m.navId===n.id&&m.efetiva!==false&&m.dtg&&(!ult||new Date(m.ts)>new Date(ult.ts)))ult=m;});
+    mensagens(msgs).forEach(function(m){if(m&&m.navId===n.id&&m.efetiva!==false&&m.dtg&&(!ult||new Date(m.ts)>new Date(ult.ts)))ult=m;});
     if(!ult)return null;
     function eq(s){return String(s||"").trim().toUpperCase()===String(ult.dtg).trim().toUpperCase();}
     if(eq(n.msg)||(Array.isArray(n.condefHist)?n.condefHist:[]).some(function(e){return eq(e.msgDepois);}))return null; // aplicada ou agendada
@@ -8399,7 +8404,7 @@ var mqCondef=(function(){
         a.nivel=mqPiorDe(a.nivel,f.condef==="IM"||f.condef==="IO"?"alerta":"atencao");a.conta++;a.texto+=" · "+tx;ls.push(tx);
       }
       if(a.sigla)ls.push(a.sigla+(a.diasNaCondicao===null?"":" há "+mqPlural(a.diasNaCondicao,"dia","dias"))+(a.msgData?" · msg "+mqBr(a.msgData,a.msgData.slice(0,4)===hoje.slice(0,4)):""));
-      if(!a.lvad&&a.sigla)ls.push(pior?(a.restr.length===1?pior.txt:mqPlural(a.restr.length,"restrição","restrições"))+" · "+prazoTxt(pior):a.sigla==="P"?"sem restrição":"nenhuma restrição lançada");
+      if(!a.lvad&&a.sigla)ls.push(pior?(a.restr.length===1?"restrição "+pior.txt:mqPlural(a.restr.length,"restrição","restrições"))+" · "+prazoTxt(pior):a.sigla==="P"?"sem restrição":"nenhuma restrição lançada");
       a.agendadas.forEach(function(g){ls.push("⏳ "+(g.sigla?g.sigla+" ":"")+"vale a partir de "+mqBr(g.vigencia,true));});
       var alvo={nivel:a.nivel,texto:a.texto,conta:a.conta,prazo:a.prazo,origem:[n.id],sigla:a.sigla,lvad:a.lvad,naoAplicada:f,etiqueta:{linhas:ls.length?ls:[a.texto],alertas:a.lvad?0:a.vencidas}};
       if(!id)semLugar.push({id:null,nome:String(n.nome||"(sem nome)"),nivel:a.nivel,texto:a.texto,sigla:a.sigla});
@@ -8413,7 +8418,7 @@ var mqCondef=(function(){
      I inclui, A altera (cria se a leitura começou no meio), R retira, P pendência, E evento. O campo com nomes de pessoa e empresa não é lido. */
   function micRestricoes(msgs,navId,ate){
     var mapa={},eventos=[],ult=null;
-    (Array.isArray(msgs)?msgs:[]).filter(function(m){return m&&m.navId===navId&&m.efetiva!==false&&(!ate||tsIso(m.ts)<=ate);})
+    mensagens(msgs).filter(function(m){return m&&m.navId===navId&&m.efetiva!==false&&(!ate||tsIso(m.ts)<=ate);})
       .sort(function(a,b){return new Date(a.ts)-new Date(b.ts);}).forEach(function(m){
         ult=m;
         (m.ops||[]).forEach(function(o){
@@ -8428,7 +8433,7 @@ var mqCondef=(function(){
       });
     return{restr:mapa,eventos:eventos,ultima:ult?ult.dtg:null};
   }
-  return{avaliar:avaliar,camada:camada,condefEm:condefEm,diasNaCondicao:diasNaCondicao,vigente:vigente,restricoes:restricoes,dtgIso:dtgIso,brIso:brIso,dias:dias,naoAplicada:naoAplicada,micRestricoes:micRestricoes,prazoTxt:prazoTxt,PRAZO_PERTO:PRAZO_PERTO};
+  return{avaliar:avaliar,camada:camada,condefEm:condefEm,diasNaCondicao:diasNaCondicao,vigente:vigente,restricoes:restricoes,dtgIso:dtgIso,brIso:brIso,dias:dias,mensagens:mensagens,naoAplicada:naoAplicada,micRestricoes:micRestricoes,prazoTxt:prazoTxt,PRAZO_PERTO:PRAZO_PERTO};
 })();
 window.aaMq.regras.condef=mqCondef;
 /* FIM MQ-CONDEF */
@@ -9544,13 +9549,13 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
   function navMqFicha(cod,d,t){
     var n=navMqLinha(d,cod);
     if(!n)return{linhas:["Este navio não tem linha na tabela do CONDEF."]};
-    var a=mqCondef.avaliar(n,t.hoje),v=mqCondef.vigente(n,t.hoje),ls=[],msgs=d.aa_navios_micondef_v1,mic=mqCondef.micRestricoes(msgs,n.id),lk=navLinksByLine(n),nt=navSplitLines(n.restricao).length;
+    var a=mqCondef.avaliar(n,t.hoje),v=mqCondef.vigente(n,t.hoje),ls=[],msgs=mqCondef.mensagens(d.aa_navios_micondef_v1),mic=mqCondef.micRestricoes(msgs,n.id),lk=navLinksByLine(n),nt=navSplitLines(n.restricao).length;
     var falta=a.lvad?null:mqCondef.naoAplicada(n,msgs),igual=mic.ultima&&String(mic.ultima).trim().toUpperCase()===String(v.msg||"").trim().toUpperCase();
     ls.push((a.lvad?"LVAD · ":"")+(a.sigla?NAV_ST_LABELS[a.sigla]+(a.diasNaCondicao===null?"":" · há "+mqPlural(a.diasNaCondicao,"dia","dias")):a.bruta?"Sigla desconhecida: "+a.bruta:"CONDEF não lançado"));
     ls.push(a.msg?"Msg "+a.msg+(a.msgIdade===null?"":" · há "+mqPlural(a.msgIdade,"dia","dias")):"Sem mensagem na tabela");
     var pre=null,acoes=[];
     if(falta){
-      var ult=(msgs||[]).find(function(m){return m.navId===n.id&&m.dtg===falta.dtg;})||{},ops=ult.ops||[],ini=ops.filter(function(o){return o.o==="I"&&o.c;}),tira=ops.filter(function(o){return o.o==="R";}),muda=ops.filter(function(o){return o.o==="A"&&o.prev;});
+      var ult=msgs.find(function(m){return m.navId===n.id&&m.dtg===falta.dtg;})||{},ops=ult.ops||[],ini=ops.filter(function(o){return o.o==="I"&&o.c;}),tira=ops.filter(function(o){return o.o==="R";}),muda=ops.filter(function(o){return o.o==="A"&&o.prev;});
       ls.push("⚠ MSG "+falta.dtg+" não aplicada na tabela"+(falta.condef?": "+falta.condef:""));
       var tr=[ini.length?"inclui "+ini.map(function(o){return o.c+(o.prev?" ("+mqBr(o.prev)+")":"");}).join(", "):"",muda.length?"muda o prazo de "+muda.map(function(o){return o.c+" ("+mqBr(o.prev)+")";}).join(", "):"",tira.length?"retira "+tira.map(function(o){return o.c;}).join(", "):""].filter(Boolean);
       if(tr.length)ls.push("A mensagem "+tr.join("; ")+(muda.length||tira.length||ini.length>1?". Confira na tabela: o formulário leva uma restrição por vez.":"."));
@@ -9585,7 +9590,7 @@ var SPLASH_MIN_MS=450; // piso só para a animação de entrada não piscar; o r
         if(a.vencidas)venc++;else if(a.perto)perto++;
       });
       if(cm){var al={};Object.keys(cm.alvos).forEach(function(x){if(!mqLvad(d,x.split("/")[0]))al[x]=cm.alvos[x];});p=cmsContar(al);}
-      (d.aa_navios_micondef_v1||[]).forEach(function(m){if(m&&m.ts&&(!ult||m.ts>ult))ult=m.ts;});
+      mqCondef.mensagens(d.aa_navios_micondef_v1).forEach(function(m){if(m&&m.ts&&(!ult||m.ts>ult))ult=m.ts;});
       el.textContent=["P "+k.P,"PO "+k.PO,"IO "+k.IO,"IM "+k.IM,"Prazo vencido "+venc,"Vence em 7 dias "+perto].concat(sem?["Sem lançamento "+sem]:[],lv?["LVAD "+lv+" (fora das contagens)"]:[],
         ["Em comissão "+p.fora,"A confirmar "+p.incerto,"Saem em 7 dias "+p.saem7],ult?["Última mensagem do SIGAD: "+mqBr(dstr(new Date(ult)))]:[]).join(" · ");
     }});
@@ -10591,6 +10596,13 @@ window.aaMq.regras.comissoes={prep:cmsPrep,camada:cmsCamada,meios:cmsMeios,conta
     });
     return o;
   }
+  // Tabela mexida e desfeita no mesmo dia deixa no fim do histórico um ponto com o valor de antes e sem lançamento.
+  // Não é leitura nova: sem tirar, a estimativa recomeçaria dali, como se fosse um abastecimento.
+  function clgSemRepeticao(hist,marks){
+    var h=hist.filter(Boolean).sort(function(a,b){return a.t-b.t;});
+    while(h.length>1&&!marks[h[h.length-1].t]&&h[h.length-1].v===h[h.length-2].v)h.pop();
+    return h;
+  }
   // Curva de um meio: o que está no histórico mais o trecho estimado até hoje (proj:true).
   // ctx={hist,marks,periodos,wins,media,hojeT,cutoffT}: nada é lido de fora.
   function clgSerieDoMeio(r,ctx){
@@ -10717,7 +10729,7 @@ window.aaMq.regras.comissoes={prep:cmsPrep,camada:cmsCamada,meios:cmsMeios,conta
     var rows=sel.value?clgT1.filter(function(r){return r.id===sel.value;}):clgT1;
     var series=rows.map(function(r){
       var prev=clgPrevisaoFor(r);
-      return{name:r.meio||"—",points:clgSerieDoMeio(r,{hist:clgHist[r.id]||[],marks:mk.datas[r.id]||{},periodos:mk.periodos[r.id]||[],wins:clgComissaoJanelas(r.meio),media:prev?prev.media:0,hojeT:hoje0.getTime(),cutoffT:cutoff.getTime()})};
+      return{name:r.meio||"—",points:clgSerieDoMeio(r,{hist:clgSemRepeticao(clgHist[r.id]||[],mk.datas[r.id]||{}),marks:mk.datas[r.id]||{},periodos:mk.periodos[r.id]||[],wins:clgComissaoJanelas(r.meio),media:prev?prev.media:0,hojeT:hoje0.getTime(),cutoffT:cutoff.getTime()})};
     }).filter(function(x){return x.points.length;});
     svgLineChart(box,series,{height:330,yMin0:!series.some(function(s){return s.points.some(function(p){return p.v<0;});}),markedDotsOnly:true,zoomable:true,fmtY:function(v){return v.toLocaleString("pt-BR");},fmtVal:function(v){return v.toLocaleString("pt-BR")+" L";}});
     var temProj=series.some(function(s){return(s.points||[]).some(function(p){return p.proj;});});
@@ -11837,10 +11849,9 @@ window.aaMq.regras.comissoes={prep:cmsPrep,camada:cmsCamada,meios:cmsMeios,conta
     o.previstos.sort(function(a,b){return(a.t==null?1e15:a.t)-(b.t==null?1e15:b.t);});
     if(isNaN(est))return Object.assign(o,{nivel:"sem-dado",texto:"Estoque de ODM não lançado"});
     var pts=(d[CLG_HIST_KEY]||{})[r.id];pts=Array.isArray(pts)?pts:[];
-    var media=clgMediaOper(ctx.lancs,r.id),mk=ctx.marcas,corte=new Date(new Date(hojeT).getFullYear(),0,1).getTime();
+    var media=clgMediaOper(ctx.lancs,r.id),mk=ctx.marcas;pts=clgSemRepeticao(pts,mk.datas[r.id]||{});var corte=new Date(new Date(hojeT).getFullYear(),0,1).getTime();
     var serie=clgSerieDoMeio(r,{hist:pts,marks:mk.datas[r.id]||{},periodos:mk.periodos[r.id]||[],wins:clgJanelasDe(ctx.coms.filter(function(c){return mqMeio(c.meio)===me;}),hojeT),media:media,hojeT:hojeT,cutoffT:corte});
-    var real=serie.filter(function(p){return!p.proj;}).pop(),fim=serie[serie.length-1];
-    if(real&&real.t===corte)real=pts.reduce(function(a,p){return p&&p.t<=hojeT&&(!a||p.t>a.t)?p:a;},null)||real;
+    var real=pts.reduce(function(a,p){return p&&p.t<=hojeT&&(!a||p.t>a.t)?p:a;},null),fim=serie[serie.length-1];
     o.desde=real?real.t:null;o.estimado=fim&&fim.proj?fim.v:null;
     o.diasLiq=media>0?Math.max(0,Math.round((est-(isNaN(na)?0:na))/media)):null;o.media=media;
     var desde=o.desde===null?"":" Sem alteração desde "+clgMqBr(o.desde);
@@ -12519,6 +12530,7 @@ function openPpssKpiDrawer(navio,metric,tipo){
   var PPSS_ABERTO={naoorc:1,orcnaoind:1,falta:1,rec:1},PPSS_ROT={naoorc:"sem orçamento",orcnaoind:"orçado sem recurso",falta:"recurso parcial",rec:"com recurso"};
   var PPSS_LEGENDA=[["naoorc","Não orçado","#1e3a6e"],["orcnaoind","Orçado e não Indicado","#d9b384"],["falta","Falta Indicar","#b565d8"],["rec","Recurso Indicado","#2fbf5f"],["conc","Concluído","#5ec8e0"]];
   function ppssNum(r){return r.numero||"s/n";}
+  function ppssRef(r){return(r.tipo?r.tipo+" ":"")+ppssNum(r);} // o mesmo número existe em Corrente e em Programada
   function ppssDtgs(t){ // DTG "R051200Z/JAN/2020" lida pelo dia em Z: pode errar um dia
     var re=/(?:^|[^0-9A-Za-z])[A-Za-z]?(\d{2})\d{4}Z\s*\/?\s*([A-Za-z]{3})\s*\/?\s*(\d{4})/g,m,o=[];
     while((m=re.exec(String(t||"")))){var mo=MONTH_MAP[m[2].toUpperCase()];if(mo===undefined)continue;var d=new Date(+m[3],mo,+m[1]);if(d.getMonth()===mo)o.push(d);}
@@ -12538,19 +12550,20 @@ function openPpssKpiDrawer(navio,metric,tipo){
     return o;
   }
   function ppssAlvo(peds,links,hoje){
-    var c={naoorc:0,orcnaoind:0,falta:0,rec:0,conc:0,canc:0},ab=[],venc=null,perto=null,velho=null,sat=0,lig=0;
+    var c={naoorc:0,orcnaoind:0,falta:0,rec:0,conc:0,canc:0},ab=[],venc=null,perto=null,velho=null,sat=0,lig=0,semData=0;
     peds.forEach(function(r){
       var k=ppssStatusKey(r);c[k]++;if(!PPSS_ABERTO[k])return;ab.push(r);if(ppssFaltaSatisf(r))sat++;
-      var dd=ppssDias(r,hoje);if(dd!==null&&(!velho||dd>velho.d))velho={d:dd,r:r};
+      var dd=ppssDias(r,hoje);if(dd===null)semData++;else if(!velho||dd>velho.d)velho={d:dd,r:r};
       (links[r.id]||[]).forEach(function(l){lig++;if(!l.prazo)return;var df=Math.round((l.prazo-hoje)/864e5);
         if(df<0){if(!venc||l.prazo<venc.l.prazo)venc={l:l,r:r};}else if(df<=PPSS_PRAZO_PERTO&&(!perto||l.prazo<perto.l.prazo))perto={l:l,r:r};});
     });
     var hit=venc||perto,nivel,texto,ls=[],pior=ab.slice().sort(function(a,b){return ppssSituRank(a)-ppssSituRank(b);})[0];
     var res=Object.keys(PPSS_ROT).filter(function(k){return c[k];}).map(function(k){return c[k]+" "+PPSS_ROT[k];}).join(", ");
-    var resumo=ab.length+" em aberto: "+res+(velho?" · mais parado: "+ppssNum(velho.r)+", há "+mqPlural(velho.d,"dia","dias"):"")+(sat?" · "+sat+" terminado(s) sem satisfeito":"");
-    if(ab.length){ls.push(ab.length+" em aberto");if(velho)ls.push("mais parado: "+ppssNum(velho.r)+", há "+mqPlural(velho.d,"dia","dias"));}
+    var parado=!ab.length?"":velho?"mais parado: "+ppssRef(velho.r)+", há "+mqPlural(velho.d,"dia","dias")+(semData?" ("+semData+" sem data)":""):"nenhum com data";
+    var resumo=ab.length+" em aberto: "+res+(parado?" · "+parado:"")+(sat?" · "+sat+" terminado(s) sem satisfeito":"");
+    if(ab.length){ls.push(ab.length+" em aberto");ls.push(parado);}
     // o número da restrição fica só na ficha: etiqueta e barra de Hoje não levam dado da MICONDEF
-    if(hit){nivel=venc?"alerta":"atencao";texto="Restrição ligada a pedido "+(venc?"venceu em ":"vence em ")+hit.l.prazoTxt+": o pedido "+ppssNum(hit.r)+" está em “"+(hit.r.situacao||"sem situação")+"”";ls=["restrição ligada "+(venc?"venceu em ":"vence em ")+hit.l.prazoTxt.slice(0,5)].concat(ls);}
+    if(hit){nivel=venc?"alerta":"atencao";texto="Restrição ligada a pedido "+(venc?"venceu em ":"vence em ")+hit.l.prazoTxt+": o pedido "+ppssRef(hit.r)+" está em “"+(hit.r.situacao||"sem situação")+"”";ls=["restrição ligada "+(venc?"venceu em ":"vence em ")+hit.l.prazoTxt.slice(0,5)].concat(ls);}
     else if(ab.length){nivel="neutro";texto=resumo;}
     else if(c.conc){nivel="bom";texto=c.conc+" concluído(s)"+(c.canc?", "+c.canc+" cancelado(s)":"");}
     else if(c.canc){nivel="neutro";texto=c.canc+" cancelado(s), nenhum em aberto";}
@@ -15969,7 +15982,7 @@ function pdfTextRuns(buf){
         if(m.delta>0)hmqNota(m,cs||(cs=horasComsDe(sk.title,coms)),hist,hojeT);
         return m;
       });
-      lista.forEach(function(m){motores.push(m);alvos[m.id]={nivel:m.nivel,texto:m.texto,conta:1,prazo:null,origem:[m.hr],leitura:m.ultT===null?null:hmqMesTxt(m.ultT),antiga:m.antiga,noFiltro:f?!f(m):false};});
+      lista.forEach(function(m){motores.push(m);alvos[m.id]={nome:m.nome,nivel:m.nivel,texto:m.texto,conta:1,prazo:null,origem:[m.hr],leitura:m.ultT===null?null:hmqMesTxt(m.ultT),antiga:m.antiga,noFiltro:f?!f(m):false};});
       var a=lista.length?hmqNavio(lista):{nivel:"sem-dado",texto:"Nenhum motor cadastrado",conta:0,prazo:null,origem:[],etiqueta:{linhas:["Nenhum motor cadastrado"]}};
       if(lv)a.lvad=true;
       if(f){a.filtrados=lista.filter(f).length;a.noFiltro=!a.filtrados;if(a.filtrados)a.etiqueta.linhas=[a.filtrados+" no filtro"].concat(a.etiqueta.linhas);}
