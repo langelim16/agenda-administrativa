@@ -15307,6 +15307,14 @@ function pdfTextRuns(buf){
    ABA: PESSOAL — tabela de militares, férias/afastamentos, ordenação, cartões
    ═══════════════════════════════════════════════════════════ */
 /* ── MÓDULO: PESSOAL (militares + controle de férias) ── */
+// Anos (ciclos DEZ–NOV) com lista de férias/afastamentos gravada. Um lançamento vale pelos dias que cobre, mesmo
+// guardado em outro ano (ex.: afastamento antigo que passa de 30/11): por isso Pessoal e Hoje leem todos os anos.
+function pessoalAnosGravados(){
+  var ys={},ks=[];
+  try{ks=Object.keys(bk==="supabase"&&dc?dc:localStorage);}catch(e){}
+  ks.forEach(function(k){var m=/^aa_pessoal_ferias_(\d{4})_v1$/.exec(k);if(m)ys[m[1]]=1;});
+  return Object.keys(ys).map(Number).sort(function(a,b){return a-b;});
+}
 (function(){
   var PESSOAL_KEY="aa_pessoal_v1",PESSOAL_COLS_KEY="aa_pessoal_cols_v1",PESSOAL_CYCLES_KEY="aa_pessoal_cycles_v1",PESSOAL_CARDS_KEY="aa_pessoal_cards_v1";
   function cycleFeriasKey(y){return "aa_pessoal_ferias_"+y+"_v1";}
@@ -15316,6 +15324,23 @@ function pdfTextRuns(buf){
   function cycleOfDs(ds){var y=+ds.slice(0,4);return ds.slice(5,7)==="12"?y:y-1;}
   var pessoalFeriasOutros={}; // lançamentos, por ano, dos ciclos que não são o exibido
   function feriasDoCiclo(y){return y===pessoalCurCycle?pessoalFerias:(pessoalFeriasOutros[y]||[]);}
+  // Lançamentos que pesam no ano y: os dele e os de outro ano que alcançam os dias dele. A ficha barra período que
+  // passe de 30/11, mas há lançamento antigo assim, e quem grava pelo conector não passa por essa trava.
+  function feriasNoCiclo(y){
+    var lst=feriasDoCiclo(y),ini=y+"-12-01",fim=(y+1)+"-11-30",anos={},extra=[];
+    anos[pessoalCurCycle]=1;Object.keys(pessoalFeriasOutros).forEach(function(o){anos[o]=1;});
+    Object.keys(anos).forEach(function(o){
+      if(+o===y)return;
+      feriasDoCiclo(+o).forEach(function(f){if(f&&f.inicio<=fim&&f.fim>=ini)extra.push(f);});
+    });
+    return extra.length?lst.concat(extra):lst;
+  }
+  // Ano em que o lançamento está guardado: o que veio de outro ano aparece, mas edita-se por lá.
+  function feriasAnoDe(f){
+    if(pessoalFerias.indexOf(f)>-1)return pessoalCurCycle;
+    for(var o in pessoalFeriasOutros)if(pessoalFeriasOutros[o].indexOf(f)>-1)return +o;
+    return null;
+  }
   async function pessoalReadFerias(k){var f=null;try{f=await gtj(k);}catch(e){}if(f==null){try{f=JSON.parse(localStorage.getItem(k));}catch(e){}}return f||[];}
   async function pessoalGarantirCiclo(y){if(y!==pessoalCurCycle&&!pessoalFeriasOutros[y])pessoalFeriasOutros[y]=await pessoalReadFerias(cycleFeriasKey(y));}
   var FERIAS_START,FERIAS_END,FERIAS_DAYS,FERIAS_MONTH_KEYS;
@@ -15506,6 +15531,8 @@ function pdfTextRuns(buf){
     PESSOAL_FERIAS_KEY=cycleFeriasKey(pessoalCurCycle);
     await pessoalLoadFeriasForCurrentCycle();
     pessoalFeriasOutros={};
+    var anos=pessoalAnosGravados(); // todos os anos: o lançamento que passa de 30/11 está guardado no ano anterior
+    for(var ia=0;ia<anos.length;ia++)await pessoalGarantirCiclo(anos[ia]);
     var ym=pessoalCalCurYM();
     await pessoalGarantirCiclo(cycleOfDs(dstr(new Date())));
     await pessoalGarantirCiclo(cycleOfDs(dstr(new Date(ym.y,ym.m,1))));
@@ -15697,7 +15724,7 @@ function pdfTextRuns(buf){
     return dt?dstr(dt):null;
   }
   function dayInfo(nome,ds,emb,lst){
-    if(arguments.length<3){emb=embarqueDs(nome);lst=feriasDoCiclo(cycleOfDs(ds));}
+    if(arguments.length<3){emb=embarqueDs(nome);lst=feriasNoCiclo(cycleOfDs(ds));}
     if(emb&&ds<emb)return{st:"fpreembarque",entry:null};
     var entry=lst.find(function(f){return f.militar===nome&&ds>=f.inicio&&ds<=f.fim;});
     if(!entry)return{st:"",entry:null};
@@ -15760,7 +15787,7 @@ function pdfTextRuns(buf){
     var todayStr=dstr(new Date());
     var emb=embarqueDs(nome);
     if(emb&&todayStr<emb)return{label:"Aguardando embarque",periodo:emb.split("-").reverse().join("/")};
-    var entry=feriasDoCiclo(cycleOfDs(todayStr)).find(function(f){
+    var entry=feriasNoCiclo(cycleOfDs(todayStr)).find(function(f){
       if(f.militar!==nome||todayStr<f.inicio||todayStr>f.fim)return false;
       return f.categoria==="ferias"?f.tipo==="gozo":true;
     });
@@ -15805,15 +15832,16 @@ function pdfTextRuns(buf){
     if(!table)return;
     var DS=FERIAS_DAYS.map(dstr),DL=FERIAS_DAYS.map(function(d){return d.toLocaleDateString("pt-BR");}),TN=FERIAS_DAYS.map(monthTintFor);
     var byMil={};
-    pessoalFerias.forEach(function(f){(byMil[f.militar]=byMil[f.militar]||[]).push(f);});
+    feriasNoCiclo(pessoalCurCycle).forEach(function(f){(byMil[f.militar]=byMil[f.militar]||[]).push(f);});
     var body=pessoalRows.map(function(r){
       var nome=r.nome||"",label=militarLabel(r),emb=embarqueDs(nome),lst=byMil[nome]||[];
       var cells=FERIAS_DAYS.map(function(d,j){
         var ds=DS[j],info=dayInfo(nome,ds,emb,lst),st=info.st,entry=info.entry;
         var tip=esc(label)+" — "+DL[j];
         if(entry){
-          tip+=" · "+esc(catLabel(entry.categoria,entry.tipo))+" ("+entry.inicio.split("-").reverse().join("/")+" a "+entry.fim.split("-").reverse().join("/")+") — clique para detalhes";
-          return '<td class="fcell '+st+' fclick" role="button" tabindex="0" data-fid="'+entry.id+'" style="--mtint:'+TN[j]+'" title="'+tip+'">'+entryLetter(entry)+'</td>';
+          var anoDe=pessoalFerias.indexOf(entry)<0?feriasAnoDe(entry):null; // guardado em outro ano: aparece aqui, sem clique
+          tip+=" · "+esc(catLabel(entry.categoria,entry.tipo))+" ("+entry.inicio.split("-").reverse().join("/")+" a "+entry.fim.split("-").reverse().join("/")+") — "+(anoDe===null?"clique para detalhes":"lançado no ano "+cycleLabel(anoDe)+"; edite por lá");
+          return '<td class="fcell '+st+(anoDe===null?' fclick" role="button" tabindex="0" data-fid="'+entry.id+'"':'"')+' style="--mtint:'+TN[j]+'" title="'+tip+'">'+entryLetter(entry)+'</td>';
         }
         return '<td class="fcell'+(st?" "+st:"")+'" style="--mtint:'+TN[j]+'" title="'+tip+'"></td>';
       }).join("");
@@ -16107,9 +16135,11 @@ function pdfTextRuns(buf){
       return ci===cf?"Período fora do ano "+cycleLabel(pessoalCurCycle)+" — lance no ano "+cycleLabel(ci)+".":
         "O período atravessa a virada do ciclo (30/11): lance até 30/11 no ano "+cycleLabel(ci)+" e o restante no ano "+cycleLabel(cf)+".";
     }
-    var ov=pessoalFerias.find(function(x){return x.militar===militar&&x.id!==feriasFormState.editId&&i<=x.fim&&f>=x.inicio;});
+    var ov=feriasNoCiclo(pessoalCurCycle).find(function(x){return x.militar===militar&&x.id!==feriasFormState.editId&&i<=x.fim&&f>=x.inicio;});
     if(!ov)return "";
     var txt="Conflita com "+catLabel(ov.categoria,ov.tipo)+" de "+pessoalMilitarLabelOf(militar)+" ("+ov.inicio.split("-").reverse().join("/")+" a "+ov.fim.split("-").reverse().join("/")+").";
+    var anoOv=feriasAnoDe(ov);
+    if(anoOv!==null&&anoOv!==pessoalCurCycle)return txt+" Esse período está lançado no ano "+cycleLabel(anoOv)+": ajuste por lá.";
     if(ov.categoria==="ferias"&&ov.tipo==="previsao")txt+=" Em “Editar períodos lançados” › Previsão de férias, use “✓ Marcar como gozada” nessa previsão ou exclua-a antes de lançar.";
     return txt;
   }
@@ -17152,6 +17182,9 @@ function pdfTextRuns(buf){
     (await Promise.all(ns.map(function(n){return arr(ks[n]);}))).forEach(function(v,i){o[ns[i]]=v;});
     var cy=TODAY.getMonth()===11?CUR_YEAR:CUR_YEAR-1;
     o.fer=(await arr("aa_pessoal_ferias_"+cy+"_v1")).concat(await arr("aa_pessoal_ferias_"+(cy+1)+"_v1"));
+    // Lançamento de ano anterior que ainda não terminou (passa de 30/11) também vale. O ano de hoje vem antes: é dele a data de volta.
+    var ant=pessoalAnosGravados().filter(function(y){return y<cy;}).reverse(),hjS=hojeS();
+    for(var ia=0;ia<ant.length;ia++)o.fer=o.fer.concat((await arr("aa_pessoal_ferias_"+ant[ia]+"_v1")).filter(function(f){return f&&f.fim>=hjS;}));
     o.mot=[];var hs=await Promise.all(MOTORES.map(function(m){return arr("aa_horas_"+m[0]+"_v1");}));
     hs.forEach(function(rs,i){rs.forEach(function(r){var op=num(r.horasOperacao),mn=num(r.horasManutencao),cr=num(r.cronograma);if(isNaN(op)||isNaN(mn)||!(cr>0))return;
       o.mot.push({meio:MOTORES[i][1],nome:(r.tipoMotor||"Motor")+(r.bordo?" "+r.bordo:""),falta:mn+cr-op,crono:cr});});});
