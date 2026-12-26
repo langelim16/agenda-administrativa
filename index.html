@@ -165,6 +165,11 @@ tr.row-info{background:color-mix(in srgb,var(--c-blue) 8%,transparent)}
 .eng-item:last-child{border-bottom:none}
 .eng-name{width:230px;flex:none;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eng-val{width:170px;flex:none;text-align:right;font-family:var(--mono);font-size:var(--fs-label)}
+.eng-item.eng-flag{flex-wrap:wrap}
+.eng-est{flex:0 0 100%;grid-column:1/-1;line-height:1.4;color:color-mix(in srgb,var(--c-amber) 72%,var(--text))}
+.eng-why{flex:1;min-width:0;grid-column:1/-1;line-height:1.4;color:var(--text3)}
+.eng-sep{padding:12px 0 5px;border-bottom:1px dashed var(--border);font-size:var(--fs-label);font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text3)}
+.eng-out{padding-top:9px;font-size:var(--fs-data);line-height:1.4;color:var(--text3)}
 .ps-item{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;gap:12px;align-items:center;flex-wrap:wrap;transition:box-shadow .15s}
 .ps-item:hover{box-shadow:0 0 0 2px var(--c-blue) inset}
 .ps-main{flex:1;min-width:220px}
@@ -14590,42 +14595,146 @@ function pdfTextRuns(buf){
     return{delta:delta,crono:crono,estado:horasEstadoDe(delta,crono)};
   }
   var horasDashFlt="";
+  function horasLabel(s,r){return s.title+" — "+(r.tipoMotor||r.meio||"Motor")+(r.bordo?" "+r.bordo:"");}
+  /* Comissões para a estimativa de revisão: lista do ano + arquivo do ano anterior (as leituras atravessam a
+     virada do ano). Relida a cada render do gráfico, depois de ele carregar a lista do ano (sem carga em
+     paralelo); a lista de motores só é redesenhada se algo mudou. */
+  var horasComEst=[],horasComEstSig="[]";
+  function horasComEstRefresh(){
+    navGetComissoes(true).then(function(c){
+      var sig=JSON.stringify(c.map(function(x){return x?[x.meio,x.comissao,x.inicio,x.fim,x.status]:0;}));
+      if(sig===horasComEstSig)return;
+      horasComEstSig=sig;horasComEst=c;renderHorasDash();
+    }).catch(function(){});
+  }
+  function horasDataBr(s){return String(s||"").trim().replace(/^(\d{4})-(\d{2})-(\d{2}).*$/,"$3/$2/$1");} // data editada na tabela vem em aaaa-mm-dd
+  function horasDiaKey(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+  // Comissões do navio que contam como dias de mar: todas, menos as canceladas e as "a ser adiada".
+  function horasComsDe(title){
+    var norm=lchartStrongNorm(title),out=[];
+    horasComEst.forEach(function(c){
+      if(!c||lchartStrongNorm(c.meio)!==norm||c.status==="Cancelada"||c.status==="A ser adiada")return;
+      var a=horasDataBr(c.inicio).split("/"),b=horasDataBr(c.fim).split("/");
+      if(a.length!==3||b.length!==3)return;
+      var ini=new Date(+a[2],+a[1]-1,+a[0]),fim=new Date(+b[2],+b[1]-1,+b[0]);
+      if(isNaN(ini.getTime())||isNaN(fim.getTime())||fim<ini)return;
+      out.push({c:c,ini:ini.getTime(),fimK:horasDiaKey(fim)});
+    });
+    return out;
+  }
+  // Dias distintos de comissão depois do dia de `deT` até o dia de `ateT`, em ordem: [{k:aaaammdd,c:comissão}].
+  function horasDiasCom(cs,deT,ateT){
+    var de=horasDiaKey(new Date(deT)),ate=horasDiaKey(new Date(ateT)),visto={},out=[];
+    cs.forEach(function(x){
+      for(var d=new Date(x.ini);;d.setDate(d.getDate()+1)){
+        var k=horasDiaKey(d);
+        if(k>x.fimK||k>ate)break;
+        if(k<=de||visto[k])continue;
+        visto[k]=1;out.push({k:k,c:x.c});
+      }
+    });
+    return out.sort(function(a,b){return a.k-b.k;});
+  }
+  /* Estimativa: pelo ritmo de horas por dia de comissão nas leituras do último ano, quantas horas o motor fez nas
+     comissões depois da última leitura. Só devolve algo quando a conta alcança o saldo `delta`. É um aviso para
+     conferir o horímetro: não muda estado, cor nem KPI. `com` = comissão em que o acumulado alcança o saldo. */
+  function horasEstimativa(r,delta,cs,hoje){
+    var pts=(horasHist[r.id]||[]).filter(function(p){return p&&typeof p.t==="number"&&typeof p.v==="number";}).sort(function(a,b){return a.t-b.t;});
+    if(pts.length<2||!cs.length)return null;
+    var ult=pts[pts.length-1],dias=horasDiasCom(cs,ult.t,hoje);
+    if(!dias.length)return null;
+    var lim=hoje-366*86400000,h=0,d=0;
+    for(var i=1;i<pts.length;i++){
+      if(pts[i].t<lim)continue;
+      var dd=horasDiasCom(cs,pts[i-1].t,pts[i].t).length,dv=pts[i].v-pts[i-1].v;
+      if(dd>0&&dv>=0){h+=dv;d+=dd;}
+    }
+    if(!(h>0))return null;
+    var ritmo=h/d,horas=ritmo*dias.length;
+    if(horas<delta)return null;
+    return{ritmo:ritmo,dias:dias.length,horas:horas,ultT:ult.t,com:dias[Math.min(dias.length,Math.max(1,Math.ceil(delta/ritmo)))-1].c};
+  }
   function horasEngines(){
-    var out=[];
+    var out=[],hoje=Date.now();
     HORAS_SHIP_LIST.forEach(function(sk){
-      var s=horasShips[sk.key];
+      var s=horasShips[sk.key],cs=null;
       (s.rows||[]).forEach(function(r){
         var est=horasRowEstado(r);
         if(!est)return;
         var pct=Math.min(100,Math.round(Math.max(0,est.crono-est.delta)/est.crono*100));
-        out.push({label:s.title+" — "+(r.tipoMotor||r.meio||"Motor")+(r.bordo?" "+r.bordo:""),delta:est.delta,crono:est.crono,pct:pct,estado:est.estado});
+        out.push({label:horasLabel(s,r),delta:est.delta,crono:est.crono,pct:pct,estado:est.estado,
+          aviso:est.delta>0?horasEstimativa(r,est.delta,cs||(cs=horasComsDe(s.title)),hoje):null});
       });
     });
     return out.sort(function(a,b){return a.delta-b.delta;});
   }
+  /* Motores sem como calcular o saldo, que por isso ficam fora dos outros números. `motivo`: "falta" = deveria
+     estar na conta e falta dado na tabela; "lvad" e "baixa" = fora de avaliação (só o resumo no fim da lista). */
+  function horasSemEstado(){
+    var out=[];
+    HORAS_SHIP_LIST.forEach(function(sk){
+      var s=horasShips[sk.key];
+      function tit(k,def){var c=(s.cols||[]).filter(function(x){return x.key===k;})[0];return "“"+(c&&c.title?c.title:def)+"”";}
+      (s.rows||[]).forEach(function(r){
+        if(horasRowEstado(r))return;
+        var o={label:horasLabel(s,r),navio:s.title,motivo:"falta",txt:""};
+        if(sk.key==="regulus"||sk.key==="boto")o.motivo="lvad";
+        else if(String(r.situacao||"").trim().toUpperCase()==="BAIXA")o.motivo="baixa";
+        else{
+          var f=[],crono=horasParseNum(r.cronograma);
+          if(isNaN(horasParseNum(r.horasOperacao)))f.push(tit("horasOperacao","Horas em Operação"));
+          if(isNaN(horasParseNum(r.horasManutencao)))f.push(tit("horasManutencao","Horas na Manutenção"));
+          if(isNaN(crono)||crono<=0)f.push(tit("cronograma","Cronograma (h)"));
+          var u=Math.abs(horasParseNum(r.horasUltrapassadas)),p=horasParseNum(r.horasProxRevisao);
+          o.txt=(f.length>1?"faltam "+f.slice(0,-1).join(", ")+" e "+f[f.length-1]:"falta "+f[0])+
+            (u>0?" · a tabela ainda traz "+horasFmtNum(u)+" h ultrapassadas, sem recálculo":(p>0?" · a tabela ainda traz "+horasFmtNum(p)+" h para a próxima revisão, sem recálculo":""));
+        }
+        out.push(o);
+      });
+    });
+    return out;
+  }
   function renderHorasDash(){
     var kEl=document.getElementById("horas_kpis"),dEl=document.getElementById("horas_dash"),lEl=document.getElementById("horas_legend");
     if(!kEl||!dEl)return;
-    var eng=horasEngines();
+    var eng=horasEngines(),sem=horasSemEstado(),falta=sem.filter(function(x){return x.motivo==="falta";});
     var ultra=eng.filter(function(e){return e.estado==="ultra";}).length;
     var critico=eng.filter(function(e){return e.estado==="critico";}).length;
     var atencao=eng.filter(function(e){return e.estado==="atencao";}).length;
     var ok=eng.filter(function(e){return e.estado==="ok";}).length;
-    function kpi(k,cls,n,t){return '<div class="kpi '+cls+(horasDashFlt===k&&k?" active":"")+'" data-k="'+k+'"><div class="kpi-n">'+n+'</div><div class="kpi-t">'+t+'</div></div>';}
-    kEl.innerHTML=kpi("","k-purple",eng.length,"Motores monitorados")+kpi("ok","k-teal",ok,"Em dia")+kpi("atencao","k-amber",atencao,"Atenção (≤25%)")+kpi("critico","k-gold",critico,"Crítico (≤10%)")+kpi("ultra","k-red",ultra,"Revisão ultrapassada");
+    function kpi(k,cls,n,t,tip){return '<div class="kpi '+cls+(horasDashFlt===k&&k?" active":"")+'" data-k="'+k+'"'+(tip?' title="'+tip+'"':'')+'><div class="kpi-n">'+n+'</div><div class="kpi-t">'+t+'</div></div>';}
+    kEl.innerHTML=kpi("","k-purple",eng.length,"Motores monitorados")+kpi("ok","k-teal",ok,"Em dia")+kpi("atencao","k-amber",atencao,"Atenção (≤25%)")+kpi("critico","k-gold",critico,"Crítico (≤10%)")+kpi("ultra","k-red",ultra,"Revisão ultrapassada")+
+      kpi("semdado","k-grey",falta.length,"Sem dado","Motores sem Operação, Manutenção ou Cronograma na tabela: ficam fora dos outros números");
     kEl.querySelectorAll(".kpi[data-k]").forEach(function(b){
       b.onclick=function(){var k=b.dataset.k;horasDashFlt=(horasDashFlt===k?"":k);renderHorasDash();};
     });
     if(lEl)lEl.innerHTML=Object.keys(HORAS_ESTADO_COR).map(function(k){
       return '<span class="tl-leg-item"><span class="tl-leg-dot" style="background:'+HORAS_ESTADO_COR[k]+'"></span>'+esc(HORAS_ESTADO_LBL[k])+'</span>';
     }).join("");
-    if(!eng.length){dEl.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic">Nenhum motor com Operação/Manutenção/Cronograma preenchidos.</div>';return;}
-    var lista=horasDashFlt?eng.filter(function(e){return e.estado===horasDashFlt;}):eng;
-    if(!lista.length){dEl.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic">Nenhum motor nessa situação.</div>';return;}
-    dEl.innerHTML=lista.map(function(e){
+    if(!eng.length&&!sem.length){dEl.innerHTML='<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic">Nenhum motor com Operação/Manutenção/Cronograma preenchidos.</div>';return;}
+    var lista=horasDashFlt==="semdado"?[]:(horasDashFlt?eng.filter(function(e){return e.estado===horasDashFlt;}):eng);
+    var html=lista.map(function(e){
       var txt=e.delta<=0?("ultrapassou "+horasFmtNum(-e.delta)+"h"):("restam "+horasFmtNum(e.delta)+"h de "+horasFmtNum(e.crono)+"h");
-      return '<div class="eng-item"><span class="eng-name" title="'+esc(e.label)+'">'+esc(e.label)+'</span><div class="pbar"><div style="width:'+e.pct+'%;background:'+HORAS_ESTADO_COR[e.estado]+'"></div></div><span class="eng-val" style="color:color-mix(in srgb,'+HORAS_ESTADO_COR[e.estado]+' 70%,var(--text))">'+txt+'</span></div>';
+      var av=e.aviso,avHtml="";
+      if(av){
+        var ci=horasDataBr(av.com.inicio),cf=horasDataBr(av.com.fim),per=ci===cf?cf:((ci.slice(6)===cf.slice(6)?ci.slice(0,5):ci)+" a "+cf);
+        var ud=new Date(av.ultT),ult=String(ud.getDate()).padStart(2,"0")+"/"+String(ud.getMonth()+1).padStart(2,"0")+"/"+ud.getFullYear();
+        avHtml='<span class="eng-est">⚠ Pode ter passado da revisão na comissão '+(av.com.comissao?esc(av.com.comissao)+' ('+esc(per)+')':'de '+esc(per))+'. Estimativa: '+av.dias+(av.dias>1?' dias':' dia')+' de comissão desde a leitura de '+ult+', a '+av.ritmo.toFixed(2).replace(".",",")+' h/dia, dão cerca de '+horasFmtNum(av.horas)+' h. Confira o horímetro e lance as horas.</span>';
+      }
+      return '<div class="eng-item'+(av?' eng-flag':'')+'"><span class="eng-name" title="'+esc(e.label)+'">'+esc(e.label)+'</span><div class="pbar"><div style="width:'+e.pct+'%;background:'+HORAS_ESTADO_COR[e.estado]+'"></div></div><span class="eng-val" style="color:color-mix(in srgb,'+HORAS_ESTADO_COR[e.estado]+' 70%,var(--text))">'+txt+'</span>'+avHtml+'</div>';
     }).join("");
+    // Motores sem dado: fora dos KPIs de estado, mas à vista, com o que falta preencher.
+    if(falta.length&&(!horasDashFlt||horasDashFlt==="semdado"))html+='<div class="eng-sep">Sem dado para avaliar · '+falta.length+(falta.length>1?' motores':' motor')+' fora dos números acima</div>'+falta.map(function(x){
+      return '<div class="eng-item"><span class="eng-name" title="'+esc(x.label)+'">'+esc(x.label)+'</span><span class="eng-why">'+esc(x.txt)+'</span></div>';
+    }).join("");
+    if(!horasDashFlt&&sem.length>falta.length){
+      var lv={},bx=[],partes=[];
+      sem.forEach(function(x){if(x.motivo==="lvad")lv[x.navio]=(lv[x.navio]||0)+1;else if(x.motivo==="baixa")bx.push(x.label);});
+      if(Object.keys(lv).length)partes.push(Object.keys(lv).map(function(k){return k+" ("+lv[k]+")";}).join(" e ")+" em LVAD");
+      if(bx.length)partes.push(bx.join(", ")+" em baixa");
+      html+='<div class="eng-out">Fora da avaliação: '+esc(partes.join(" · "))+'.</div>';
+    }
+    dEl.innerHTML=html||'<div style="font-size:var(--fs-data);color:var(--text3);font-style:italic">Nenhum motor nessa situação.</div>';
   }
   /* ── Histórico de leituras de horas (uma por motor/dia, só quando o valor muda) → gráfico de tendência ── */
   var HORAS_HIST_KEY="aa_horas_readings_v1";
@@ -14698,7 +14807,7 @@ function pdfTextRuns(buf){
     var sel=document.getElementById("horas_chart_ship"),box=document.getElementById("horas_chart");
     if(!sel||!box)return;
     // as comissões vivem no módulo de Navios e o array é reatribuído (sync, cancelar, undo): relê a cada render
-    navGetComissoes().then(function(c){if(c!==horasComissoes&&(c.length||horasComissoes.length)){horasComissoes=c;horasRenderChart();}});
+    navGetComissoes().then(function(c){horasComEstRefresh();if(c!==horasComissoes&&(c.length||horasComissoes.length)){horasComissoes=c;horasRenderChart();}});
     if(!sel.options.length){
       sel.innerHTML=HORAS_SHIP_LIST.map(function(sk){return '<option value="'+sk.key+'">'+esc(horasShips[sk.key].title)+'</option>';}).join("");
       sel.onchange=function(){box._lcZoom=null;horasRenderChart();};
@@ -14930,7 +15039,7 @@ function pdfTextRuns(buf){
       saveTitlesFn:function(){horasSaveShip(s);},titlesKey:s.colsKey,
       getTitlesSnap:function(){return s.colsSnapshot;},setTitlesSnap:function(v){s.colsSnapshot=v;},
       fixedKeys:[],getLock:function(){return GLOBAL_EDIT_LOCK;},setLock:function(v){GLOBAL_EDIT_LOCK=v;},who:key,
-      renderFn:function(){renderHorasShip(key);},afterRender:function(){},
+      renderFn:function(){renderHorasShip(key);},afterRender:function(){renderHorasDash();}, // KPIs e lista acompanham Salvar, Cancelar e Desfazer
       updateToolbar:function(){horasUpdateToolbar(key);},
       afterCellEdit:function(row,k){
         if(k==="horasOperacao"||k==="horasManutencao"||k==="cronograma"){horasRecalcRow(row);horasUpdateComputedCells(key,row);}
@@ -15035,9 +15144,9 @@ function pdfTextRuns(buf){
       horasSaveShip(s);
       horasLogReadings(shipKey);
       await pushKV("horasPush",s.rowsKey,s.rows);
-      pushUndo("Inserir manutenção — "+s.title,async function(){s.rows=snap;horasSaveShip(s);await pushKV("horasPush",s.rowsKey,s.rows);renderHorasShip(shipKey);});
+      pushUndo("Inserir manutenção — "+s.title,async function(){s.rows=snap;horasSaveShip(s);await pushKV("horasPush",s.rowsKey,s.rows);renderHorasShip(shipKey);renderHorasDash();});
       horasCloseMaint();
-      renderHorasShip(shipKey);
+      renderHorasShip(shipKey);renderHorasDash();
       toast("✓ Manutenção registrada ("+rows.length+(rows.length>1?" motores":" motor")+")","ok");
     };
   }
